@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `9feda2114d1dfa74a07dc2c9941b0964ca40a179`，覆盖 44 项本地验收主命题（GCT-T011 至 GCT-T054）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md)
+核验基准为 `main` 上的 `5c4b64b20d07cbadd23ed5ce0879b1bbc1868842`，覆盖 50 项本地验收主命题（GCT-T011 至 GCT-T060）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md)
 
 ## 何时能够统一描述
 
@@ -38,7 +38,7 @@
 
 若源态和动作标签各有完整列表，转移由布尔函数给出且读数可判等，`checkBranchingEquivalence` 返回两个状态是否属于同一最小相容类。长度为 `m` 的状态表允许重复，检查 `m-1` 轮仍足够。遗漏动作或提前停止可能误合并。遗漏状态既可能藏起应检查的后继而误合并，也可能藏起可匹配的后继而误分开。即使完整检查，属于同一相容类的不同源态仍会合并。[判定器与正确性](../GCT/Hierarchy/RelationalDecision.lean) · [执行对照](../Examples/RelationalDecision.lean) · [遗漏状态对照](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md)
 
-隔离核验基准之后证明，每个状态在每个动作下只有有限后继时，各有限深度都能匹配就足以推出两状态属于同一最小相容类。自然数倒计时模型满足局部有限性，但对任意给定深度都能找到通过该轮、整体可区分的状态对。若允许无限后继，两个根可以在每一轮都匹配。反例中一个根可额外跳到自循环，另一个根只能跳到任意长的有限链，任何一条链最终都会到达死锁。[全深度匹配](../GCT/Hierarchy/RelationalLimit.lean) · [有限分支正例](../Examples/FiniteBranching.lean) · [无限分支反例](../Examples/InfiniteBranching.lean)
+每个状态在每个动作下只有有限后继时，各有限深度都能匹配就足以推出两状态属于同一最小相容类。自然数倒计时模型满足局部有限性，但对任意给定深度都能找到通过该轮、整体可区分的状态对。若允许无限后继，两个根可以在每一轮都匹配。反例中一个根可额外跳到自循环，另一个根只能跳到任意长的有限链，任何一条链最终都会到达死锁。[全深度匹配](../GCT/Hierarchy/RelationalLimit.lean) · [有限分支正例](../Examples/FiniteBranching.lean) · [无限分支反例](../Examples/InfiniteBranching.lean)
 
 对于带拓扑的源态和读数，将实际读数赋予子空间拓扑。若源态到实际细读数是商映射，静态细化与粗读出连续是存在唯一连续降级的充要条件。即使两种读出都连续，且细读出能辨认所有源态，缺少商映射条件仍可能使相容降级不连续。[连续判据](../GCT/Realization/ContinuousFactorization.lean) · [正反例](../Examples/ContinuousFactorization.lean)
 
@@ -46,9 +46,9 @@
 
 - **可观察控制。** 固定旧状态，若更新保留不同命令的差异，观察再保留相关后继的差异，则一步输出差异等价于有效命令差异。给定控制提升映射，任意等长控制历史从所有初始同读数状态保持同读数，当且仅当每个控制都保持读数纤维，且任意两个控制在同一旧状态上的一步读数相同。固定同一起点时，一步静默仍可能在第二步显现。[一步反馈](../GCT/Causality/Feedback.lean) · [有限时域](../GCT/Causality/Coupling.lean) · [延迟反例](../Examples/Coupling.lean)
 - **返回的路径。** 当命令和高层状态可分别指定、强制设置只作用于高层状态且返回法则保持固定时，完整干预表能识别指定的返回函数。常规读数可由低层直通复现。若强制请求也能直接进入返回端，完整干预表仍可能相同。[受控判据](../GCT/Causality/Coupling.lean) · [路径反例](../Examples/CouplingIntervention.lean)
-- **公开历史反馈。** 控制器共享同一公开前缀，并只根据已记录的动作与读数选择下一动作时，反馈轨迹概率等于固定动作轨迹概率乘以沿途动作选择概率之积。每个动作使同读数状态的下一读数分布相同，当且仅当所有这类控制器都保持同读数起点的有限联合轨迹同分布。读取隐藏位的控制器可使两个同读数起点的下一步读到真的概率分别为 `0` 和 `1`。[反馈定理](../GCT/Causality/ProbabilisticFeedback.lean) · [正反例](../Examples/ProbabilisticFeedback.lean)
+- **公开历史反馈。** 在有限状态与动作的受控概率模型中，控制器从同一公开前缀出发，每次依已记录的动作与读数选择下一动作。反馈下的联合轨迹概率等于预先指定动作的轨迹概率乘以沿途动作选择概率之积。乘子为零时，预先指定动作可产生的轨迹也会从该策略的记录中消失。每个动作使同读数状态的下一读数分布相同，当且仅当所有公开控制器都保持同读数起点的有限联合轨迹同分布。读取隐藏位的控制器可使两个同读数起点的下一步读到真的概率分别为 `0` 和 `1`。[反馈定理](../GCT/Causality/ProbabilisticFeedback.lean) · [正反例](../Examples/ProbabilisticFeedback.lean)
 - **规律继承和合流。** 合法初态满足的谓词若被每一步保持，就沿每条有限分支继承。完整状态合流保证所有共同后缀的终点相同。仅有投影合流时，若各动作都保持投影纤维，共同后缀的读数以及经读数可恢复的目标会继续一致。缺少纤维稳定性时，同读数可再分开。[完整分支](../GCT/Branching/History.lean) · [投影分支](../GCT/Branching/Projected.lean) · [反例](../Examples/ProjectedBranches.lean)
-- **概率转移下的读数相容。** 给定有限状态的受控马尔可夫转移，若每个动作都使所有同读数状态对具有同一个下一读数分布，它们对每条指定的有限动作和读数轨迹就有相同概率。反过来，单步轨迹足以推出该条件。对于真假读数均可达的两状态，下一步为真的概率仍可分别为 `1/4` 和 `3/4`。[定理](../GCT/Branching/ProbabilisticProjection.lean) · [四态正反例](../Examples/ProbabilisticProjection.lean)
+- **概率转移下的读数相容。** 给定有限状态的受控马尔可夫转移，若每个动作在每个同读数状态对上给出相同的下一读数分布，则这些状态对在每条指定的有限动作和读数轨迹上有相同概率。反过来，单步轨迹足以推出该条件。对于真假读数均可达的两状态，下一步为真的概率仍可分别为 `1/4` 和 `3/4`。只检查一对起点的一步分布也可能漏掉下一步分歧。[定理](../GCT/Branching/ProbabilisticProjection.lean) · [四态正反例](../Examples/ProbabilisticProjection.lean)
 - **概率相容的最粗细化。** 从原读数起，逐轮比较每个动作下进入上一轮各类的总概率。有限状态下第 `n-c` 轮已得到保留原读数的最粗相容分区，`n` 为状态数，`c` 为初始类数。七状态模型的两个根对每条原读数轨迹给出相同概率，第二轮仍因进入某个细化中间类的概率不同而分开。[细化定理](../GCT/Branching/ProbabilityRefinement.lean) · [七状态反例](../Examples/ProbabilityRefinement.lean)
 - **精确有理判定。** 在完整编号的有限状态和动作上，若转移表非负、各行和为一且读数可判等，可用有理数加法和判等直接运行细化。每轮布尔结果与精确转换后的实数模型一致，有 `n` 个状态时取 `n−1` 轮即可判定最粗相容分区。[判定器与证明](../GCT/Branching/ProbabilityDecision.lean) · [执行对照](../Examples/ProbabilityDecision.lean)
 - **分支预测。** 两个有限分支模型对单次观测的所有有限读数事件给出相同概率，恰当两个模型对每个读数分配的总权重相同。相同分支支持仍可产生不同概率。额外可测标签也可解除粗读数的等价。联合试验还需要联合抽样规律。[观测概率](../GCT/Branching/ObservationLaw.lean) · [三分支见证](../Examples/BranchObservations.lean)
@@ -97,7 +97,7 @@
 
 ## 隔离复现与证据
 
-固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从已配置工具链及依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并运行两种判定器的对照。
+固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从已配置工具链及依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并运行三种判定器的对照。
 
 ```bash
 (
@@ -106,7 +106,7 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=9feda2114d1dfa74a07dc2c9941b0964ca40a179
+  revision=5c4b64b20d07cbadd23ed5ce0879b1bbc1868842
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -146,10 +146,12 @@ PY
 import Examples.FiniteDistinguisher
 import Examples.RelationalDecision
 import Examples.RelationalRefinement
+import Examples.ProbabilityDecision
 
-open GCT.Hierarchy
+open GCT.Hierarchy GCT.Branching
 open GCT.Examples.FiniteDistinguisher (swapResponse)
 open GCT.Examples.RelationalDecision (actions states edge observe)
+open GCT.Examples.ProbabilityDecision (sevenWeights sevenObserve fairWeights fairObserve)
 
 def deterministicResults : List (Option (List Bool)) :=
   [[false, true], [false]].map fun alphabet =>
@@ -169,17 +171,43 @@ def sevenRounds : List Bool :=
     checkRelationalRound [()] (List.finRange 7) sevenEdge
       GCT.Examples.RelationalRefinement.observe depth 0 1
 
+def probabilityRounds : List Bool :=
+  [0, 1, 2].map fun depth => checkProbabilityRound sevenWeights sevenObserve depth 0 1
+
+def probabilityResults : List Bool :=
+  [checkProbabilityEquivalence sevenWeights sevenObserve 0 1,
+   checkProbabilityEquivalence fairWeights fairObserve 0 1,
+   checkProbabilityEquivalence fairWeights fairObserve 0 2]
+
+def nearbyWeights (_ : Fin 1) (start finish : Fin 3) : ℚ :=
+  let hit : ℚ := if start.val = 1 then 1 / 2 + 1 / (10 ^ 20) else 1 / 2
+  if start.val = 2 then if finish.val = 2 then 1 else 0
+  else if finish.val = 2 then hit else if finish.val = 0 then 1 - hit else 0
+
+def nearbyObserve (state : Fin 3) : Bool := state.val == 2
+
+def nearbyResults : List Bool :=
+  [checkProbabilityRound nearbyWeights nearbyObserve 0 0 1,
+   checkProbabilityRound nearbyWeights nearbyObserve 1 0 1,
+   checkProbabilityEquivalence nearbyWeights nearbyObserve 0 1]
+
 #eval deterministicResults
 #eval relationalResults
 #eval sevenRounds
+#eval probabilityRounds
+#eval probabilityResults
+#eval nearbyResults
 #guard deterministicResults == [some [false, true], none]
 #guard relationalResults == [false, true, true]
 #guard sevenRounds == [true, true, false, false]
+#guard probabilityRounds == [true, true, false]
+#guard probabilityResults == [false, true, false]
+#guard nearbyResults == [true, false, false]
 LEAN
 )
 ```
 
-隔离复建核对九个依赖的锁定提交及已跟踪源码，检查 85 个 Lean 文件，从空项目构建目录生成 84 个模块。1,216 项声明通过依赖审计，允许的逻辑依赖仅为 `propext`、`Classical.choice` 与 `Quot.sound`。两类判定器和七状态关系转移反例的运行结果见本轮记录。工具链和依赖编译产物取自云环境，GitHub Actions 查询受代理限制，远端 CI 尚未核实。[本轮验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 98 个 Lean 文件，从空项目构建目录生成 97 个模块。1,695 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。三类判定器的六组运行结果均通过核对。工具链和依赖编译产物取自云环境，GitHub Actions 查询受代理限制，远端 CI 尚未核实。[本轮验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [44 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
 
 ## 仍缺的证据
 
