@@ -14,6 +14,7 @@ import Examples.Coupling
 import Examples.ProbabilisticFeedback
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
+import Examples.StoppedFluxProjection
 import Examples.ProbabilityRefinement
 import Examples.ProbabilityDecision
 import Examples.Integrated

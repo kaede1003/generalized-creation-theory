@@ -1,3 +1,5 @@
 # GCT.Branching
 
 [History.lean](History.lean) 证明有限合法分支的谓词继承与共同后缀的合流判据。不同历史合流和单选/双选策略的实例见 [WP-09](../../ResearchLogs/2026-11-25-WP-09.md)。[Projected.lean](Projected.lean) 验证投影合流在共同延续下持续的条件，详见 [投影分支断点](../../ResearchLogs/2026-11-25-WP-09-PROJECTION.md)。局部钟与物理实际化仍需另设模型。
+
+[StoppedFluxProjection.lean](StoppedFluxProjection.lean) 验证有界公开停止下联合保留读数和累计通量的精确一步判据。[停止通量投影断点](../../ResearchLogs/2026-11-25-WP-09-STOPPED-FLUX-PROJECTION.md)

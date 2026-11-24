@@ -70,6 +70,7 @@
 | GCT-T064 | 有限受控概率模型中，所有有界历史策略与停止规则保持停止读数的期望，当且仅当每个动作在每个状态保持一步期望 | WP-04 有界历史停止，新证明 | 在抽取下一步前作决定，策略只依赖当前状态和已发生历史。事后选择可改变期望 | 已验收（本地） |
 | GCT-T065 | 所有有界历史策略与停止规则下，停止存量的期望等于起始存量加累计通量的期望，当且仅当每个动作在每个状态满足一步期望平衡 | WP-07 有界停止通量，新证明 | 有限受控转移，通量按实际动作、前态及后继计入。正概率转移逐条平衡是充分条件，公平零通量反例否定其必要性 | 已验收（本地） |
 | GCT-T066 | 一步残差期望为零时，停止时累计残差的平方期望等于逐步残差平方和的期望。所有有界规则的累计残差平方期望为零，当且仅当每条正概率转移逐条平衡 | WP-07 有界停止残差，新证明 | 有限受控模型。恒等式依赖一步零均值。统一零值判据可取一步点质量策略，无需另加均值前提 | 已验收（本地） |
+| GCT-T067 | 所有同读数状态对在每个动作下的下一读数和单步通量联合分布相同，当且仅当它们在任意共同公开策略和有界停止规则下的停止读数与累计通量联合分布相同 | WP-09 停止通量投影，新证明 | 规则可读公开动作、读数、通量前缀及当前读数。原读数轨迹与单步通量边际分别相同仍可丢失联合信息 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -298,6 +299,10 @@
 ### GCT-T066 有界停止时的账目残差平方
 
 [`expected_squared_residual_at_bounded_stop_eq` 与 `expected_squared_residual_at_bounded_stop_zero_iff`](GCT/Energy/BoundedResidual.lean) 给出累计残差的平方恒等式和逐条平衡判据。[有限模型](Examples/BoundedResidual.lean) 核对非零平方期望、有符号通量逐分支平衡，以及去掉零均值后两种方向的偏离。[复现与范围](ResearchLogs/2026-11-25-WP-07-BOUNDED-RESIDUAL.md)
+
+### GCT-T067 有界停止时的读数与累计通量联合投影
+
+[`same_next_readout_flux_iff_stopped_probabilities` 与 `expected_at_observed_flux_stop_eq_of_same_next`](GCT/Branching/StoppedFluxProjection.lean) 给出逐动作的一步联合分布判据，也保持终点联合结果的任意实值函数的期望。[四状态正反例](Examples/StoppedFluxProjection.lean) 对照公开通量和依赖隐藏态的通量。[复现与范围](ResearchLogs/2026-11-25-WP-09-STOPPED-FLUX-PROJECTION.md)
 
 ## 登记及升级规则
 
