@@ -1,10 +1,12 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `be38b56785c7ec7008a84af5924f24562387ec95`，对应 34 项本地验收主命题（GCT-T011 至 GCT-T044）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11.md)
+核验基准为 `main` 上的 `9feda2114d1dfa74a07dc2c9941b0964ca40a179`，覆盖 44 项本地验收主命题（GCT-T011 至 GCT-T054）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md)
 
 ## 何时能够统一描述
 
 给定候选模型，先指定合法源态域、允许的动作及作用之后的合法状态。把同一状态上的不同读数组成联合读出。**多项读数能由同一个合法源态实现，当且仅当其元组位于联合读出的像中。某层的实际读数能独立承载同一确定生成规律，当且仅当每个动作都保持该读出的等价类。** 联合实现、动态相容及源态可恢复各有独立的判据。
+
+识别范围取决于所给动作和测量。目标在完整响应的每个纤维上都恒定时，才可唯一从已实现的响应恢复。两份竞争模型对已测事件给出同一分布时，区分它们需要能产生不同预测的新观察或干预。[响应商](../GCT/SourceState/Response.lean) · [分支观测概率](../GCT/Branching/ObservationLaw.lean)
 
 | 要求 | 判据和正例 | 失败见证 |
 | --- | --- | --- |
@@ -20,28 +22,28 @@
 
 完整响应是保留原读出并能承载所有总确定动作的最小细化。任一与动作相容的读出只要能确定原读出，就能确定完整响应。有限倒计时模型的最短充分截断长度等于计数上限，因而跨模型选定同一个固定长度可能漏掉差异。完整响应仍可让不同源态保持等价。[最小动态细化](../GCT/Hierarchy/ResponseRefinement.lean) · [倒计时实例](../Examples/ResponseRefinement.lean)
 
-若合法状态数为 `n`，初始读数有 `c` 个类，则长度至 `n-c` 的响应已足以判断完整响应等价。若两个状态确实能区分，则能在 `n-2` 步内区分。单动作链可达到这一上界。动作族无限时，给定长度内仍可能有无限多种动作词。[区分长度定理](../GCT/Hierarchy/FiniteHorizon.lean) · [达到上界的实例](../Examples/FiniteHorizon.lean)
+在总确定作用下，若合法状态数为 `n`，初始读数有 `c` 个类，则长度至 `n-c` 的响应已足以判断完整响应等价。若两个状态确实能区分，则有长度至多 `n-2` 的动作词可以区分。单动作链可达到这一上界。动作族无限时，给定长度内仍可能有无限多种动作词。[区分长度定理](../GCT/Hierarchy/FiniteHorizon.lean) · [达到上界的实例](../Examples/FiniteHorizon.lean)
 
-若有覆盖所有动作的有限列表、覆盖所有合法状态的列表及可判等的读数，则可直接用状态列表长度减二执行搜索。返回的动作词确实区分两份响应。空结果在这些条件下等价于完整响应相等。漏掉某项动作或搜索过短也可能返回空，因此两项输入条件分别参与完备性证明。[有限区分器](../GCT/Hierarchy/FiniteDistinguisher.lean) · [运行对照](../ResearchLogs/2026-11-25-WP-06-FINITE-DISTINGUISHER.md)
+对可执行的确定性响应，`findDifference` 在完整的有限动作表中搜索。若状态表也完整，表长为 `m`，限制词长至 `m-2` 即可判定完整响应等价。返回的动作词确实区分两个响应。完整输入下，空结果等价于完整响应相等。漏动作或搜索过短同样可能得到空结果。读数须可判等。[有限区分器](../GCT/Hierarchy/FiniteDistinguisher.lean) · [运行对照](../ResearchLogs/2026-11-25-WP-06-FINITE-DISTINGUISHER.md)
 
-基准之后补上了静态信息序。对于同一源域，如果每个细读数纤维都包含在单一粗读数纤维中，则实际细读数到实际粗读数存在唯一降级。任意索引族的联合读出是各路读出的最小共同细化。允许用不同类型表示每一路，联合元组仍需由同一个源态见证。[信息序](../GCT/Hierarchy/ObservationOrder.lean) · [异类型实例与反例](../Examples/ObservationOrder.lean)
+对于同一源域，如果每个细读数纤维都包含在单一粗读数纤维中，则实际细读数到实际粗读数存在唯一降级。任意索引族的联合读出是各路读出的最小共同细化。允许用不同类型表示每一路，联合元组仍需由同一个源态见证。[信息序](../GCT/Hierarchy/ObservationOrder.lean) · [异类型实例与反例](../Examples/ObservationOrder.lean)
 
 最大共同粗化保留每一路观察都能独立确定的全部信息。两源态若能经有限步单路同读数的边连接，公共读数恰好相同。两个坐标联合时可以恢复源态，公共读出却可能恒定。若两路都含同一标签，有限模型的公共读出可以恰好保留该标签。[公共信息判据](../GCT/Hierarchy/CommonObservation.lean) · [坐标与标签对照](../Examples/CommonObservation.lean)
 
 若确定性动作保持各路读出纤维，它也保持联合与公共读出的纤维。对多后继动作，各路的后继读数稳定性保证公共读数稳定。联合读数则可能受各项后继取值之间的约束影响。三位状态反例中，每一位分别都有相同的可达值，相同位与相反位却形成不相交的两组联合后继。若逐项匹配能由一个共同后继实现，则可保证联合读出相容。[动态相容定理](../GCT/Hierarchy/ObservationDynamics.lean) · [三位模型](../Examples/ObservationDynamics.lean)
 
-对关系动作，把保留原读出且后继读数相容的所有观察作公共粗化，得到最小相容细化。任何相容的细化都能确定有限终点响应，后者也可能丢掉逐步匹配所需的信息。七状态反例的两个起点在所有有限动作词下共享终点读数集合，却无法在保持该读出的同时匹配后继。[关系式细化](../GCT/Hierarchy/RelationalRefinement.lean) · [分支反例](../Examples/RelationalRefinement.lean)
+对关系动作，把保留原读出且后继读数相容的所有观察作公共粗化，得到最小相容细化。任一相容细化都能确定有限终点响应。有限终点响应恰在自身逐步相容时，才保留最小相容细化的全部信息。七状态反例的两个起点在所有有限动作词下共享终点读数集合，却无法在保持该读出的同时匹配后继。[关系式细化](../GCT/Hierarchy/RelationalRefinement.lean) · [分支反例](../Examples/RelationalRefinement.lean)
 
 有限关系模型还可从原读出逐轮比较上一轮的后继等价类。相邻两轮相同就得到最小相容细化。`n` 个源态和 `c` 个初始读数类时，第 `n-c` 轮一定已经达到它。常值读出的倒计时链可恰好需要 `n-1` 轮，此处死锁提供额外的区分信息。[稳定轮数](../GCT/Hierarchy/RelationalRounds.lean) · [倒计时链](../Examples/RelationalRounds.lean)
 
-若源态和动作标签各有完整列表，转移由布尔函数给出且读数可判等，`checkBranchingEquivalence` 返回两个状态是否属于同一最小相容类。长度为 `m` 的状态表允许重复，检查 `m-1` 轮仍足够。遗漏状态、遗漏动作或提前停止均可能把应区分的状态合并。完整检查仍可能合并不同的隐藏状态。[判定器与正确性](../GCT/Hierarchy/RelationalDecision.lean) · [执行对照](../Examples/RelationalDecision.lean)
+若源态和动作标签各有完整列表，转移由布尔函数给出且读数可判等，`checkBranchingEquivalence` 返回两个状态是否属于同一最小相容类。长度为 `m` 的状态表允许重复，检查 `m-1` 轮仍足够。遗漏动作或提前停止可能误合并。遗漏状态既可能藏起应检查的后继而误合并，也可能藏起可匹配的后继而误分开。即使完整检查，属于同一相容类的不同源态仍会合并。[判定器与正确性](../GCT/Hierarchy/RelationalDecision.lean) · [执行对照](../Examples/RelationalDecision.lean) · [遗漏状态对照](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md)
 
 对于带拓扑的源态和读数，将实际读数赋予子空间拓扑。若源态到实际细读数是商映射，静态细化与粗读出连续是存在唯一连续降级的充要条件。即使两种读出都连续，且细读出能辨认所有源态，缺少商映射条件仍可能使相容降级不连续。[连续判据](../GCT/Realization/ContinuousFactorization.lean) · [正反例](../Examples/ContinuousFactorization.lean)
 
 ## 从控制到分支
 
 - **可观察控制。** 固定旧状态，若更新保留不同命令的差异，观察再保留相关后继的差异，则一步输出差异等价于有效命令差异。给定控制提升映射，任意等长控制历史从所有初始同读数状态保持同读数，当且仅当每个控制都保持读数纤维，且任意两个控制在同一旧状态上的一步读数相同。固定同一起点时，一步静默仍可能在第二步显现。[一步反馈](../GCT/Causality/Feedback.lean) · [有限时域](../GCT/Causality/Coupling.lean) · [延迟反例](../Examples/Coupling.lean)
-- **返回的路径。** 当命令和高层状态可独立设置、返回法则固定时，完整干预表能识别返回法则。常规读数可由低层直通复现。若强制请求也能直接进入返回端，完整干预表仍可能相同。[受控判据](../GCT/Causality/Coupling.lean) · [路径反例](../Examples/CouplingIntervention.lean)
+- **返回的路径。** 当命令和高层状态可分别指定、强制设置只作用于高层状态且返回法则保持固定时，完整干预表能识别指定的返回函数。常规读数可由低层直通复现。若强制请求也能直接进入返回端，完整干预表仍可能相同。[受控判据](../GCT/Causality/Coupling.lean) · [路径反例](../Examples/CouplingIntervention.lean)
 - **规律继承和合流。** 合法初态满足的谓词若被每一步保持，就沿每条有限分支继承。完整状态合流保证所有共同后缀的终点相同。仅有投影合流时，若各动作都保持投影纤维，共同后缀的读数以及经读数可恢复的目标会继续一致。缺少纤维稳定性时，同读数可再分开。[完整分支](../GCT/Branching/History.lean) · [投影分支](../GCT/Branching/Projected.lean) · [反例](../Examples/ProjectedBranches.lean)
 - **分支预测。** 两个有限分支模型对单次观测的所有有限读数事件给出相同概率，恰当两个模型对每个读数分配的总权重相同。相同分支支持仍可产生不同概率。额外可测标签也可解除粗读数的等价。联合试验还需要联合抽样规律。[观测概率](../GCT/Branching/ObservationLaw.lean) · [三分支见证](../Examples/BranchObservations.lean)
 
@@ -57,7 +59,7 @@
 | 2 | `(false,false,false)` | `(true,false,false)` | 读数分歧 |
 | 3 | `(false,false,false)` | `(false,false,false)` | 完整状态合流 |
 
-两个起点若只在 `t` 上不同，则每个共同后缀后联合读数都相同，且 `t` 各自守恒。这个模型在同一合法源域上检验了生成相容性、控制回传、规律继承和观察恢复。向其他现象推广时需要给出相应的状态、动作和读数，并重验其约束。[集成研究记录](../ResearchLogs/2026-11-25-WP-10-INTEGRATION.md)
+两个起点若只在 `t` 上不同，则每个共同后缀后联合读数都相同，且 `t` 各自守恒。这个模型在同一合法源域上检验了生成相容性、延迟控制、规律继承和观察恢复。识别指定返回函数的充分条件由上面的独立干预判据给出。[集成研究记录](../ResearchLogs/2026-11-25-WP-10-INTEGRATION.md) · [路径判据](../GCT/Causality/Coupling.lean)
 
 ## 相关模块与适用范围
 
@@ -68,7 +70,7 @@
 | 条件不确定性 | 确定性细读出使原像包含于对应的粗原像。对非空固定样本上的二值目标，按二值观测分组后最优 0–1 判错风险不会上升。两组对目标值出现严格的相反多数时才严格降低风险。有限分组的条件 Shannon 熵在细化后非增，等号要求各正权重组的目标分布一致。 [纤维计数](../GCT/Entropy/Fibers.lean) · [预测风险](../GCT/Entropy/Prediction.lean) · [二值熵](../GCT/Entropy/Shannon.lean) · [多类熵](../GCT/Entropy/Categorical.lean) |
 | 不变量、通量与成本 | 每步守恒等价于全部有限动作词守恒。边界通量及成本都在实际前状态计算。单步势降低的成本界沿有限路径成立。等总量的目标仍可能受方向或预算限制。 [守恒](../GCT/Energy/Invariant.lean) · [账本](../GCT/Energy/Ledger.lean) · [预算反例](../Examples/TransferBudget.lean) |
 | 实现与区域稳定 | 最大分量代价下联合增益界等价于各分量的共同界，相同中间代价允许复合界相乘。自然数平方函数可精确实现，绝对差代价下无全域有限增益界。区域闭合、等级零必在区域内、且区域外每步的自然数等级严格下降时，初始等级给出进入区域的步数上界。进入后仍可变化。 [增益定理](../GCT/Realization/Stability.lean) · [平方反例](../Examples/Stability.lean) · [进入上界](../GCT/Causality/Stability.lean) · [区域见证](../Examples/RegionStability.lean) |
-| 采样与历史 | 已知、无噪声采样表上任意布尔信号的完整恢复等价于覆盖全部时刻。未知对齐时，覆盖仍可能不足以确定信号。历史目标经现态和档案恢复的条件是目标在联合读数的原像上恒定。仅由现态生成补录无法弥补合流造成的损失。 [采样](../GCT/Time/Sampling.lean) · [对齐反例](../Examples/SignalSampling.lean) · [历史恢复](../GCT/Branching/Retrospective.lean) · [历史反例](../Examples/HistoryRecovery.lean) |
+| 采样与历史 | 已知、无噪声采样表上任意布尔信号的完整恢复等价于覆盖全部时刻。未知对齐时，覆盖仍可能不足以确定信号。历史目标经现态和档案恢复的条件是目标在联合读数的原像上恒定。档案固定、后续状态由现态确定时，可恢复的目标范围只能缩小或保持。仅由现态生成补录无法弥补合流造成的损失。 [采样](../GCT/Time/Sampling.lean) · [对齐反例](../Examples/SignalSampling.lean) · [历史恢复](../GCT/Branching/Retrospective.lean) · [历史反例](../Examples/HistoryRecovery.lean) |
 
 ## 应用对照
 
@@ -88,22 +90,25 @@
 
 ## 隔离复现与证据
 
-固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。可从仓库根复建归档中的项目源码。以下命令复用已配置的工具链与锁定依赖缓存，在临时目录重新生成全部项目模块。
+固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从已配置工具链及依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并运行两种判定器的对照。
 
 ```bash
 (
   set -euo pipefail
   export ELAN_HOME=/workspace/.gct-elan
   export PATH="$ELAN_HOME/bin:$PATH"
+  unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=be38b56785c7ec7008a84af5924f24562387ec95
+  revision=9feda2114d1dfa74a07dc2c9941b0964ca40a179
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
   mkdir "$checkout"
   git archive "$revision" | tar -xf - -C "$checkout"
   test ! -e "$checkout/.lake"
-  python3 - "$checkout/lake-manifest.json" "$repo/.lake/packages" <<'PY'
+  mkdir "$checkout/.lake"
+  cp -a --reflink=auto "$repo/.lake/packages" "$checkout/.lake/packages"
+  python3 - "$checkout/lake-manifest.json" "$checkout/.lake/packages" <<'PY'
 import json
 import subprocess
 import sys
@@ -112,8 +117,7 @@ from pathlib import Path
 manifest = json.loads(Path(sys.argv[1]).read_text())
 package_root = Path(sys.argv[2])
 for package in manifest['packages']:
-    checkout = package_root / package['name']
-    git = ['git', '-C', str(checkout)]
+    git = ['git', '-C', str(package_root / package['name'])]
     revision = subprocess.check_output(git + ['rev-parse', 'HEAD'], text=True).strip()
     if revision != package['rev']:
         raise SystemExit(f"Revision mismatch for {package['name']}")
@@ -121,8 +125,6 @@ for package in manifest['packages']:
         raise SystemExit(f"Tracked package sources modified for {package['name']}")
 print(f"Verified {len(manifest['packages'])} dependency revisions and tracked source trees")
 PY
-  mkdir "$checkout/.lake"
-  ln -s "$repo/.lake/packages" "$checkout/.lake/packages"
   test ! -e "$checkout/.lake/build"
   cd "$checkout"
   lean --version
@@ -133,13 +135,47 @@ PY
     git -C "$repo" show "$revision:$file" | cmp - "$file"
   done
   find .lake/build/lib/lean -type f -name '*.olean' | wc -l
+  lake env lean --stdin -DwarningAsError=true <<'LEAN'
+import Examples.FiniteDistinguisher
+import Examples.RelationalDecision
+import Examples.RelationalRefinement
+
+open GCT.Hierarchy
+open GCT.Examples.FiniteDistinguisher (swapResponse)
+open GCT.Examples.RelationalDecision (actions states edge observe)
+
+def deterministicResults : List (Option (List Bool)) :=
+  [[false, true], [false]].map fun alphabet =>
+    findDifference alphabet 2 (swapResponse (false, false)) (swapResponse (false, true))
+
+def relationalResults : List Bool :=
+  [checkBranchingEquivalence actions states edge observe (false, false) (true, false),
+   checkBranchingEquivalence actions states edge observe (true, false) (true, true),
+   checkBranchingEquivalence [] states edge observe (false, false) (true, false)]
+
+def sevenEdge (action : Unit) (start finish : Fin 7) : Bool :=
+  @decide (GCT.Examples.RelationalRefinement.step action start finish)
+    (by unfold GCT.Examples.RelationalRefinement.step; infer_instance)
+
+def sevenRounds : List Bool :=
+  [0, 1, 2, 3].map fun depth =>
+    checkRelationalRound [()] (List.finRange 7) sevenEdge
+      GCT.Examples.RelationalRefinement.observe depth 0 1
+
+#eval deterministicResults
+#eval relationalResults
+#eval sevenRounds
+#guard deterministicResults == [some [false, true], none]
+#guard relationalResults == [false, true, true]
+#guard sevenRounds == [true, true, false, false]
+LEAN
 )
 ```
 
-隔离复现核对了九个依赖的锁定提交及已跟踪源码，检查 64 个 Lean 文件，重新生成 63 个项目模块。778 项项目声明通过依赖审计，白名单为 `propext`、`Classical.choice` 和 `Quot.sound`。固定配置文件与归档源一致。GitHub Actions 查询受网络代理限制，远端 CI 尚未核实。这是现有仓库的隔离重建，工具链与依赖缓存由云环境提供。[完整核验记录](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交及已跟踪源码，检查 85 个 Lean 文件，从空项目构建目录生成 84 个模块。1,216 项声明通过依赖审计，允许的逻辑依赖仅为 `propext`、`Classical.choice` 与 `Quot.sound`。两类判定器和七状态反例的运行结果见本轮记录。工具链和依赖编译产物取自云环境，GitHub Actions 查询受代理限制，远端 CI 尚未核实。[本轮验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
 
 ## 仍缺的证据
 
 - **原始历史证明。** LEG-01 至 LEG-03 原始 ZIP 当前缺失。清单保存此前记录的来源和摘要。重新核验和重放需从匹配登记摘要的 LEG-01 开始，再复核内嵌的版本链。当前仓库的构建结果无法为历史证明提供新的复现证据。[原始材料清单](LEGACY_IMPORT.md) · [WP-00 断点](../ResearchLogs/2026-11-24-WP-00.md)
-- **数学扩展。** 通用接口处理给定作用、观察和有限历程。对无限时域、一般概率空间、运行时可计算的解码器及连续稳定性，需要另行建立相应判据。
+- **数学扩展。** 判定器目前适用于完整枚举的有限输入。无限状态下各有限轮次都相容能否保证整体分支相容、一般概率空间、任意目标的可计算恢复及连续稳定性仍需分别研究。
 - **经验对应。** 本轮的预测与反例限于指定数学模型。物质、意识、思想、传统神通、引力与推进及实际平行宇宙的物理或心理对应仍缺独立证据。[应用范围](APPLICATION_CATALOG.md)
