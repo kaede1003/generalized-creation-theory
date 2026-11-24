@@ -35,3 +35,4 @@ import Examples.BranchObservations
 import Examples.ObservationOrder
 import Examples.ContinuousFactorization
 import Examples.CommonObservation
+import Examples.ObservationDynamics

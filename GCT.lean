@@ -8,6 +8,7 @@ import GCT.Entropy.Fibers
 import GCT.Hierarchy.Projection
 import GCT.Hierarchy.ObservationOrder
 import GCT.Hierarchy.CommonObservation
+import GCT.Hierarchy.ObservationDynamics
 import GCT.Energy.Invariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
