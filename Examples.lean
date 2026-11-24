@@ -23,3 +23,4 @@ import Examples.PartialActions
 import Examples.RelationalActions
 import Examples.RelationalProjection
 import Examples.RegionStability
+import Examples.InternalStability
