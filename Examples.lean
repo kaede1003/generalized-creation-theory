@@ -36,3 +36,4 @@ import Examples.ObservationOrder
 import Examples.ContinuousFactorization
 import Examples.CommonObservation
 import Examples.ObservationDynamics
+import Examples.ResponseRefinement

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 38（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
+**研究主命题的「已验收」数为 39（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -52,6 +52,7 @@
 | GCT-T046 | 实际细读数为商映射时，静态细化和粗读出连续等价于存在唯一连续相容降级 | WP-10 连续因子化，新证明 | 使用子空间拓扑，检验所有目标上的连续下降刻画商映射。两个读出分别连续仍可能无法连续降级 | 已验收（本地） |
 | GCT-T047 | 任意索引族有最大共同粗化，且其等值类恰为单路同读数边生成的有限链连通类 | WP-06 公共信息，新证明 | 固定同一源域。联合读出可恢复完整信息时，公共读出仍可能恒定 | 已验收（本地） |
 | GCT-T048 | 逐路相容保证确定动作在联合与公共读出上相容，也保证关系动作在公共读出上相容 | WP-06 观察动态相容，新证明 | 关系式联合相容还需同一个后继匹配各路读数，单路可达集合相同无法排除联合差异 | 已验收（本地） |
+| GCT-T049 | 完整有限动作响应是保留原读出且与每个动作相容的最小细化 | WP-06 最小动态细化，新证明 | 总确定作用。跨有限模型无统一的固定截断长度，完整响应也可能丢失源态信息 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -208,6 +209,10 @@
 ### GCT-T048 联合与公共读出的动态相容
 
 [`joint_preserves_fibers`、`common_preserves_fibers`、`common_successor_readings` 和 `joint_successor_readings_of_matching`](GCT/Hierarchy/ObservationDynamics.lean) 验证指定动作逐路相容时的闭包性质，以及关系式联合相容的同时匹配充分条件。[三位模型](Examples/ObservationDynamics.lean) 给出共同保持和联合匹配的正例，并证明后继的两路单项读数均可取全值时，联合可达读数仍可不同。复现及量词范围见 [WP-06 动态相容性](ResearchLogs/2026-11-25-WP-06-STABLE-READOUTS.md)。
+
+### GCT-T049 最小动态细化与观测时域
+
+[`response_refines_observation`、`response_preserves_fibers`、`stable_refines_response_iff` 和 `observation_stable_iff_refines_response`](GCT/Hierarchy/ResponseRefinement.lean) 刻画总确定动作下保留原读出的最小相容观察。[有限倒计时模型](Examples/ResponseRefinement.lean) 给出按计数上限变化的精确截断长度，以及不同源态具有相同完整响应的见证。复现及量词范围见 [WP-06 最小动态细化](ResearchLogs/2026-11-25-WP-06-RESPONSE-REFINEMENT.md)。
 
 ## 登记及升级规则
 
