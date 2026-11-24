@@ -19,6 +19,7 @@ import GCT.Hierarchy.FiniteDistinguisher
 import GCT.Energy.Invariant
 import GCT.Energy.ExpectedInvariant
 import GCT.Energy.SecondMomentInvariant
+import GCT.Energy.AdaptiveExpectedInvariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
 import GCT.Branching.Retrospective

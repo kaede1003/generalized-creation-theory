@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 52（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 53（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -66,6 +66,7 @@
 | GCT-T060 | 在给定有限状态和动作的概率模型中，一步读数相容当且仅当任意公开历史控制器保持同读数起点的有限反馈轨迹同分布 | WP-08 概率反馈，新证明 | 共享公开前缀及动作选择规律。控制器若直接依赖隐藏状态，分别相容的动作也可区分同读数起点 | 已验收（本地） |
 | GCT-T061 | 有限状态概率模型中的实值状态量对任意固定有限动作序列期望守恒，当且仅当每个动作在每个状态上保持一步期望 | WP-07 期望守恒，新证明 | 转移行非负且归一化。每条正概率转移保持量是充分条件，公平分支表明其逆向可失败 | 已验收（本地） |
 | GCT-T062 | 有限概率模型中，均值与二阶矩在任意起点的所有固定有限动作序列上都守恒，当且仅当每条正概率转移保持原量 | WP-07 二阶矩，新证明 | 转移行非负且归一化。即使量值均非负，只要求其中一项仍不足以保证逐分支守恒 | 已验收（本地） |
+| GCT-T063 | 在有限受控概率模型中，任意有限阶段规则序列都保持终点期望，当且仅当每个动作在每个状态上保持一步期望 | WP-07 状态依赖期望守恒，新证明 | 每阶段可依据当前完整状态给出归一化动作分布。固定混合可掩盖单动作偏移 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -278,6 +279,10 @@
 ### GCT-T062 二阶矩与逐分支守恒
 
 [`second_moment_preserved_iff_positive_support` 与 `expected_moments_preserve_iff_positive_support`](GCT/Energy/SecondMomentInvariant.lean) 由期望平方差刻画一步及固定有限动作序列的守恒。[随机交换正例](Examples/SecondMomentInvariant.lean) 中不同后继仍保持同一量。[三状态反例](Examples/ExpectedInvariant.lean) 分别保留均值或二阶矩，并使正概率分支改变量。[复现与审查](ResearchLogs/2026-11-25-WP-07-SECOND-MOMENT-INVARIANT.md)
+
+### GCT-T063 状态依赖随机策略下的期望守恒
+
+[`mixed_transition_expectation` 与 `expected_after_stage_rules_preserves_iff`](GCT/Energy/AdaptiveExpectedInvariant.lean) 把每阶段的随机动作转为混合转移，刻画任意起点与有限阶段规则序列的期望守恒。[三状态正反例](Examples/AdaptiveExpectedInvariant.lean) 对照逐动作守恒与等权混合掩盖单动作偏移。[复现与范围](ResearchLogs/2026-11-25-WP-07-ADAPTIVE-EXPECTED-INVARIANT.md)
 
 ## 登记及升级规则
 
