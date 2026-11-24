@@ -28,6 +28,7 @@ import Examples.BoundedStopping
 import Examples.BoundedFlux
 import Examples.BoundedResidual
 import Examples.LedgerRecovery
+import Examples.StoppedLedgerReplay
 import Examples.Prediction
 import Examples.Ledger
 import Examples.ExpectedInvariant

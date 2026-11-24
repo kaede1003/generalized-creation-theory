@@ -5,3 +5,5 @@
 [BoundedResidual.lean](BoundedResidual.lean) 给出一步期望平衡时的停止残差平方恒等式，以及所有有界规则的平方期望为零时的逐分支判据。[残差平方断点](../../ResearchLogs/2026-11-25-WP-07-BOUNDED-RESIDUAL.md)
 
 [LedgerRecovery.lean](LedgerRecovery.lean) 给出粗边记录的残差恢复判据，以及在原有界停止过程中使用解码残差的条件。[残差恢复断点](../../ResearchLogs/2026-11-25-WP-07-LEDGER-RECOVERY.md)
+
+[StoppedLedgerReplay.lean](StoppedLedgerReplay.lean) 验证在精确粗核上用解码残差重放公开有界停止。[粗核残差重放断点](../../ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-REPLAY.md)
