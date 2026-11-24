@@ -19,6 +19,7 @@ import Examples.FluxProbabilityRefinement
 import Examples.FluxProbabilityDecision
 import Examples.QuotientFlux
 import Examples.QuotientFluxComposition
+import Examples.JointFluxProjection
 import Examples.ProbabilityRefinement
 import Examples.ProbabilityDecision
 import Examples.Integrated

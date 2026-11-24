@@ -11,3 +11,5 @@
 [QuotientFlux.lean](QuotientFlux.lean) 构造精确的联合通量商转移，验证公开策略与有界停止的终点重放。[精确商转移断点](../../ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX.md)
 
 [QuotientFluxComposition.lean](QuotientFluxComposition.lean) 刻画联合通量商的第二级相容性，证明两级做商与直接做商一致。[商转移复合断点](../../ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX-COMPOSITION.md)
+
+[JointFluxProjection.lean](JointFluxProjection.lean) 证明同时映射状态与通量标签的粗核判据及累计重放条件。[状态与通量同步映射断点](../../ResearchLogs/2026-11-25-WP-09-JOINT-FLUX-PROJECTION.md)
