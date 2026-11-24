@@ -13,7 +13,7 @@ open scoped BigOperators
 noncomputable def signedBoundaryFlux (_ : Unit) (start finish : Stock) : ℝ :=
   if start.val = 1 then if finish.val = 0 then -1 else if finish.val = 2 then 1 else 0 else 0
 
-private theorem biased_positive_transitions_balance (action : Unit) (start finish : Stock)
+theorem biased_positive_transitions_balance (action : Unit) (start finish : Stock)
     (positive : 0 < (biasedTransition action start).mass finish) :
     quantity finish = quantity start + signedBoundaryFlux action start finish := by
   fin_cases start <;> fin_cases finish
