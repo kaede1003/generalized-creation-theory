@@ -13,6 +13,7 @@ import Examples.ProjectedDynamics
 import Examples.Coupling
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
+import Examples.ProbabilityRefinement
 import Examples.Integrated
 import Examples.BranchClocks
 import Examples.Prediction
