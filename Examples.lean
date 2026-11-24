@@ -33,3 +33,4 @@ import Examples.CouplingIntervention
 import Examples.PeriodicPoisson
 import Examples.BranchObservations
 import Examples.ObservationOrder
+import Examples.ContinuousFactorization

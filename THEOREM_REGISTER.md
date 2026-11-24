@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 35（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
+**研究主命题的「已验收」数为 36（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@
 | GCT-T043 | 三格周期 Poisson 源可实现当且仅当总和为零。闭合交换中不限幅的单步目标动量可达当且仅当总动量相同 | WP-A8 周期势与交换，新证明 | 有理数三格模型。势只能确定到全局常数，限幅后总动量相同仍可能不可达 | 已验收（本地，有限模型） |
 | GCT-T044 | 两个有限分支模型对所有观测事件的概率相同，当且仅当每个读数的原像权重之和相同 | WP-A9 有限观测概率，新证明 | 单次读出与完整事件族。相同支持不保证相同概率，额外读出可区分原先等价的模型 | 已验收（本地） |
 | GCT-T045 | 细化恰等价于实际读数间的唯一降级。任意索引族的联合读出是最小共同细化 | WP-06 观察信息序，新证明 | 固定同一源域。未实现值的整体延拓可缺失，同信息允许不同编码 | 已验收（本地） |
+| GCT-T046 | 实际细读数为商映射时，静态细化和粗读出连续等价于存在唯一连续相容降级 | WP-10 连续因子化，新证明 | 使用子空间拓扑，检验所有目标上的连续下降刻画商映射。两个读出分别连续仍可能无法连续降级 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -193,6 +194,10 @@
 ### GCT-T045 静态观察信息序与任意联合细化
 
 [`refines_iff_unique_drop`、`mutual_refinement_iff_kernel_eq` 和 `refines_joint_iff`](GCT/Hierarchy/ObservationOrder.lean) 将纤维细化、实际读数的唯一因子化和联合读出联系起来。`kernel_joint_eq_iInf` 刻画联合等价关系的交。[实例](Examples/ObservationOrder.lean) 验证异类型坐标互不可比、联合严格细化、同信息的不同编码及空域边界。复现与适用范围见 [WP-06 信息序](ResearchLogs/2026-11-25-WP-06-ORDER.md)。
+
+### GCT-T046 实际读数的连续下降
+
+[`continuous_factorization_iff`、`realized_isQuotientMap_of_compact` 和 `realized_quotient_iff_continuity_descends`](GCT/Realization/ContinuousFactorization.lean) 验证给定子空间拓扑上的连续因子化、紧致到 Hausdorff 的充分条件，以及普遍连续下降的刻画。[布尔实例](Examples/ContinuousFactorization.lean) 给出有非平凡纤维的连续降级、移除商映射条件失败和特定常值降级仍连续的对照。复现及适用范围见 [WP-10 连续因子化](ResearchLogs/2026-11-25-WP-10-CONTINUOUS.md)。
 
 ## 登记及升级规则
 

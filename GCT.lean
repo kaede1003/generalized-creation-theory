@@ -20,6 +20,7 @@ import GCT.Time.BranchClock
 import GCT.Entropy.Prediction
 import GCT.Energy.Ledger
 import GCT.Realization.Stability
+import GCT.Realization.ContinuousFactorization
 import GCT.Entropy.Shannon
 import GCT.Entropy.Categorical
 import GCT.Generator.Partial
