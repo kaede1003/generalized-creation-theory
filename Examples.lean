@@ -21,6 +21,7 @@ import Examples.BranchClocks
 import Examples.Prediction
 import Examples.Ledger
 import Examples.ExpectedInvariant
+import Examples.SecondMomentInvariant
 import Examples.Stability
 import Examples.Shannon
 import Examples.CategoricalEntropy

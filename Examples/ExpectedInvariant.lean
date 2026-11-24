@@ -63,4 +63,32 @@ theorem biased_one_step_changes_expectation : expectedAfter biasedTransition qua
   rw [biased_one_step_expected_stock]
   norm_num [quantity, Fin.coe_ofNat_eq_mod]
 
+theorem fair_one_step_expected_square_at_center :
+    expectedAfter fairTransition (fun stock => quantity stock ^ 2) [()] 1 = 2 := by
+  rw [expected_after_singleton, Fin.sum_univ_three]
+  norm_num [fairTransition, stockKernel, stockWeight, quantity, Fin.coe_ofNat_eq_mod]
+
+noncomputable def secondMomentOnlyTransition : Unit → Stock → Distribution (Finset.univ : Finset Stock) :=
+  stockKernel (3 / 4) (by norm_num) (by norm_num)
+
+theorem second_moment_only_schedules_preserve_square (actions : List Unit) (start : Stock) :
+    expectedAfter secondMomentOnlyTransition (fun stock => quantity stock ^ 2) actions start =
+      quantity start ^ 2 := by
+  refine (expected_after_preserves_iff secondMomentOnlyTransition (fun stock => quantity stock ^ 2)).mpr
+    ?_ actions start
+  intro action state
+  by_cases middle : state.val = 1
+  · rw [Fin.sum_univ_three]
+    norm_num [secondMomentOnlyTransition, stockKernel, stockWeight, middle, quantity, Fin.coe_ofNat_eq_mod]
+  · simp [secondMomentOnlyTransition, stockKernel, stockWeight, middle, ite_mul]
+
+theorem second_moment_only_one_step_expected_stock :
+    expectedAfter secondMomentOnlyTransition quantity [()] 1 = 1 / 2 := by
+  rw [expected_after_singleton, Fin.sum_univ_three]
+  norm_num [secondMomentOnlyTransition, stockKernel, stockWeight, quantity, Fin.coe_ofNat_eq_mod]
+
+theorem second_moment_only_positive_exit_changes_stock :
+    0 < (secondMomentOnlyTransition () (1 : Stock)).mass 0 ∧ quantity 0 ≠ quantity 1 := by
+  norm_num [secondMomentOnlyTransition, stockKernel, stockWeight, quantity, Fin.coe_ofNat_eq_mod]
+
 end GCT.Examples.ExpectedInvariant
