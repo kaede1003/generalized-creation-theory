@@ -30,3 +30,4 @@ import Examples.SignalSampling
 import Examples.HistoryRecovery
 import Examples.TransferBudget
 import Examples.CouplingIntervention
+import Examples.PeriodicPoisson
