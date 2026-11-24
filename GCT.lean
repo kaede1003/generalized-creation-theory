@@ -6,6 +6,7 @@ import GCT.Time.Clock
 import GCT.Time.Sampling
 import GCT.Entropy.Fibers
 import GCT.Hierarchy.Projection
+import GCT.Hierarchy.ObservationOrder
 import GCT.Energy.Invariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
