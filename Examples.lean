@@ -20,3 +20,4 @@ import Examples.Stability
 import Examples.Shannon
 import Examples.CategoricalEntropy
 import Examples.PartialActions
+import Examples.RelationalActions
