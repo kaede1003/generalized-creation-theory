@@ -49,6 +49,7 @@
 - **规律继承和合流。** 合法初态满足的谓词若被每一步保持，就沿每条有限分支继承。完整状态合流保证所有共同后缀的终点相同。仅有投影合流时，若各动作都保持投影纤维，共同后缀的读数以及经读数可恢复的目标会继续一致。缺少纤维稳定性时，同读数可再分开。[完整分支](../GCT/Branching/History.lean) · [投影分支](../GCT/Branching/Projected.lean) · [反例](../Examples/ProjectedBranches.lean)
 - **概率转移下的读数相容。** 给定有限状态的受控马尔可夫转移，若每个动作都使所有同读数状态对具有同一个下一读数分布，它们对每条指定的有限动作和读数轨迹就有相同概率。反过来，单步轨迹足以推出该条件。对于真假读数均可达的两状态，下一步为真的概率仍可分别为 `1/4` 和 `3/4`。[定理](../GCT/Branching/ProbabilisticProjection.lean) · [四态正反例](../Examples/ProbabilisticProjection.lean)
 - **概率相容的最粗细化。** 从原读数起，逐轮比较每个动作下进入上一轮各类的总概率。有限状态下第 `n-c` 轮已得到保留原读数的最粗相容分区，`n` 为状态数，`c` 为初始类数。七状态模型的两个根对每条原读数轨迹给出相同概率，第二轮仍因进入某个细化中间类的概率不同而分开。[细化定理](../GCT/Branching/ProbabilityRefinement.lean) · [七状态反例](../Examples/ProbabilityRefinement.lean)
+- **精确有理判定。** 在完整编号的有限状态和动作上，若转移表非负、各行和为一且读数可判等，可用有理数加法和判等直接运行细化。每轮布尔结果与精确转换后的实数模型一致，有 `n` 个状态时取 `n−1` 轮即可判定最粗相容分区。[判定器与证明](../GCT/Branching/ProbabilityDecision.lean) · [执行对照](../Examples/ProbabilityDecision.lean)
 - **分支预测。** 两个有限分支模型对单次观测的所有有限读数事件给出相同概率，恰当两个模型对每个读数分配的总权重相同。相同分支支持仍可产生不同概率。额外可测标签也可解除粗读数的等价。联合试验还需要联合抽样规律。[观测概率](../GCT/Branching/ObservationLaw.lean) · [三分支见证](../Examples/BranchObservations.lean)
 - **成对预测。** 对已规定抽样方式的二值成对读数，两项边际为真的概率和两位相等的概率共同确定全部成对事件的概率。重复记录同一个公平位，或分别记录两个独立公平位，两种方式的边际均为 `1/2`，两位相等的概率分别为 `1` 和 `1/2`。[联合分布判据](../GCT/Branching/PairedObservationLaw.lean) · [公平位对照](../Examples/PairedBranchObservations.lean)
 

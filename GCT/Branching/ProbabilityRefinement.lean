@@ -136,4 +136,22 @@ theorem probability_round_coarsest_stable (transition : Action → State → Dis
   exact ⟨fun _ _ same => (gathered same).1, fun action _ _ same => (gathered same).2 action,
     fun finer retains stable => stable_le_probability_round transition observe finer retains stable settledAt⟩
 
+theorem probability_round_eq_coarsest_of_enough
+    (transition : Action → State → Distribution (Finset.univ : Finset State)) (observe : State → Observation)
+    (round : Nat) (enough : Nat.card State - Nat.card (Quotient (Setoid.ker observe)) ≤ round) :
+    probabilityRound transition observe round =
+      probabilityRound transition observe (Nat.card State - Nat.card (Quotient (Setoid.ker observe))) := by
+  let bound := Nat.card State - Nat.card (Quotient (Setoid.ker observe))
+  obtain ⟨retains, stable, _⟩ := probability_round_coarsest_stable transition observe
+  have settled : probabilityRound transition observe (bound + 1) = probabilityRound transition observe bound := by
+    refine le_antisymm (probability_round_succ_le transition observe bound) ?_
+    intro first second same
+    exact ⟨retains same, fun action => stable action first second same⟩
+  calc
+    probabilityRound transition observe round =
+        probabilityRound transition observe (bound + (round - bound)) :=
+      congrArg (probabilityRound transition observe) (Nat.add_sub_of_le enough).symm
+    _ = probabilityRound transition observe bound :=
+      probability_round_eq_add_of_settled transition observe bound (round - bound) settled
+
 end GCT.Branching
