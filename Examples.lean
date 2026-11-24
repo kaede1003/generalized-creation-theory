@@ -26,3 +26,4 @@ import Examples.RegionStability
 import Examples.InternalStability
 import Examples.ChannelConfounding
 import Examples.OccludedReadout
+import Examples.SignalSampling
