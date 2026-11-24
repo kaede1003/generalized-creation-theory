@@ -41,3 +41,4 @@ import Examples.FiniteHorizon
 import Examples.FiniteDistinguisher
 import Examples.RelationalRefinement
 import Examples.RelationalRounds
+import Examples.RelationalDecision

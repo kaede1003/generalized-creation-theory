@@ -130,20 +130,24 @@ theorem relational_round_eq_add_of_settled (step : Action → State → State �
     rw [ih]
     exact settled
 
+theorem relational_round_eq_branching_of_enough (step : Action → State → State → Prop)
+    (observe : State → Observation) [Finite State] (horizon : Nat)
+    (enough : Nat.card State - Nat.card (Quotient (Setoid.ker observe)) ≤ horizon) :
+    relationalRound step observe horizon = Setoid.ker (branchingReadout step observe) := by
+  obtain ⟨settledAt, within, settled⟩ := finite_partitions_settle_within_class_bound (relationalRound step observe)
+    (relational_round_succ_le step observe)
+  have withinHorizon : settledAt ≤ horizon := Nat.le_trans within enough
+  calc
+    relationalRound step observe horizon = relationalRound step observe (settledAt + (horizon - settledAt)) :=
+      congrArg (relationalRound step observe) (Nat.add_sub_of_le withinHorizon).symm
+    _ = relationalRound step observe settledAt :=
+      relational_round_eq_add_of_settled step observe settledAt (horizon - settledAt) settled
+    _ = Setoid.ker (branchingReadout step observe) := settled_round_eq_branching_kernel step observe settledAt settled
+
 theorem relational_round_eq_branching_at_class_bound (step : Action → State → State → Prop)
     (observe : State → Observation) [Finite State] :
     relationalRound step observe (Nat.card State - Nat.card (Quotient (Setoid.ker observe))) =
-      Setoid.ker (branchingReadout step observe) := by
-  obtain ⟨horizon, within, settled⟩ := finite_partitions_settle_within_class_bound (relationalRound step observe)
-    (relational_round_succ_le step observe)
-  let bound := Nat.card State - Nat.card (Quotient (Setoid.ker observe))
-  change horizon ≤ bound at within
-  change relationalRound step observe bound = _
-  calc
-    relationalRound step observe bound = relationalRound step observe (horizon + (bound - horizon)) :=
-      congrArg (relationalRound step observe) (Nat.add_sub_of_le within).symm
-    _ = relationalRound step observe horizon :=
-      relational_round_eq_add_of_settled step observe horizon (bound - horizon) settled
-    _ = Setoid.ker (branchingReadout step observe) := settled_round_eq_branching_kernel step observe horizon settled
+      Setoid.ker (branchingReadout step observe) :=
+  relational_round_eq_branching_of_enough step observe _ (Nat.le_refl _)
 
 end GCT.Hierarchy

@@ -3,6 +3,17 @@ import Mathlib.Data.Finite.Card
 
 namespace GCT.Hierarchy
 
+theorem finite_card_le_of_complete_list {State : Type u} (states : List State)
+    (covers : ∀ state, state ∈ states) : Finite State ∧ Nat.card State ≤ states.length := by
+  let fromIndex (index : Fin states.length) := states[index.val]'index.isLt
+  have surjective : Function.Surjective fromIndex := by
+    intro state
+    obtain ⟨index, within, reads⟩ := List.mem_iff_getElem.mp (covers state)
+    exact ⟨⟨index, within⟩, reads⟩
+  refine ⟨Finite.of_surjective fromIndex surjective, ?_⟩
+  simpa only [Nat.card_eq_fintype_card (α := Fin states.length), Fintype.card_fin] using
+    Nat.card_le_card_of_surjective fromIndex surjective
+
 private theorem quotient_map_surjective {finer coarser : Setoid State} (refines : finer ≤ coarser) :
     Function.Surjective (Setoid.map_of_le refines) := by
   intro target

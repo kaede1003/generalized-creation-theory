@@ -34,6 +34,8 @@
 
 有限关系模型还可从原读出逐轮比较上一轮的后继等价类。相邻两轮相同就得到最小相容细化。`n` 个源态和 `c` 个初始读数类时，第 `n-c` 轮一定已经达到它。常值读出的倒计时链可恰好需要 `n-1` 轮，此处死锁提供额外的区分信息。[稳定轮数](../GCT/Hierarchy/RelationalRounds.lean) · [倒计时链](../Examples/RelationalRounds.lean)
 
+若源态和动作标签各有完整列表，转移由布尔函数给出且读数可判等，`checkBranchingEquivalence` 返回两个状态是否属于同一最小相容类。长度为 `m` 的状态表允许重复，检查 `m-1` 轮仍足够。遗漏状态、遗漏动作或提前停止均可能把应区分的状态合并。完整检查仍可能合并不同的隐藏状态。[判定器与正确性](../GCT/Hierarchy/RelationalDecision.lean) · [执行对照](../Examples/RelationalDecision.lean)
+
 对于带拓扑的源态和读数，将实际读数赋予子空间拓扑。若源态到实际细读数是商映射，静态细化与粗读出连续是存在唯一连续降级的充要条件。即使两种读出都连续，且细读出能辨认所有源态，缺少商映射条件仍可能使相容降级不连续。[连续判据](../GCT/Realization/ContinuousFactorization.lean) · [正反例](../Examples/ContinuousFactorization.lean)
 
 ## 从控制到分支

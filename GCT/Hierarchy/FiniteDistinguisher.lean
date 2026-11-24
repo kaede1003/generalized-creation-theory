@@ -101,15 +101,8 @@ theorem find_difference_none_iff_response_eq_of_lists [DecidableEq Observation]
     (states : List model.State) (statesCover : ∀ state, state ∈ states) (first second : model.State) :
     findDifference alphabet (states.length - 2) (model.response first) (model.response second) = none ↔
       model.response first = model.response second := by
-  let fromIndex (index : Fin states.length) := states[index.val]'index.isLt
-  have surjective : Function.Surjective fromIndex := by
-    intro state
-    obtain ⟨index, within, reads⟩ := List.mem_iff_getElem.mp (statesCover state)
-    exact ⟨⟨index, within⟩, reads⟩
-  letI : Finite model.State := Finite.of_surjective fromIndex surjective
-  have stateCount : Nat.card model.State ≤ states.length := by
-    simpa only [Nat.card_eq_fintype_card (α := Fin states.length), Fintype.card_fin] using
-      Nat.card_le_card_of_surjective fromIndex surjective
+  obtain ⟨finite, stateCount⟩ := finite_card_le_of_complete_list states statesCover
+  letI : Finite model.State := finite
   exact find_difference_none_iff_response_eq model alphabet alphabetCovers _ (Nat.sub_le_sub_right stateCount 2)
     first second
 

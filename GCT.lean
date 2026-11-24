@@ -11,6 +11,7 @@ import GCT.Hierarchy.CommonObservation
 import GCT.Hierarchy.ObservationDynamics
 import GCT.Hierarchy.RelationalRefinement
 import GCT.Hierarchy.RelationalRounds
+import GCT.Hierarchy.RelationalDecision
 import GCT.Hierarchy.ResponseRefinement
 import GCT.Hierarchy.FiniteHorizon
 import GCT.Hierarchy.FiniteDistinguisher
