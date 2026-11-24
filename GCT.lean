@@ -37,6 +37,7 @@ import GCT.Time.BranchClock
 import GCT.Time.BoundedStopping
 import GCT.Entropy.Prediction
 import GCT.Energy.Ledger
+import GCT.Energy.BoundedFlux
 import GCT.Realization.Stability
 import GCT.Realization.ContinuousFactorization
 import GCT.Entropy.Shannon

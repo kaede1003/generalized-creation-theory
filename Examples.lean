@@ -19,6 +19,7 @@ import Examples.ProbabilityDecision
 import Examples.Integrated
 import Examples.BranchClocks
 import Examples.BoundedStopping
+import Examples.BoundedFlux
 import Examples.Prediction
 import Examples.Ledger
 import Examples.ExpectedInvariant
