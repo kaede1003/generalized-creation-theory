@@ -1,5 +1,5 @@
+import GCT.Hierarchy.FinitePartition
 import GCT.Hierarchy.ResponseRefinement
-import Mathlib.Data.Finite.Card
 
 namespace GCT.Hierarchy
 
@@ -41,49 +41,11 @@ theorem truncated_eq_response_of_settled (model : SourceModel Raw Action Observa
   · intro first second equal actions _
     exact congrFun equal actions
 
-private theorem quotient_map_surjective {finer coarser : Setoid Source} (refines : finer ≤ coarser) :
-    Function.Surjective (Setoid.map_of_le refines) := by
-  intro target
-  induction target using Quotient.inductionOn with
-  | _ state => exact ⟨Quotient.mk finer state, rfl⟩
-
-private theorem quotient_card_strict [Finite Source] {finer coarser : Setoid Source}
-    (refines : finer ≤ coarser) (different : finer ≠ coarser) :
-    Nat.card (Quotient coarser) < Nat.card (Quotient finer) := by
-  have surjective := quotient_map_surjective refines
-  apply lt_of_le_of_ne (Nat.card_le_card_of_surjective _ surjective)
-  intro equal
-  have injective := ((Nat.bijective_iff_surjective_and_card (Setoid.map_of_le refines)).mpr
-    ⟨surjective, equal.symm⟩).1
-  apply different (le_antisymm refines ?_)
-  intro first second related
-  exact Quotient.exact (injective (Quotient.sound related))
-
 theorem truncated_settles_within_class_bound (model : SourceModel Raw Action Observation)
     [Finite model.State] :
     ∃ horizon, horizon ≤ Nat.card model.State - Nat.card (Quotient (truncatedResponseSetoid model 0)) ∧
-      truncatedResponseSetoid model (horizon + 1) = truncatedResponseSetoid model horizon := by
-  classical
-  let classes (horizon : Nat) := Nat.card (Quotient (truncatedResponseSetoid model horizon))
-  let bound := Nat.card model.State - classes 0
-  change ∃ horizon, horizon ≤ bound ∧
-    truncatedResponseSetoid model (horizon + 1) = truncatedResponseSetoid model horizon
-  by_contra unsettled
-  have classesLe (horizon : Nat) : classes horizon ≤ Nat.card model.State :=
-    Nat.card_le_card_of_surjective (Quotient.mk (truncatedResponseSetoid model horizon)) Quotient.mk_surjective
-  have increases (horizon : Nat) (within : horizon ≤ bound) : classes horizon < classes (horizon + 1) :=
-    quotient_card_strict (truncated_next_le model horizon) (fun equal => unsettled ⟨horizon, within, equal⟩)
-  have growth (horizon : Nat) (within : horizon ≤ bound + 1) : classes 0 + horizon ≤ classes horizon := by
-    induction horizon with
-    | zero => simp
-    | succ horizon ih =>
-      have previous := ih (by omega)
-      have higher := increases horizon (by omega)
-      omega
-  have boundCount : classes 0 + bound = Nat.card model.State := Nat.add_sub_of_le (classesLe 0)
-  have lower := growth (bound + 1) (Nat.le_refl _)
-  have upper := classesLe (bound + 1)
-  omega
+      truncatedResponseSetoid model (horizon + 1) = truncatedResponseSetoid model horizon :=
+  finite_partitions_settle_within_class_bound (truncatedResponseSetoid model) (truncated_next_le model)
 
 theorem response_eq_of_agreement_through_class_bound (model : SourceModel Raw Action Observation)
     [Finite model.State] (first second : model.State)
