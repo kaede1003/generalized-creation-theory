@@ -20,6 +20,8 @@
 
 基准之后补上了静态信息序。对于同一源域，如果每个细读数纤维都包含在单一粗读数纤维中，则实际细读数到实际粗读数存在唯一降级。任意索引族的联合读出是各路读出的最小共同细化。允许用不同类型表示每一路，联合元组仍需由同一个源态见证。[信息序](../GCT/Hierarchy/ObservationOrder.lean) · [异类型实例与反例](../Examples/ObservationOrder.lean)
 
+最大共同粗化保留每一路观察都能独立确定的全部信息。两源态若能经有限步单路同读数的边连接，公共读数恰好相同。两个坐标联合时可以恢复源态，公共读出却可能恒定。若两路都含同一标签，有限模型的公共读出可以恰好保留该标签。[公共信息判据](../GCT/Hierarchy/CommonObservation.lean) · [坐标与标签对照](../Examples/CommonObservation.lean)
+
 对于带拓扑的源态和读数，将实际读数赋予子空间拓扑。若源态到实际细读数是商映射，静态细化与粗读出连续是存在唯一连续降级的充要条件。即使两种读出都连续，且细读出能辨认所有源态，缺少商映射条件仍可能使相容降级不连续。[连续判据](../GCT/Realization/ContinuousFactorization.lean) · [正反例](../Examples/ContinuousFactorization.lean)
 
 ## 从控制到分支
