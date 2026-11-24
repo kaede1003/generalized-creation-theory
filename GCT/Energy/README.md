@@ -9,3 +9,5 @@
 [StoppedLedgerReplay.lean](StoppedLedgerReplay.lean) 验证在精确粗核上用解码残差重放公开有界停止。[粗核残差重放断点](../../ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-REPLAY.md)
 
 [HiddenLedgerReplay.lean](HiddenLedgerReplay.lean) 刻画带随机残差的精确商核何时存在，并验证公开有界停止的累计残差重放。[随机残差断点](../../ResearchLogs/2026-11-25-WP-07-HIDDEN-LEDGER-REPLAY.md)
+
+[StoppedLedgerMoments.lean](StoppedLedgerMoments.lean) 在公开转移格的若干矩相容时，用代表元转移重放停止时的均值和二阶矩。[矩重放断点](../../ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-MOMENTS.md)

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 65（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 66（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -79,6 +79,7 @@
 | GCT-T073 | 实际账目残差能从已实现的粗边记录唯一恢复，当且仅当同记录转移之间的存量变化之差等于通量之差 | WP-07 粗账残差恢复，新证明 | 可恢复残差时，原过程的有界停止平方期望可用解码残差计算。粗账逐条平衡和细账期望平衡仍可能掩盖细层逐条失衡 | 已验收（本地） |
 | GCT-T074 | 联合粗核精确且正概率边的残差可解码时，可在粗核上重放公开有界停止的累计残差期望，包括二阶矩 | WP-07 粗核账目重放，新证明 | 公开历史保留通量标签，累计量单独加残差。同一粗边隐藏不同残差时，单一确定残差可能无法同时匹配细层均值和二阶矩 | 已验收（本地） |
 | GCT-T075 | 同粗类起点的后继类、公开通量标签和残差联合转移行一致，当且仅当存在唯一精确商核。联合抽样可重放公开有界停止的终点读数与累计残差联合分布 | WP-07 随机残差，新证明 | 控制器只读公开历史。公开联合转移和残差边际即使各自相同，也可能缺少精确商核 | 已验收（本地） |
+| GCT-T076 | 每个公开转移格上的加权零至二阶残差矩相同，当且仅当所有按格选系数的单步二次测试期望相同。该条件足以重放公开有界停止下累计残差的二次函数期望 | WP-07 残差矩重放，新证明 | 二次函数的系数可依终点读数。单步残差的整个边际与各格二阶矩均相同，仍可能在公开停止后得到不同的二阶矩 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -343,6 +344,10 @@
 ### GCT-T075 带随机残差的精确商核
 
 `joint_ledger_reward_stable_iff_exists_unique_kernel` 给出精确商核的充要条件。`quotient_ledger_reward_public_probability` 验证忘掉残差后仍得到原公开转移。`expected_at_quotient_hidden_ledger_stop_eq` 保持终点读数与累计残差的任意实值函数的期望。[定理](GCT/Energy/HiddenLedgerReplay.lean) · [正例](Examples/HiddenRewardReplay.lean) · [反例](Examples/HiddenRewardIncompatibility.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-07-HIDDEN-LEDGER-REPLAY.md)
+
+### GCT-T076 公开转移格的矩匹配与停止重放
+
+`reward_moments_eq_iff_quadratic_tests` 给出零至二阶加权矩和单步二次测试的等价。`expected_at_joint_hidden_reward_stop_eq_of_moments` 证明有界停止重放。`expected_at_quotient_ledger_stop_eq_of_moments` 以商类代表的转移行为粗核。低阶矩匹配仍允许四阶矩不同。[单步判据](GCT/Branching/RewardMoments.lean) · [停止重放](GCT/Branching/StoppedRewardMoments.lean) · [代表元粗核](GCT/Energy/StoppedLedgerMoments.lean) · [正例](Examples/StoppedRewardMomentReplay.lean) · [反例](Examples/StoppedRewardMomentBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-MOMENTS.md)
 
 ## 登记及升级规则
 

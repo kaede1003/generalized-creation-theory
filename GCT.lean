@@ -48,6 +48,7 @@ import GCT.Energy.BoundedResidual
 import GCT.Energy.LedgerRecovery
 import GCT.Energy.StoppedLedgerReplay
 import GCT.Energy.HiddenLedgerReplay
+import GCT.Energy.StoppedLedgerMoments
 import GCT.Realization.Stability
 import GCT.Realization.ContinuousFactorization
 import GCT.Entropy.Shannon

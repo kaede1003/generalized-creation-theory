@@ -111,6 +111,8 @@
 
 即使同一粗边含多个细层残差，只要同粗类的每个起点都给出同样的「后继类、公开标签、残差」联合转移，就有唯一精确商核。每次联合抽样，再把标签加入公开历史、残差加入累计值，可复现公开有界停止的终点分布。三状态账目可用等权残差 `−2` 和 `+2` 重放。四状态对照的公开转移与残差边际各自相同，某个联合结果的概率却分别为 `1/4` 与 `0`。[定理](../GCT/Energy/HiddenLedgerReplay.lean) · [正例](../Examples/HiddenRewardReplay.lean) · [反例](../Examples/HiddenRewardIncompatibility.lean)
 
+只重放累计残差的均值、二阶矩和更一般的二次终点函数时，逐个「后继粗类、公开标签」转移格匹配质量、加权残差及加权残差平方就足够。正例的两个残差分布具有相同低阶矩，一步四阶矩分别为 `1` 和 `4`。反例保留各格质量和二阶矩，也保留整个残差边际，但改变了继续分支的一阶矩。同一公开停止规则给出平方期望 `1/2` 和 `5/2`。[矩重放定理](../GCT/Energy/StoppedLedgerMoments.lean) · [正例](../Examples/StoppedRewardMomentReplay.lean) · [反例](../Examples/StoppedRewardMomentBoundary.lean)
+
 ## 应用对照
 
 这些案例把模型预测与增补前提写成可校验的对照。现实应用需要独立规定测量、竞争解释和失败条件，并以实际观测或实验检验。

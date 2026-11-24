@@ -31,6 +31,8 @@ import Examples.LedgerRecovery
 import Examples.StoppedLedgerReplay
 import Examples.HiddenRewardReplay
 import Examples.HiddenRewardIncompatibility
+import Examples.StoppedRewardMomentReplay
+import Examples.StoppedRewardMomentBoundary
 import Examples.Prediction
 import Examples.Ledger
 import Examples.ExpectedInvariant

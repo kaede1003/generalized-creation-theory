@@ -17,3 +17,5 @@
 [StoppedReward.lean](StoppedReward.lean) 将公开边标签用于策略与停止规则，同时单独累加实值奖励，并验证精确联合粗核的终点期望重放。[残差重放实例](../../ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-REPLAY.md)
 
 [HiddenReward.lean](HiddenReward.lean) 在粗模型上联合抽取后继状态、公开标签和实值奖励。只把公开标签写入历史，把抽到的奖励加至累计值。[随机残差实例](../../ResearchLogs/2026-11-25-WP-07-HIDDEN-LEDGER-REPLAY.md)
+
+[RewardMoments.lean](RewardMoments.lean) 刻画公开转移格的矩匹配与单步二次测试等价。[StoppedRewardMoments.lean](StoppedRewardMoments.lean) 用该判据证明有界停止的二次期望重放。
