@@ -7,3 +7,5 @@
 [LedgerRecovery.lean](LedgerRecovery.lean) 给出粗边记录的残差恢复判据，以及在原有界停止过程中使用解码残差的条件。[残差恢复断点](../../ResearchLogs/2026-11-25-WP-07-LEDGER-RECOVERY.md)
 
 [StoppedLedgerReplay.lean](StoppedLedgerReplay.lean) 验证在精确粗核上用解码残差重放公开有界停止。[粗核残差重放断点](../../ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-REPLAY.md)
+
+[HiddenLedgerReplay.lean](HiddenLedgerReplay.lean) 刻画带随机残差的精确商核何时存在，并验证公开有界停止的累计残差重放。[随机残差断点](../../ResearchLogs/2026-11-25-WP-07-HIDDEN-LEDGER-REPLAY.md)

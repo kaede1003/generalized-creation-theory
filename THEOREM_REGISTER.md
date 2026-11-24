@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 64（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 65（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -78,6 +78,7 @@
 | GCT-T072 | 状态与通量联合投影在同粗状态上给出相同转移行时，满射下存在唯一精确粗核。标签映射在相关正概率更新上保持加法时，可重放映射后的有界停止结果 | WP-09 状态与通量同步映射，新证明 | 公共历史和初始累计值须对应。一步投影精确仍不足以支持非加性累计映射 | 已验收（本地） |
 | GCT-T073 | 实际账目残差能从已实现的粗边记录唯一恢复，当且仅当同记录转移之间的存量变化之差等于通量之差 | WP-07 粗账残差恢复，新证明 | 可恢复残差时，原过程的有界停止平方期望可用解码残差计算。粗账逐条平衡和细账期望平衡仍可能掩盖细层逐条失衡 | 已验收（本地） |
 | GCT-T074 | 联合粗核精确且正概率边的残差可解码时，可在粗核上重放公开有界停止的累计残差期望，包括二阶矩 | WP-07 粗核账目重放，新证明 | 公开历史保留通量标签，累计量单独加残差。同一粗边隐藏不同残差时，单一确定残差可能无法同时匹配细层均值和二阶矩 | 已验收（本地） |
+| GCT-T075 | 同粗类起点的后继类、公开通量标签和残差联合转移行一致，当且仅当存在唯一精确商核。联合抽样可重放公开有界停止的终点读数与累计残差联合分布 | WP-07 随机残差，新证明 | 控制器只读公开历史。公开联合转移和残差边际即使各自相同，也可能缺少精确商核 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -338,6 +339,10 @@
 ### GCT-T074 在精确粗核上累计解码残差
 
 `expected_at_decoded_ledger_stop_eq` 和 `expected_at_quotient_decoded_ledger_stop_eq` 证明精确粗核与残差解码保持终点函数期望。通量标签继续供策略和停止规则读取，只有解码出的实值残差进入累计量。[定理](GCT/Energy/StoppedLedgerReplay.lean) · [见证](Examples/StoppedLedgerReplay.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-REPLAY.md)
+
+### GCT-T075 带随机残差的精确商核
+
+`joint_ledger_reward_stable_iff_exists_unique_kernel` 给出精确商核的充要条件。`quotient_ledger_reward_public_probability` 验证忘掉残差后仍得到原公开转移。`expected_at_quotient_hidden_ledger_stop_eq` 保持终点读数与累计残差的任意实值函数的期望。[定理](GCT/Energy/HiddenLedgerReplay.lean) · [正例](Examples/HiddenRewardReplay.lean) · [反例](Examples/HiddenRewardIncompatibility.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-07-HIDDEN-LEDGER-REPLAY.md)
 
 ## 登记及升级规则
 

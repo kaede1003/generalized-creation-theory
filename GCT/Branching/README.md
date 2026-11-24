@@ -15,3 +15,5 @@
 [JointFluxProjection.lean](JointFluxProjection.lean) 证明同时映射状态与通量标签的粗核判据及累计重放条件。[状态与通量同步映射断点](../../ResearchLogs/2026-11-25-WP-09-JOINT-FLUX-PROJECTION.md)
 
 [StoppedReward.lean](StoppedReward.lean) 将公开边标签用于策略与停止规则，同时单独累加实值奖励，并验证精确联合粗核的终点期望重放。[残差重放实例](../../ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-REPLAY.md)
+
+[HiddenReward.lean](HiddenReward.lean) 在粗模型上联合抽取后继状态、公开标签和实值奖励。只把公开标签写入历史，把抽到的奖励加至累计值。[随机残差实例](../../ResearchLogs/2026-11-25-WP-07-HIDDEN-LEDGER-REPLAY.md)
