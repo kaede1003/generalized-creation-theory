@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 60（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 61（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@
 | GCT-T068 | 保留原读数的最粗联合通量相容划分，可由按后继类和通量标签汇总概率的细化在至多 `n−c` 轮达到 | WP-09 联合通量细化，新证明 | `n` 为状态数，`c` 为初始读数类数。动作与通量类型可无限。三状态倒数模型达到界 | 已验收（本地） |
 | GCT-T069 | 完整编号的有限状态动作模型中，精确有理数判定器的各轮结果等价于实数联合通量细化，默认深度判定最粗相容划分 | WP-09 可执行联合通量判定，新证明 | 概率行非负且归一。通量标签只需可判等。两个边际相同且联合概率仅差 `10⁻²⁰` 时仍可区分 | 已验收（本地） |
 | GCT-T070 | 联合通量相容恰好允许唯一的精确商转移。商上的公开有界停止可重放原模型的终点联合分布 | WP-09 联合通量商转移，新证明 | 每次同时抽取后继类和通量。通量类型可无限。同一商边可有多种正概率通量 | 已验收（本地） |
+| GCT-T071 | 精确细商的联合转移按粗类重新汇总，逐行等于直接汇总。粗层相容时，两级商核等于直接商核，且给出相同的公开有界停止结果 | WP-09 联合通量商复合，新证明 | 细划分细化粗划分，投影保留通量标签。细层相容和两个边际相同仍不足以得到第二级商核 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -318,6 +319,10 @@
 ### GCT-T070 精确商转移与公开停止重放
 
 `flux_probability_stable_iff_exists_unique_quotient_flux_kernel` 给出精确商转移的存在性和唯一性判据。`expected_at_quotient_flux_stop_eq` 证明共同有界公开规则下，从对应原状态和商类出发的任意终点读数与累计通量函数期望相同。四状态模型验证同一后继类有两种正概率通量，以及重放可失败的边界。[定理](GCT/Branching/QuotientFlux.lean) · [四状态见证](Examples/QuotientFlux.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX.md)
+
+### GCT-T071 两级商转移的复合
+
+`coarsened_fine_flux_row_on_representative` 给出每行联合汇总的一致性。`flux_probability_stable_iff_coarsened_fine_rows_agree` 刻画第二级转移何时只依赖粗类。两层相容时，`iterated_quotient_flux_kernel_eq_direct` 和 `expected_at_iterated_quotient_flux_stop_eq` 分别验证联合核及共同粗层公开规则下的终点函数期望。[定理](GCT/Branching/QuotientFluxComposition.lean) · [见证](Examples/QuotientFluxComposition.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX-COMPOSITION.md)
 
 ## 登记及升级规则
 

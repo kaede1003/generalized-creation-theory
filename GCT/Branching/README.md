@@ -9,3 +9,5 @@
 [FluxProbabilityDecision.lean](FluxProbabilityDecision.lean) 实现精确有理数的联合通量判定，并验证与实数细化逐轮一致。[联合通量判定断点](../../ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-DECISION.md)
 
 [QuotientFlux.lean](QuotientFlux.lean) 构造精确的联合通量商转移，验证公开策略与有界停止的终点重放。[精确商转移断点](../../ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX.md)
+
+[QuotientFluxComposition.lean](QuotientFluxComposition.lean) 刻画联合通量商的第二级相容性，证明两级做商与直接做商一致。[商转移复合断点](../../ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX-COMPOSITION.md)

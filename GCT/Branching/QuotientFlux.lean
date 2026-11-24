@@ -19,28 +19,12 @@ theorem mem_quotient_flux_cells (partition : Setoid State) [DecidableEq (Quotien
     (Quotient.mk partition finish, flux action start finish) ∈ quotientFluxCells partition flux action :=
   Finset.mem_biUnion.mpr ⟨start, Finset.mem_univ _, Finset.mem_image_of_mem _ (Finset.mem_univ finish)⟩
 
-private theorem distribution_eq_of_mass {cells : Finset Cell} {first second : Distribution cells}
-    (same : first.mass = second.mass) : first = second := by
-  cases first
-  cases second
-  cases same
-  rfl
-
 private noncomputable def sourceJointFluxRow
     (transition : Action → State → Distribution (Finset.univ : Finset State))
     (flux : Action → State → State → Flux) (partition : Setoid State) [DecidableEq (Quotient partition)]
-    (action : Action) (start : State) : Distribution (quotientFluxCells partition flux action) where
-  mass := readingProbability (transition action start)
-    (fun finish => (Quotient.mk partition finish, flux action start finish))
-  nonnegative _ _ :=
-    Finset.sum_nonneg fun finish _ => (transition action start).nonnegative finish (Finset.mem_univ finish)
-  normalized := by
-    have grouped := sum_weighted_by_reading (transition action start)
-      (fun finish => (Quotient.mk partition finish, flux action start finish))
-      (fun _ => 1) (quotientFluxCells partition flux action)
-      (fun finish _ => mem_quotient_flux_cells partition flux action start finish)
-    simp only [mul_one, (transition action start).normalized] at grouped
-    exact grouped.symm
+    (action : Action) (start : State) : Distribution (quotientFluxCells partition flux action) :=
+  pushforwardDistribution (transition action start) (fun finish => (Quotient.mk partition finish, flux action start finish))
+    (quotientFluxCells partition flux action) (fun finish _ => mem_quotient_flux_cells partition flux action start finish)
 
 noncomputable def quotientFluxKernel
     (transition : Action → State → Distribution (Finset.univ : Finset State))

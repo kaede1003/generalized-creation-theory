@@ -5,6 +5,13 @@ namespace GCT.Branching
 open GCT.Entropy
 open scoped BigOperators
 
+theorem distribution_eq_of_mass {cells : Finset Cell} {first second : Distribution cells}
+    (same : first.mass = second.mass) : first = second := by
+  cases first
+  cases second
+  cases same
+  rfl
+
 noncomputable def eventProbability {branches : Finset Branch} [DecidableEq Readout]
     (weights : Distribution branches) (observe : Branch → Readout) (event : Finset Readout) : ℝ :=
   ∑ branch ∈ branches with observe branch ∈ event, weights.mass branch
@@ -40,6 +47,28 @@ theorem sum_weighted_by_reading {branches : Finset Branch} [DecidableEq Readout]
   apply Finset.sum_congr rfl
   intro branch included
   rw [(Finset.mem_filter.mp included).2]
+
+noncomputable def pushforwardDistribution {branches : Finset Branch} [DecidableEq Readout]
+    (weights : Distribution branches) (observe : Branch → Readout) (readings : Finset Readout)
+    (covers : ∀ branch ∈ branches, observe branch ∈ readings) : Distribution readings where
+  mass := readingProbability weights observe
+  nonnegative _ _ :=
+    Finset.sum_nonneg fun branch included => weights.nonnegative branch (Finset.mem_filter.mp included).1
+  normalized := by
+    have grouped := sum_weighted_by_reading weights observe (fun _ => 1) readings covers
+    simp only [mul_one, weights.normalized] at grouped
+    exact grouped.symm
+
+theorem reading_probability_pushforward {branches : Finset Branch} [DecidableEq Readout] [DecidableEq Next]
+    (weights : Distribution branches) (observe : Branch → Readout) (readings : Finset Readout)
+    (covers : ∀ branch ∈ branches, observe branch ∈ readings) (project : Readout → Next) (target : Next) :
+    readingProbability (pushforwardDistribution weights observe readings covers) project target =
+      readingProbability weights (project ∘ observe) target := by
+  change (∑ reading ∈ readings with project reading = target, readingProbability weights observe reading) =
+    ∑ branch ∈ branches with project (observe branch) = target, weights.mass branch
+  simpa only [Finset.sum_filter, mul_ite, mul_one, mul_zero] using
+    (sum_weighted_by_reading weights observe (fun reading => if project reading = target then 1 else 0)
+      readings covers).symm
 
 theorem event_probabilities_agree_iff {firstBranches : Finset First} {secondBranches : Finset Second}
     [DecidableEq Readout] (firstWeights : Distribution firstBranches) (firstRead : First → Readout)
