@@ -10,3 +10,4 @@ import Examples.Feedback
 import Examples.Branching
 import Examples.Realization
 import Examples.ProjectedDynamics
+import Examples.Coupling
