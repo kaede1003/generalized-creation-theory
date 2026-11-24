@@ -42,3 +42,5 @@ import Examples.FiniteDistinguisher
 import Examples.RelationalRefinement
 import Examples.RelationalRounds
 import Examples.RelationalDecision
+import Examples.FiniteBranching
+import Examples.InfiniteBranching
