@@ -9,6 +9,7 @@ import GCT.Hierarchy.Projection
 import GCT.Energy.Invariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
+import GCT.Branching.Retrospective
 import GCT.Realization.Relation
 import GCT.Hierarchy.Dynamics
 import GCT.Causality.Coupling

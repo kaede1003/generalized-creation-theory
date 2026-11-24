@@ -27,3 +27,4 @@ import Examples.InternalStability
 import Examples.ChannelConfounding
 import Examples.OccludedReadout
 import Examples.SignalSampling
+import Examples.HistoryRecovery
