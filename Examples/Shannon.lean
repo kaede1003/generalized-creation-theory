@@ -41,4 +41,42 @@ example (first second : ℝ) (firstValid : first ∈ Set.Icc 0 1) (secondValid :
       Real.binEntropy ((0 : ℝ) * first + (1 - 0) * second) :=
   (binary_refinement (weight := 0) (by norm_num [Set.mem_Icc]) firstValid secondValid).2.2 (Or.inl rfl)
 
+open scoped BigOperators
+
+private noncomputable def cells : Finset Nat := {0, 1, 2}
+
+private noncomputable def probability (cell : Nat) : ℝ := if cell = 2 then 1 else 0
+
+private noncomputable def twoWeights (cell : Nat) : ℝ := if cell = 2 then 0 else 1 / 2
+
+private theorem probabilities_valid : ∀ cell ∈ cells, probability cell ∈ Set.Icc 0 1 := by
+  intro cell _
+  unfold probability
+  split <;> norm_num [Set.mem_Icc]
+
+example :
+    (∑ cell ∈ cells, (1 / 3 : ℝ) * Real.binEntropy (probability cell)) <
+      Real.binEntropy (∑ cell ∈ cells, (1 / 3 : ℝ) * probability cell) := by
+  have result := finite_refinement cells (fun _ => (1 / 3 : ℝ)) probability
+    (fun _ _ => by norm_num) (by norm_num [cells, Finset.sum_insert]) probabilities_valid
+  refine lt_of_le_of_ne result.1 ?_
+  intro equal
+  have common := result.2.1 equal
+  have same := (common 0 (by simp [cells]) (by norm_num)).trans
+    (common 2 (by simp [cells]) (by norm_num)).symm
+  norm_num [probability] at same
+
+example :
+    (∑ cell ∈ cells, twoWeights cell * Real.binEntropy (probability cell)) =
+      Real.binEntropy (∑ cell ∈ cells, twoWeights cell * probability cell) := by
+  apply (finite_refinement cells twoWeights probability
+    (fun cell _ => by unfold twoWeights; split <;> norm_num)
+    (by norm_num [cells, Finset.sum_insert, twoWeights]) probabilities_valid).2.2
+  intro cell _ nonzero
+  have active : cell ≠ 2 := by
+    intro last
+    subst cell
+    exact nonzero (by simp [twoWeights])
+  norm_num [cells, Finset.sum_insert, probability, twoWeights, active]
+
 end GCT.Examples.Shannon

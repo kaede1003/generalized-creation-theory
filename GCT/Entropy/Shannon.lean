@@ -2,6 +2,8 @@ import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 
 namespace GCT.Entropy
 
+open scoped BigOperators
+
 theorem binary_refinement {weight first second : ℝ}
     (weightValid : weight ∈ Set.Icc 0 1)
     (firstValid : first ∈ Set.Icc 0 1) (secondValid : second ∈ Set.Icc 0 1) :
@@ -34,5 +36,19 @@ theorem binary_refinement {weight first second : ℝ}
     · simp
     · simp
     · simp only [← add_mul, weightsSum, one_mul]
+
+theorem finite_refinement (cells : Finset Cell) (weight probability : Cell → ℝ)
+    (nonnegative : ∀ cell ∈ cells, 0 ≤ weight cell)
+    (normalized : ∑ cell ∈ cells, weight cell = 1)
+    (valid : ∀ cell ∈ cells, probability cell ∈ Set.Icc 0 1) :
+    let pooled := ∑ cell ∈ cells, weight cell * probability cell
+    let refined := ∑ cell ∈ cells, weight cell * Real.binEntropy (probability cell)
+    refined ≤ Real.binEntropy pooled ∧
+      (refined = Real.binEntropy pooled ↔
+        ∀ cell ∈ cells, weight cell ≠ 0 → probability cell = pooled) := by
+  have bound := Real.strictConcave_binEntropy.concaveOn.le_map_sum nonnegative normalized valid
+  have equality := Real.strictConcave_binEntropy.map_sum_eq_iff' nonnegative normalized valid
+  exact ⟨by simpa only [smul_eq_mul] using bound,
+    by simpa only [smul_eq_mul, eq_comm (a := Real.binEntropy _)] using equality⟩
 
 end GCT.Entropy

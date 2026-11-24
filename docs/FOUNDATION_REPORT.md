@@ -41,7 +41,7 @@
 | --- | --- |
 | 源态、作用 | 合法域使用显式约束。布尔正例给出非空合法域及可区分的读数，另有空域与常值读出的对照。有限动作序列有恒等与顺序复合，其复合可以超出单个标签的表示。 [合法域](../GCT/SourceState/Basic.lean) · [有限生成](../GCT/Generator/Basic.lean) |
 | 内部时间 | 目标在钟纤维上恒定才能唯一解码。周期相位会丢失圈数。分支钟须在共有状态上一致才能拼合，步数不同的两条路径可在合流处冲突。 [钟读数](../GCT/Time/Clock.lean) · [分支钟](../GCT/Time/BranchClock.lean) |
-| 条件不确定性 | 对同一固定样本，精细纤维包含于其对应的确定性粗读出纤维。对非空样本，增加二值观测时，最优 0–1 判错风险不会上升。分隔两组的严格相反多数才严格降低风险。基准提交之后已补上二值目标、两组细分的 [条件 Shannon 熵判据](../GCT/Entropy/Shannon.lean)。 [纤维计数](../GCT/Entropy/Fibers.lean) · [预测风险](../GCT/Entropy/Prediction.lean) |
+| 条件不确定性 | 对同一固定样本，精细纤维包含于其对应的确定性粗读出纤维。对非空样本，增加二值观测时，最优 0–1 判错风险不会上升。分隔两组的严格相反多数才严格降低风险。基准提交之后已补上二值目标、任意有限组细分的 [条件 Shannon 熵判据](../GCT/Entropy/Shannon.lean)。 [纤维计数](../GCT/Entropy/Fibers.lean) · [预测风险](../GCT/Entropy/Prediction.lean) |
 | 不变量、通量 | 每步守恒等价于全部有限动作词守恒。带边界通量时，总量变化等于沿实际前状态逐步计算的净通量。有符号账本独立于非负库存约束。 [守恒](../GCT/Energy/Invariant.lean) · [账本](../GCT/Energy/Ledger.lean) |
 | 实现稳定性 | 最大分量代价下，联合增益界等价于各分量的共同界。相同中间代价允许复合增益界相乘。平方函数的唯一精确图不提供全域有限增益。 [增益定理](../GCT/Realization/Stability.lean) · [平方反例](../Examples/Stability.lean) |
 
