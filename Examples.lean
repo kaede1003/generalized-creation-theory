@@ -21,3 +21,4 @@ import Examples.Shannon
 import Examples.CategoricalEntropy
 import Examples.PartialActions
 import Examples.RelationalActions
+import Examples.RelationalProjection
