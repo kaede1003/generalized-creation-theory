@@ -15,3 +15,4 @@ import GCT.Branching.Projected
 import GCT.Time.BranchClock
 import GCT.Entropy.Prediction
 import GCT.Energy.Ledger
+import GCT.Realization.Stability

@@ -16,3 +16,4 @@ import Examples.Integrated
 import Examples.BranchClocks
 import Examples.Prediction
 import Examples.Ledger
+import Examples.Stability
