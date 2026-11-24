@@ -28,3 +28,4 @@ import Examples.ChannelConfounding
 import Examples.OccludedReadout
 import Examples.SignalSampling
 import Examples.HistoryRecovery
+import Examples.TransferBudget
