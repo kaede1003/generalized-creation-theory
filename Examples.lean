@@ -17,3 +17,4 @@ import Examples.BranchClocks
 import Examples.Prediction
 import Examples.Ledger
 import Examples.Stability
+import Examples.Shannon

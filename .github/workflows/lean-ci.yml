@@ -30,7 +30,7 @@ jobs:
       - name: Print Lean version and fetch Mathlib cache
         run: |
           lean --version
-          lake exe cache get Mathlib.Data.Nat.Basic
+          lake exe cache get Mathlib.Data.Nat.Basic Mathlib.Analysis.SpecialFunctions.BinaryEntropy
           git diff --exit-code -- lake-manifest.json
       - name: Compile and audit all project declarations
         run: |
