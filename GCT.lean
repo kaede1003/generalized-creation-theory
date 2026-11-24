@@ -9,6 +9,7 @@ import GCT.Hierarchy.Projection
 import GCT.Hierarchy.ObservationOrder
 import GCT.Hierarchy.CommonObservation
 import GCT.Hierarchy.ObservationDynamics
+import GCT.Hierarchy.RelationalRefinement
 import GCT.Hierarchy.ResponseRefinement
 import GCT.Hierarchy.FiniteHorizon
 import GCT.Hierarchy.FiniteDistinguisher

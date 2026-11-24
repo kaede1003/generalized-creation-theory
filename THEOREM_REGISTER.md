@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 41（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
+**研究主命题的「已验收」数为 42（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -55,6 +55,7 @@
 | GCT-T049 | 完整有限动作响应是保留原读出且与每个动作相容的最小细化 | WP-06 最小动态细化，新证明 | 总确定作用。跨有限模型无统一的固定截断长度，完整响应也可能丢失源态信息 | 已验收（本地） |
 | GCT-T050 | 对 `n` 个合法状态、`c` 个初始读数类，检查长度至 `n-c` 足以确定完整响应。可区分状态有长度至多 `n-2` 的区分词，且该界可达到 | WP-06 有限区分长度，新证明 | 总确定动作和有限合法域，动作类型可无限，长度约束与试验数量各自计算 | 已验收（本地） |
 | GCT-T051 | 可枚举动作和可判等读数下，有界搜索返回有效区分词。覆盖与长度充足时，空结果等价于完整响应相等 | WP-06 有限区分器，新证明 | 搜索结果依赖给定动作列表和长度。允许重复项，算法按枚举顺序返回 | 已验收（本地） |
+| GCT-T052 | 任意关系动作存在保留原读出的最小逐步相容细化。有限终点响应自身相容恰当它能确定该细化 | WP-06 关系式细化，新证明 | 有限动作词的终点集合可等价而后继无法逐步匹配。给定读出与动作标签 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -223,6 +224,10 @@
 ### GCT-T051 可执行有限区分器
 
 [`find_difference_sound`、`find_difference_none_iff` 和 `find_difference_none_iff_response_eq_of_lists`](GCT/Hierarchy/FiniteDistinguisher.lean) 验证 `findDifference` 的返回值与动作、状态覆盖条件。状态列表长度足以设定搜索界，无需在程序中求商类数量。[布尔模型](Examples/FiniteDistinguisher.lean) 把可执行响应连到形式化源态模型，并验证漏动作、长度不足和成功命中的对照。复现见 [WP-06 有限区分器](ResearchLogs/2026-11-25-WP-06-FINITE-DISTINGUISHER.md)。
+
+### GCT-T052 关系动作的最小相容细化
+
+[`branching_readout_stable`、`stable_readout_refines_branching_iff` 和 `endpoint_response_stable_iff_refines_branching`](GCT/Hierarchy/RelationalRefinement.lean) 构造最小相容细化，刻画有限终点响应何时等价于它。[七状态反例](Examples/RelationalRefinement.lean) 具有相同终点响应却无法逐步匹配。共享标签正例显示最小细化可合并完整状态。复现及范围见 [WP-06 关系式细化](ResearchLogs/2026-11-25-WP-06-RELATIONAL-REFINEMENT.md)。
 
 ## 登记及升级规则
 

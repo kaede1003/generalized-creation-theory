@@ -30,6 +30,8 @@
 
 若确定性动作保持各路读出纤维，它也保持联合与公共读出的纤维。对多后继动作，各路的后继读数稳定性保证公共读数稳定。联合读数则可能受各项后继取值之间的约束影响。三位状态反例中，每一位分别都有相同的可达值，相同位与相反位却形成不相交的两组联合后继。若逐项匹配能由一个共同后继实现，则可保证联合读出相容。[动态相容定理](../GCT/Hierarchy/ObservationDynamics.lean) · [三位模型](../Examples/ObservationDynamics.lean)
 
+对关系动作，把保留原读出且后继读数相容的所有观察作公共粗化，得到最小相容细化。任何相容的细化都能确定有限终点响应，后者也可能丢掉逐步匹配所需的信息。七状态反例的两个起点在所有有限动作词下共享终点读数集合，却无法在保持该读出的同时匹配后继。[关系式细化](../GCT/Hierarchy/RelationalRefinement.lean) · [分支反例](../Examples/RelationalRefinement.lean)
+
 对于带拓扑的源态和读数，将实际读数赋予子空间拓扑。若源态到实际细读数是商映射，静态细化与粗读出连续是存在唯一连续降级的充要条件。即使两种读出都连续，且细读出能辨认所有源态，缺少商映射条件仍可能使相容降级不连续。[连续判据](../GCT/Realization/ContinuousFactorization.lean) · [正反例](../Examples/ContinuousFactorization.lean)
 
 ## 从控制到分支
