@@ -9,3 +9,4 @@ import GCT.Energy.Invariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
 import GCT.Realization.Relation
+import GCT.Hierarchy.Dynamics
