@@ -57,4 +57,51 @@ theorem finite_partitions_settle_within_class_bound {State : Type u} [Finite Sta
   have upper := classesLe (bound + 1)
   omega
 
+theorem partition_iteration_eq_add_of_settled {State : Type u}
+    (round : Nat → Setoid State) (update : Setoid State → Setoid State)
+    (next : ∀ depth, round (depth + 1) = update (round depth)) (depth extra : Nat)
+    (settled : round (depth + 1) = round depth) : round (depth + extra) = round depth := by
+  induction extra with
+  | zero => rfl
+  | succ extra ih =>
+    change round (depth + extra + 1) = round depth
+    rw [next (depth + extra), ih, ← next depth]
+    exact settled
+
+theorem finite_partition_iteration_coarsest {State : Type u} [Finite State]
+    (round : Nat → Setoid State) (update : Setoid State → Setoid State)
+    (next : ∀ depth, round (depth + 1) = update (round depth))
+    (retains : ∀ partition, update partition ≤ round 0) (mono : Monotone update) :
+    let settled := round (Nat.card State - Nat.card (Quotient (round 0)))
+    settled ≤ round 0 ∧ update settled = settled ∧
+      ∀ finer : Setoid State, finer ≤ round 0 → finer ≤ update finer → finer ≤ settled := by
+  let bound := Nat.card State - Nat.card (Quotient (round 0))
+  change round bound ≤ round 0 ∧ update (round bound) = round bound ∧
+    ∀ finer : Setoid State, finer ≤ round 0 → finer ≤ update finer → finer ≤ round bound
+  have shrinks (depth : Nat) : round (depth + 1) ≤ round depth := by
+    induction depth with
+    | zero => rw [next 0]; exact retains _
+    | succ depth ih =>
+      calc
+        round (depth + 1 + 1) = update (round (depth + 1)) := next _
+        _ ≤ update (round depth) := mono ih
+        _ = round (depth + 1) := (next depth).symm
+  obtain ⟨depth, within, settled⟩ := finite_partitions_settle_within_class_bound round shrinks
+  have atBound : round bound = round depth := by
+    calc
+      round bound = round (depth + (bound - depth)) := congrArg round (Nat.add_sub_of_le within).symm
+      _ = round depth := partition_iteration_eq_add_of_settled round update next depth (bound - depth) settled
+  have fixedPoint : update (round bound) = round bound := by
+    rw [atBound, ← next depth]
+    exact settled
+  refine ⟨fixedPoint.symm.le.trans (retains _), fixedPoint, ?_⟩
+  intro finer refines preserved
+  have belowRound (depth : Nat) : finer ≤ round depth := by
+    induction depth with
+    | zero => exact refines
+    | succ depth ih =>
+      rw [next depth]
+      exact le_trans preserved (mono ih)
+  exact belowRound bound
+
 end GCT.Hierarchy

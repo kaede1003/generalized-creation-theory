@@ -98,43 +98,18 @@ theorem stable_le_probability_round (transition : Action → State → Distribut
       fun _ _ same => ⟨retains same, fun action => stable action _ _ same⟩
     exact le_trans candidateLe (probability_successor_partition_mono transition observe ih)
 
-private theorem probability_round_eq_add_of_settled
-    (transition : Action → State → Distribution (Finset.univ : Finset State)) (observe : State → Observation)
-    (round extra : Nat) (settled : probabilityRound transition observe (round + 1) = probabilityRound transition observe round) :
-    probabilityRound transition observe (round + extra) = probabilityRound transition observe round := by
-  induction extra with
-  | zero => rfl
-  | succ extra ih =>
-    change probabilitySuccessorPartition transition observe (probabilityRound transition observe (round + extra)) = _
-    rw [ih]
-    exact settled
-
 theorem probability_round_coarsest_stable (transition : Action → State → Distribution (Finset.univ : Finset State))
     (observe : State → Observation) :
     let partition := probabilityRound transition observe (Nat.card State - Nat.card (Quotient (Setoid.ker observe)))
     partition ≤ Setoid.ker observe ∧ ProbabilityStable transition partition ∧
       ∀ finer : Setoid State, finer ≤ Setoid.ker observe → ProbabilityStable transition finer → finer ≤ partition := by
-  dsimp only
-  obtain ⟨settledAt, within, settled⟩ :=
-    GCT.Hierarchy.finite_partitions_settle_within_class_bound (probabilityRound transition observe)
-      (probability_round_succ_le transition observe)
-  let bound := Nat.card State - Nat.card (Quotient (Setoid.ker observe))
-  change settledAt ≤ bound at within
-  have atBound : probabilityRound transition observe bound = probabilityRound transition observe settledAt := by
-    calc
-      probabilityRound transition observe bound =
-          probabilityRound transition observe (settledAt + (bound - settledAt)) :=
-        congrArg (probabilityRound transition observe) (Nat.add_sub_of_le within).symm
-      _ = probabilityRound transition observe settledAt :=
-        probability_round_eq_add_of_settled transition observe settledAt (bound - settledAt) settled
-  rw [atBound]
-  have gathered {first second : State} (same : probabilityRound transition observe settledAt first second) :
-      probabilitySuccessorPartition transition observe (probabilityRound transition observe settledAt) first second := by
-    change probabilityRound transition observe (settledAt + 1) first second
-    rw [settled]
-    exact same
-  exact ⟨fun _ _ same => (gathered same).1, fun action _ _ same => (gathered same).2 action,
-    fun finer retains stable => stable_le_probability_round transition observe finer retains stable settledAt⟩
+  obtain ⟨retains, settled, maximal⟩ := GCT.Hierarchy.finite_partition_iteration_coarsest
+    (probabilityRound transition observe) (probabilitySuccessorPartition transition observe)
+    (fun _ => rfl) (fun _ _ _ same => same.1) (fun _ _ => probability_successor_partition_mono transition observe)
+  refine ⟨retains, ?_, fun finer hRetains stable =>
+    maximal finer hRetains (fun _ _ same => ⟨hRetains same, fun action => stable action _ _ same⟩)⟩
+  intro action first second same
+  exact (settled.ge same).2 action
 
 theorem probability_round_eq_coarsest_of_enough
     (transition : Action → State → Distribution (Finset.univ : Finset State)) (observe : State → Observation)
@@ -152,6 +127,8 @@ theorem probability_round_eq_coarsest_of_enough
         probabilityRound transition observe (bound + (round - bound)) :=
       congrArg (probabilityRound transition observe) (Nat.add_sub_of_le enough).symm
     _ = probabilityRound transition observe bound :=
-      probability_round_eq_add_of_settled transition observe bound (round - bound) settled
+      GCT.Hierarchy.partition_iteration_eq_add_of_settled
+        (probabilityRound transition observe) (probabilitySuccessorPartition transition observe)
+        (fun _ => rfl) bound (round - bound) settled
 
 end GCT.Branching

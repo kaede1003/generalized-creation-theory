@@ -71,6 +71,7 @@
 | GCT-T065 | 所有有界历史策略与停止规则下，停止存量的期望等于起始存量加累计通量的期望，当且仅当每个动作在每个状态满足一步期望平衡 | WP-07 有界停止通量，新证明 | 有限受控转移，通量按实际动作、前态及后继计入。正概率转移逐条平衡是充分条件，公平零通量反例否定其必要性 | 已验收（本地） |
 | GCT-T066 | 一步残差期望为零时，停止时累计残差的平方期望等于逐步残差平方和的期望。所有有界规则的累计残差平方期望为零，当且仅当每条正概率转移逐条平衡 | WP-07 有界停止残差，新证明 | 有限受控模型。恒等式依赖一步零均值。统一零值判据可取一步点质量策略，无需另加均值前提 | 已验收（本地） |
 | GCT-T067 | 所有同读数状态对在每个动作下的下一读数和单步通量联合分布相同，当且仅当它们在任意共同公开策略和有界停止规则下的停止读数与累计通量联合分布相同 | WP-09 停止通量投影，新证明 | 规则可读公开动作、读数、通量前缀及当前读数。原读数轨迹与单步通量边际分别相同仍可丢失联合信息 | 已验收（本地） |
+| GCT-T068 | 保留原读数的最粗联合通量相容划分，可由按后继类和通量标签汇总概率的细化在至多 `n−c` 轮达到 | WP-09 联合通量细化，新证明 | `n` 为状态数，`c` 为初始读数类数。动作与通量类型可无限。三状态倒数模型达到界 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -303,6 +304,10 @@
 ### GCT-T067 有界停止时的读数与累计通量联合投影
 
 [`same_next_readout_flux_iff_stopped_probabilities` 与 `expected_at_observed_flux_stop_eq_of_same_next`](GCT/Branching/StoppedFluxProjection.lean) 给出逐动作的一步联合分布判据，也保持终点联合结果的任意实值函数的期望。[四状态正反例](Examples/StoppedFluxProjection.lean) 对照公开通量和依赖隐藏态的通量。[复现与范围](ResearchLogs/2026-11-25-WP-09-STOPPED-FLUX-PROJECTION.md)
+
+### GCT-T068 最粗联合通量相容细化
+
+[`flux_probability_round_coarsest_stable` 与 `flux_probability_round_eq_coarsest_of_enough`](GCT/Branching/FluxProbabilityRefinement.lean) 证明最粗性和稳定轮数界。`flux_probability_stable_iff_stopped_probabilities` 将相容性连接到 T067 的商类读数与累计通量联合分布。[三状态倒数模型](Examples/FluxProbabilityRefinement.lean) 达到两轮上界。[复现与范围](ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-REFINEMENT.md)
 
 ## 登记及升级规则
 
