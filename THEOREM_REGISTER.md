@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 49（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 50（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -63,6 +63,7 @@
 | GCT-T057 | 有限状态的受控概率转移中，所有同读数状态对的一步读数分布相同，当且仅当它们对每条共同的有限动作与读数轨迹有相同概率 | WP-09 概率投影，新证明 | 指定马尔可夫转移和动作序列。后继读数支持相同仍可能分歧，充分方向需一步条件对所有同读数状态对成立 | 已验收（本地） |
 | GCT-T058 | 有限状态的受控概率转移中，按同动作进入各类的总概率逐轮细化，至多 `n-c` 轮得到保留原读出的最粗相容分区 | WP-09 概率相容细化，新证明 | `n` 为状态数，`c` 为初始类数。有限轨迹同分布仍可在细化后分开 | 已验收（本地） |
 | GCT-T059 | 状态动作完整编号、转移行是归一化有理数且读数可判等时，精确有理数布尔判定器与对应实数模型的最粗概率相容分区一致 | WP-09 可执行概率判定，新证明 | 转移表需非负。每轮精确对应，`n−1` 轮足以判定，提前停止可能误合并 | 已验收（本地） |
+| GCT-T060 | 在给定有限状态和动作的概率模型中，一步读数相容当且仅当任意公开历史控制器保持同读数起点的有限反馈轨迹同分布 | WP-08 概率反馈，新证明 | 共享公开前缀及动作选择规律。控制器若直接依赖隐藏状态，分别相容的动作也可区分同读数起点 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -263,6 +264,10 @@
 ### GCT-T059 可执行的精确概率细化判定器
 
 [`check_probability_round_correct` 与 `check_probability_equivalence_correct`](GCT/Branching/ProbabilityDecision.lean) 将有理数计算分别连到对应实数模型的指定轮次和最粗相容分区。[运行对照](Examples/ProbabilityDecision.lean) 验证公平模型的合并及七状态模型的第二轮区分。[复现与适用范围](ResearchLogs/2026-11-25-WP-09-PROBABILITY-DECISION.md)
+
+### GCT-T060 公开历史反馈的同分布判据
+
+[`public_feedback_trace_probability_eq_weight_mul` 与 `same_next_reading_probabilities_iff_public_feedback_traces`](GCT/Causality/ProbabilisticFeedback.lean) 把公开控制器下的联合轨迹概率分解为固定动作轨迹概率与沿途动作选择权重，并给出对所有公开控制器的同分布判据。[布尔正反例](Examples/ProbabilisticFeedback.lean) 比较公开读数适应与隐藏状态控制。[复现与审查](ResearchLogs/2026-11-25-WP-08-PROBABILISTIC-FEEDBACK.md)
 
 ## 登记及升级规则
 

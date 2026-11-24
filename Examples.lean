@@ -11,6 +11,7 @@ import Examples.Branching
 import Examples.Realization
 import Examples.ProjectedDynamics
 import Examples.Coupling
+import Examples.ProbabilisticFeedback
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.ProbabilityRefinement
