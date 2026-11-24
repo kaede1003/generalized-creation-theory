@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 4（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
+**研究主命题的「已验收」数为 5（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@
 | GCT-T015 | 合法域上有限全作用的恒等、复合及闭包 | WP-02；docs/RESEARCH_ARCHITECTURE.md | 单标签族对复合可能不闭合，重置可能不可逆；偏作用和关系另需域条件 | 已验收（本地），远端 CI 待运行 |
 | GCT-T016 | 在明确耦合映射下，低层控制能否影响高层并经投影改变低层可观察状态 | H16；WP-08；docs/APPLICATION_CATALOG.md | 高层投影不推出反向控制；需耦合、可达、守恒与独立可识别效应 | 待定义 |
 | GCT-T017 | 给定 WP-01 的布尔模型，存在两合法状态，动作 `true` 从前者转移到后者且读出不同 | WP-01，新构造 | 矛盾约束导致合法域为空，常值读出掩盖状态变化 | 已验收（本地），远端 CI 待运行 |
+| GCT-T018 | 有限样本中因子化粗粒化的纤维大小及等号判据 | WP-05，新证明 | 重复按项计数，可逆动力学下不保证单调 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -41,6 +42,10 @@
 正式声明 `GCT.Examples.SourceState.exists_observable_transition` 位于 [Examples.SourceState](Examples/SourceState.lean)。在 `Raw = Bool × Bool`、`Action = Observation = Bool` 的模型中，合法域要求第二分量为 `true`。存在合法状态 `start`、`finish`，使 `model.act true start = finish ∧ model.observe start ≠ model.observe finish`。显式见证分别为 `(false, true)` 和 `(true, true)`。
 
 主命题及三个反例声明的基础依赖均为 `[]`。源提交、固定版本、完整重现命令、反例和独立审查见 [WP-01 断点](ResearchLogs/2026-11-24-WP-01.md)。远端 CI 未运行于本次提交，暂无运行链接。
+
+### GCT-T018 有限粗粒化的纤维计数
+
+[`length_le_and_eq_iff`](GCT/Entropy/Fibers.lean) 对任意有限样本、可判定相等的两种读数及因子化粗读出，证明精细纤维长度至多为粗纤维长度。相等当且仅当粗纤维中每个样本都具有选定精细读数。重复项按出现次数计数。主命题依赖 `propext` 和 `Quot.sound`。可逆更新下纤维大小交替变化的反例、复现命令和独立审查见 [WP-05](ResearchLogs/2026-11-25-WP-05.md)。
 
 ## 登记及升级规则
 
