@@ -19,3 +19,4 @@ import Examples.Ledger
 import Examples.Stability
 import Examples.Shannon
 import Examples.CategoricalEntropy
+import Examples.PartialActions

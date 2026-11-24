@@ -18,3 +18,4 @@ import GCT.Energy.Ledger
 import GCT.Realization.Stability
 import GCT.Entropy.Shannon
 import GCT.Entropy.Categorical
+import GCT.Generator.Partial
