@@ -57,6 +57,32 @@ noncomputable def expectedSquaredResidualAtBoundedStop
           expectedSquaredResidualAtBoundedStop transition residual policy stop cap
             (history ++ [(action, finish)]) finish (carried + residual action start finish))
 
+theorem expected_squared_residual_at_bounded_stop_congr_on_support
+    (transition : Action → State → Distribution (Finset.univ : Finset State))
+    (first second : Action → State → State → ℝ)
+    (agrees : ∀ action start finish, 0 < (transition action start).mass finish →
+      first action start finish = second action start finish)
+    (policy : List (Action × State) → State → Distribution (Finset.univ : Finset Action))
+    (stop : List (Action × State) → State → Bool) (cap : Nat) (history : List (Action × State))
+    (start : State) (carried : ℝ) :
+    expectedSquaredResidualAtBoundedStop transition first policy stop cap history start carried =
+      expectedSquaredResidualAtBoundedStop transition second policy stop cap history start carried := by
+  induction cap generalizing history start carried with
+  | zero => rfl
+  | succ cap ih =>
+    by_cases stopped : stop history start = true
+    · simp only [expectedSquaredResidualAtBoundedStop, if_pos stopped]
+    · simp only [expectedSquaredResidualAtBoundedStop, if_neg stopped]
+      apply Finset.sum_congr rfl
+      intro action _
+      congr 1
+      apply Finset.sum_congr rfl
+      intro finish listed
+      by_cases positive : 0 < (transition action start).mass finish
+      · rw [agrees action start finish positive, ih]
+      · have zeroMass := le_antisymm (le_of_not_gt positive) ((transition action start).nonnegative finish listed)
+        simp only [zeroMass, zero_mul]
+
 theorem expected_squared_residual_at_bounded_stop_eq
     (transition : Action → State → Distribution (Finset.univ : Finset State))
     (residual : Action → State → State → ℝ)

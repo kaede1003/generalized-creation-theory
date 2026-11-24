@@ -45,6 +45,7 @@ import GCT.Entropy.Prediction
 import GCT.Energy.Ledger
 import GCT.Energy.BoundedFlux
 import GCT.Energy.BoundedResidual
+import GCT.Energy.LedgerRecovery
 import GCT.Realization.Stability
 import GCT.Realization.ContinuousFactorization
 import GCT.Entropy.Shannon

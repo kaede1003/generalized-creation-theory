@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 62（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 63（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -76,6 +76,7 @@
 | GCT-T070 | 联合通量相容恰好允许唯一的精确商转移。商上的公开有界停止可重放原模型的终点联合分布 | WP-09 联合通量商转移，新证明 | 每次同时抽取后继类和通量。通量类型可无限。同一商边可有多种正概率通量 | 已验收（本地） |
 | GCT-T071 | 精确细商的联合转移按粗类重新汇总，逐行等于直接汇总。粗层相容时，两级商核等于直接商核，且给出相同的公开有界停止结果 | WP-09 联合通量商复合，新证明 | 细划分细化粗划分，投影保留通量标签。细层相容和两个边际相同仍不足以得到第二级商核 | 已验收（本地） |
 | GCT-T072 | 状态与通量联合投影在同粗状态上给出相同转移行时，满射下存在唯一精确粗核。标签映射在相关正概率更新上保持加法时，可重放映射后的有界停止结果 | WP-09 状态与通量同步映射，新证明 | 公共历史和初始累计值须对应。一步投影精确仍不足以支持非加性累计映射 | 已验收（本地） |
+| GCT-T073 | 实际账目残差能从已实现的粗边记录唯一恢复，当且仅当同记录转移之间的存量变化之差等于通量之差 | WP-07 粗账残差恢复，新证明 | 可恢复残差时，原过程的有界停止平方期望可用解码残差计算。粗账逐条平衡和细账期望平衡仍可能掩盖细层逐条失衡 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -328,6 +329,10 @@
 ### GCT-T072 同时粗化状态与通量标签
 
 `joint_flux_projection_compatible_iff_exists_unique` 给出精确粗核的判据。`expected_at_joint_flux_projection_eq_of_add_on_support` 检查从指定初始集合出发的正概率累计更新，并保持共同粗层规则下的终点函数期望。平方映射的每步转移概率精确，先累计后映射得 `4`，逐步映射后累计得 `2`。[定理](GCT/Branching/JointFluxProjection.lean) · [见证](Examples/JointFluxProjection.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-09-JOINT-FLUX-PROJECTION.md)
+
+### GCT-T073 粗边记录中的残差恢复
+
+`ledger_residual_decode_iff` 刻画已实现记录上的唯一解码。`ledger_residual_eq_coarse_iff_hidden_balance` 给出直接用粗账公式计算残差的准确条件。`expected_squared_ledger_residual_eq_recovered` 将正概率边上的精确解码用于原过程的有界停止平方期望。[定理](GCT/Energy/LedgerRecovery.lean) · [见证](Examples/LedgerRecovery.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-07-LEDGER-RECOVERY.md)
 
 ## 登记及升级规则
 
