@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 39（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
+**研究主命题的「已验收」数为 40（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@
 | GCT-T047 | 任意索引族有最大共同粗化，且其等值类恰为单路同读数边生成的有限链连通类 | WP-06 公共信息，新证明 | 固定同一源域。联合读出可恢复完整信息时，公共读出仍可能恒定 | 已验收（本地） |
 | GCT-T048 | 逐路相容保证确定动作在联合与公共读出上相容，也保证关系动作在公共读出上相容 | WP-06 观察动态相容，新证明 | 关系式联合相容还需同一个后继匹配各路读数，单路可达集合相同无法排除联合差异 | 已验收（本地） |
 | GCT-T049 | 完整有限动作响应是保留原读出且与每个动作相容的最小细化 | WP-06 最小动态细化，新证明 | 总确定作用。跨有限模型无统一的固定截断长度，完整响应也可能丢失源态信息 | 已验收（本地） |
+| GCT-T050 | 对 `n` 个合法状态、`c` 个初始读数类，检查长度至 `n-c` 足以确定完整响应。可区分状态有长度至多 `n-2` 的区分词，且该界可达到 | WP-06 有限区分长度，新证明 | 总确定动作和有限合法域，动作类型可无限，长度约束与试验数量各自计算 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -213,6 +214,10 @@
 ### GCT-T049 最小动态细化与观测时域
 
 [`response_refines_observation`、`response_preserves_fibers`、`stable_refines_response_iff` 和 `observation_stable_iff_refines_response`](GCT/Hierarchy/ResponseRefinement.lean) 刻画总确定动作下保留原读出的最小相容观察。[有限倒计时模型](Examples/ResponseRefinement.lean) 给出按计数上限变化的精确截断长度，以及不同源态具有相同完整响应的见证。复现及量词范围见 [WP-06 最小动态细化](ResearchLogs/2026-11-25-WP-06-RESPONSE-REFINEMENT.md)。
+
+### GCT-T050 有限源态的区分长度
+
+[`truncated_eq_response_of_settled`、`response_eq_of_agreement_through_class_bound` 和 `distinguishing_word_within_state_bound`](GCT/Hierarchy/FiniteHorizon.lean) 用截断响应等价类的增长给出充分测试长度。在 `n` 个合法状态的模型中，可区分状态的最短区分词至多长 `n-2`。[单动作链](Examples/FiniteHorizon.lean) 对每个 `n≥2` 给出达到此界的反例。复现与边界见 [WP-06 区分长度](ResearchLogs/2026-11-25-WP-06-FINITE-HORIZON.md)。
 
 ## 登记及升级规则
 
