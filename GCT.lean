@@ -11,6 +11,7 @@ import GCT.Hierarchy.CommonObservation
 import GCT.Hierarchy.ObservationDynamics
 import GCT.Hierarchy.ResponseRefinement
 import GCT.Hierarchy.FiniteHorizon
+import GCT.Hierarchy.FiniteDistinguisher
 import GCT.Energy.Invariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
