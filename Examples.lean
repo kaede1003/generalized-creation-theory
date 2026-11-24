@@ -32,6 +32,7 @@ import Examples.TransferBudget
 import Examples.CouplingIntervention
 import Examples.PeriodicPoisson
 import Examples.BranchObservations
+import Examples.PairedBranchObservations
 import Examples.ObservationOrder
 import Examples.ContinuousFactorization
 import Examples.CommonObservation
