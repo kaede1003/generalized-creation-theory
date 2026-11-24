@@ -21,3 +21,4 @@ import GCT.Entropy.Categorical
 import GCT.Generator.Partial
 import GCT.Generator.Relational
 import GCT.Hierarchy.Relational
+import GCT.Causality.Stability
