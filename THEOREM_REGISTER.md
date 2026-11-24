@@ -1,6 +1,6 @@
 # 定理登记册
 
-当前仓库处于基础建设阶段。**研究定理的「已验收」数为 0。** 构建用的最小示例不计入研究成果。历史声明已定位，详情见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。以下工作编号与来源映射不是已给出的证明。
+**研究定理的「已验收」数为 1（本地验收）。** 基础设施冒烟用例单独记录。历史声明及其来源见 [历史材料待导入清单](docs/LEGACY_IMPORT.md)。
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -20,6 +20,13 @@
 | GCT-T014 | 总且单值的实现关系诱导唯一实现函数；观察等价限制可识别性 | docs/UNIFIED_REALIZATION.md | 关系总性与单值性需独立证明；意识标签不构成经验识别 | 待定义 |
 | GCT-T015 | 生成算子在指定作用域上的恒等、复合、闭包及输出可达性 | WP-02；docs/RESEARCH_ARCHITECTURE.md | 关系式/偏函数与全函数不同；复合域、可逆性和非空性须明确 | 待定义 |
 | GCT-T016 | 在明确耦合映射下，低层控制能否影响高层并经投影改变低层可观察状态 | H16；WP-08；docs/APPLICATION_CATALOG.md | 高层投影不推出反向控制；需耦合、可达、守恒与独立可识别效应 | 待定义 |
+| GCT-T017 | 给定 WP-01 的布尔模型，存在两合法状态，动作 `true` 从前者转移到后者且读出不同 | WP-01，新构造 | 矛盾约束导致合法域为空，常值读出掩盖状态变化 | 已验收（本地），远端 CI 待运行 |
+
+### GCT-T017 可观察的合法状态转移
+
+正式声明 `GCT.Examples.SourceState.exists_observable_transition` 位于 [Examples.SourceState](Examples/SourceState.lean)。在 `Raw = Bool × Bool`、`Action = Observation = Bool` 的模型中，合法域要求第二分量为 `true`。存在合法状态 `start`、`finish`，使 `model.act true start = finish ∧ model.observe start ≠ model.observe finish`。显式见证分别为 `(false, true)` 和 `(true, true)`。
+
+主命题及三个反例声明的基础依赖均为 `[]`。源提交、固定版本、完整重现命令、反例和独立审查见 [WP-01 断点](ResearchLogs/2026-11-24-WP-01.md)。远端 CI 未运行于本次提交，暂无运行链接。
 
 ## 登记及升级规则
 
