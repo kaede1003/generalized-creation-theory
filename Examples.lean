@@ -12,3 +12,4 @@ import Examples.Realization
 import Examples.ProjectedDynamics
 import Examples.Coupling
 import Examples.ProjectedBranches
+import Examples.Integrated
