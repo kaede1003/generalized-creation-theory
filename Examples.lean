@@ -4,3 +4,4 @@ import Examples.Generator
 import Examples.Response
 import Examples.Clock
 import Examples.Fibers
+import Examples.Hierarchy
