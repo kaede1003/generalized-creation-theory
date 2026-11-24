@@ -28,6 +28,19 @@ theorem event_probability_eq_sum {branches : Finset Branch} [DecidableEq Readout
     eventProbability weights observe event = ∑ value ∈ event, readingProbability weights observe value :=
   (Finset.sum_fiberwise_eq_sum_filter branches event observe weights.mass).symm
 
+theorem sum_weighted_by_reading {branches : Finset Branch} [DecidableEq Readout]
+    (weights : Distribution branches) (observe : Branch → Readout)
+    (payoff : Readout → ℝ) (readings : Finset Readout) (covers : ∀ branch ∈ branches, observe branch ∈ readings) :
+    (∑ branch ∈ branches, weights.mass branch * payoff (observe branch)) =
+      ∑ reading ∈ readings, readingProbability weights observe reading * payoff reading := by
+  rw [← Finset.sum_fiberwise_of_maps_to (g := observe) (t := readings) covers]
+  apply Finset.sum_congr rfl
+  intro reading _
+  rw [readingProbability, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro branch included
+  rw [(Finset.mem_filter.mp included).2]
+
 theorem event_probabilities_agree_iff {firstBranches : Finset First} {secondBranches : Finset Second}
     [DecidableEq Readout] (firstWeights : Distribution firstBranches) (firstRead : First → Readout)
     (secondWeights : Distribution secondBranches) (secondRead : Second → Readout) :

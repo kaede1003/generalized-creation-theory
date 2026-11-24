@@ -7,3 +7,5 @@
 [FluxProbabilityRefinement.lean](FluxProbabilityRefinement.lean) 证明保留原读数的最粗联合通量相容细化与有限轮数界。[联合通量细化断点](../../ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-REFINEMENT.md)
 
 [FluxProbabilityDecision.lean](FluxProbabilityDecision.lean) 实现精确有理数的联合通量判定，并验证与实数细化逐轮一致。[联合通量判定断点](../../ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-DECISION.md)
+
+[QuotientFlux.lean](QuotientFlux.lean) 构造精确的联合通量商转移，验证公开策略与有界停止的终点重放。[精确商转移断点](../../ResearchLogs/2026-11-25-WP-09-QUOTIENT-FLUX.md)

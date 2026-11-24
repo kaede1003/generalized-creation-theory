@@ -15,19 +15,6 @@ def SameNextReadoutFluxProbabilities (transition : Action → State → Distribu
     readingProbability (transition action first) (fun finish => (observe finish, flux action first finish)) label =
       readingProbability (transition action second) (fun finish => (observe finish, flux action second finish)) label
 
-private theorem weighted_by_reading {Label : Type x} [DecidableEq Label]
-    (weights : Distribution (Finset.univ : Finset State)) (labelOf : State → Label)
-    (payoff : Label → ℝ) (labels : Finset Label) (covers : ∀ finish, labelOf finish ∈ labels) :
-    (∑ finish, weights.mass finish * payoff (labelOf finish)) =
-      ∑ label ∈ labels, readingProbability weights labelOf label * payoff label := by
-  rw [← Finset.sum_fiberwise_of_maps_to (g := labelOf) (t := labels) (fun finish _ => covers finish)]
-  apply Finset.sum_congr rfl
-  intro label _
-  rw [readingProbability, Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro finish included
-  rw [(Finset.mem_filter.mp included).2]
-
 variable [Fintype Action] [AddZeroClass Flux]
 
 /-- The payoff reads only the stopped observation and the accumulated flux. -/
@@ -113,7 +100,8 @@ theorem expected_at_observed_flux_stop_eq_of_same_next
             expectedAtObservedFluxStop transition observe flux policy stop payoff cap
               (history ++ [(action, labelOf start finish)]) finish (carried + flux action start finish)) =
             ∑ label ∈ labels, readingProbability (transition action start) (labelOf start) label * continuation label := by
-        rw [← weighted_by_reading (transition action start) (labelOf start) continuation labels covered]
+        rw [← sum_weighted_by_reading (transition action start) (labelOf start) continuation labels
+          (fun finish _ => covered finish)]
         apply Finset.sum_congr rfl
         intro finish _
         have realized : ∃ representative, observe representative = (labelOf start finish).1 := ⟨finish, rfl⟩
