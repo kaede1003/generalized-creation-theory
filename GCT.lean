@@ -12,3 +12,4 @@ import GCT.Realization.Relation
 import GCT.Hierarchy.Dynamics
 import GCT.Causality.Coupling
 import GCT.Branching.Projected
+import GCT.Time.BranchClock
