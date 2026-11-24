@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `5c4b64b20d07cbadd23ed5ce0879b1bbc1868842`，覆盖 50 项本地验收主命题（GCT-T011 至 GCT-T060）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md)
+核验基准为 `main` 上的 `e0c073d2bd9a361316e06aff5eb2b3957c45e217`，覆盖 59 项本地验收主命题（GCT-T011 至 GCT-T069）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md)
 
 ## 何时能够统一描述
 
@@ -79,23 +79,25 @@
 | 实现与区域稳定 | 最大分量代价下联合增益界等价于各分量的共同界，相同中间代价允许复合界相乘。自然数平方函数可精确实现，绝对差代价下无全域有限增益界。区域闭合、等级零必在区域内、且区域外每步的自然数等级严格下降时，初始等级给出进入区域的步数上界。进入后仍可变化。 [增益定理](../GCT/Realization/Stability.lean) · [平方反例](../Examples/Stability.lean) · [进入上界](../GCT/Causality/Stability.lean) · [区域见证](../Examples/RegionStability.lean) |
 | 采样与历史 | 已知、无噪声采样表上任意布尔信号的完整恢复等价于覆盖全部时刻。未知对齐时，覆盖仍可能不足以确定信号。历史目标经现态和档案恢复的条件是目标在联合读数的原像上恒定。档案固定、后续状态由现态确定时，可恢复的目标范围只能缩小或保持。仅由现态生成补录无法弥补合流造成的损失。 [采样](../GCT/Time/Sampling.lean) · [对齐反例](../Examples/SignalSampling.lean) · [历史恢复](../GCT/Branching/Retrospective.lean) · [历史反例](../Examples/HistoryRecovery.lean) |
 
-隔离核验基准之后证明，有限状态概率转移下，从任意状态出发的每条固定有限动作序列保持实值状态量的期望，当且仅当每个动作在每个状态保持一步期望。每条正概率转移保持原量可保证期望守恒。公平转移可从量值 `1` 走到 `0` 或 `2`，两个分支的量都变化，期望仍为 `1`。改变两条分支的权重，即使后继支持相同，期望也可改变。[期望守恒定理](../GCT/Energy/ExpectedInvariant.lean) · [三状态正反例](../Examples/ExpectedInvariant.lean)
+### 有界随机演化中的守恒与投影
+
+状态有限且转移行非负、归一时，从任意状态出发的每条固定有限动作序列保持实值状态量的期望，当且仅当每个动作在每个状态保持一步期望。每条正概率转移保持原量可保证期望守恒。公平转移可从量值 `1` 走到 `0` 或 `2`，两个分支的量都变化，期望仍为 `1`。后继支持相同而权重改变时，期望也可改变。[期望守恒定理](../GCT/Energy/ExpectedInvariant.lean) · [三状态正反例](../Examples/ExpectedInvariant.lean)
 
 一步均值守恒时，二阶矩的增加量等于一步变化平方的期望。均值与二阶矩在任意起点的所有固定有限动作序列上同时守恒，当且仅当每条正概率转移保持原量。在两位交换模型中，不同后继可有同一个真值总数。三状态模型可分别实现只保留均值或只保留二阶矩，且读数均为非负值。[二阶矩判据](../GCT/Energy/SecondMomentInvariant.lean) · [随机交换](../Examples/SecondMomentInvariant.lean) · [单项守恒反例](../Examples/ExpectedInvariant.lean)
 
 状态和动作有限时，可以预先给定每一阶段的规则，由规则根据当时的完整状态选择动作分布。所有这类有限规则序列从任意起点都保持终点期望，当且仅当每个动作在每个状态上保持一步期望。固定等权混合可能让两个动作的偏移相抵。三状态模型中，反复使用等权混合时期望守恒，若在中间态只选上升动作，一步期望从 `1` 变成 `2`。[随机策略定理](../GCT/Energy/AdaptiveExpectedInvariant.lean) · [三状态正反例](../Examples/AdaptiveExpectedInvariant.lean)
 
-给定有限步数上限，策略和停止决定在下一步抽样前只读取当前状态和已发生历史。所有这类规则保持停止读数期望，当且仅当每个动作在每个状态保持一步期望。公平分支可在不同步数停止，期望仍为一。若看到下一步为零就回选初值一、看到二则选二，得到的期望为 `3/2`。[有界停止定理](../GCT/Time/BoundedStopping.lean) · [停止与回选对照](../Examples/BoundedStopping.lean)
+在有限状态、有限动作模型中，给定有限步数上限，策略和停止决定在下一步抽样前只读取当前状态和已发生历史。所有这类规则保持停止读数期望，当且仅当每个动作在每个状态保持一步期望。公平分支可在不同步数停止，期望仍为一。若看到下一步为零就回选初值一、看到二则选二，得到的期望为 `3/2`。[有界停止定理](../GCT/Time/BoundedStopping.lean) · [停止与回选对照](../Examples/BoundedStopping.lean)
 
 有界停止时，实际发生的每次转移按动作、前态和后继计入一笔有符号通量。若要求所有历史策略和停止规则都满足停止存量期望等于起始存量加累计通量期望，这等价于每个动作在每个状态满足一步期望平衡。偏置模型的起始存量为 `1`，累计期望通量为 `1/2`，停止存量期望为 `3/2`。公平模型在零通量下仍满足期望平衡，两条正概率分支的存量各自变化 `−1` 和 `+1`。[期望通量定理](../GCT/Energy/BoundedFlux.lean) · [三状态对照](../Examples/BoundedFlux.lean)
 
-账目残差为实际存量变化减申报通量。若每个动作在每个状态满足一步期望平衡，则有界停止时累计残差的平方期望等于沿途残差平方和的期望。在所有有界规则和任意起点上要求累计残差的平方期望为零，等价于每条正概率转移平衡。对于单条两步路径，异号残差可在终点抵消，逐条账目仍失衡。[平方恒等式](../GCT/Energy/BoundedResidual.lean) · [有限模型](../Examples/BoundedResidual.lean)
+账目残差为实际存量变化减申报通量。若每个动作在每个状态满足一步期望平衡，则从起始累计值 `b` 出发，有界停止时累计残差的平方期望等于 `b²` 加沿途残差平方和的期望。从零累计开始，要求所有有界规则与任意起点的累计残差平方期望为零，等价于每条正概率转移平衡。这个零值判据无需另加均值前提。对于单条两步路径，异号残差可在终点抵消，逐条账目仍失衡。[平方恒等式](../GCT/Energy/BoundedResidual.lean) · [有限模型](../Examples/BoundedResidual.lean)
 
-同读数起点在任意共同的有界公开策略和停止规则下，有相同的停止读数与累计通量联合分布，当且仅当每个动作在所有同读数状态对上都保持下一读数与当步通量的联合分布。四状态模型的原读数轨迹和一步通量边际分别一致，但依赖隐藏态的通量能把一步联合结果 `(true, 1)` 的概率从 `1/2` 变为零。[联合投影定理](../GCT/Branching/StoppedFluxProjection.lean) · [四状态对照](../Examples/StoppedFluxProjection.lean)
+在有限状态、有限动作模型中，从零通量开始，所有同读数状态对在任意共同的有界公开策略和停止规则下有相同的停止读数与累计通量联合分布，当且仅当每个动作在所有同读数状态对上都保持下一读数与当步通量的联合分布。策略和停止规则读取当前读数及公开的动作、后继读数和通量记录。四状态模型在仅使用原读数的控制下轨迹同分布，且单步通量边际相同，但依赖隐藏态的通量能把一步联合结果 `(true, 1)` 的概率从 `1/2` 变为零。[联合投影定理](../GCT/Branching/StoppedFluxProjection.lean) · [四状态对照](../Examples/StoppedFluxProjection.lean)
 
 从原读数类出发，按每个动作进入各后继类且携带各通量标签的概率逐轮细化，至多 `n−c` 轮得到最粗相容划分。用最终的商类作读数，可应用有界停止的联合分布判据。三状态倒数模型的原读数恒定，通量先区分零态，第二轮才区分状态一和状态二，达到 `3−1=2` 轮上界。[联合通量细化](../GCT/Branching/FluxProbabilityRefinement.lean) · [三状态见证](../Examples/FluxProbabilityRefinement.lean)
 
-完整编号的有理概率转移可直接运行联合通量判定器。每轮比较后继类与通量的精确概率和，标签由比较的两行转移给出。从任意可查询的状态对出发，默认 `n−1` 轮足以判定最粗相容划分。四状态例的原读数和通量边际分别一致，联合结果的概率仅差 `10⁻²⁰`，判定器在第一轮即可分开。[精确判定器](../GCT/Branching/FluxProbabilityDecision.lean) · [运行见证](../Examples/FluxProbabilityDecision.lean)
+完整编号、转移行非负且归一、读数和通量标签可判等时，联合通量判定器逐轮比较精确有理概率和。标签由比较的两行转移给出。从任意可查询的状态对出发，默认 `n−1` 轮足以判定最粗相容划分。四状态例的原读数和通量边际分别一致，联合结果的概率仅差 `10⁻²⁰`，判定器在第一轮即可分开。[精确判定器](../GCT/Branching/FluxProbabilityDecision.lean) · [运行见证](../Examples/FluxProbabilityDecision.lean)
 
 ## 应用对照
 
@@ -115,7 +117,7 @@
 
 ## 隔离复现与证据
 
-固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从已配置工具链及依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并运行三种判定器的对照。
+固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从已配置工具链及依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并运行四种判定器的对照。
 
 ```bash
 (
@@ -124,7 +126,7 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=5c4b64b20d07cbadd23ed5ce0879b1bbc1868842
+  revision=e0c073d2bd9a361316e06aff5eb2b3957c45e217
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -152,10 +154,23 @@ print(f"Verified {len(manifest['packages'])} dependency revisions and tracked so
 PY
   test ! -e "$checkout/.lake/build"
   cd "$checkout"
+  python3 - <<'PYREGISTER'
+from pathlib import Path
+
+rows = [int(row.split('|')[1].strip().removeprefix('GCT-T'))
+        for row in Path('THEOREM_REGISTER.md').read_text().splitlines()
+        if row.startswith('| GCT-T') and '| 已验收（本地' in row]
+assert rows == list(range(11, 70)), rows
+print(f"Verified {len(rows)} registered principal results from T011 to T069")
+PYREGISTER
   lean --version
   python3 scripts/check_lean_policy.py --emit-audit "$scratch/Audit.lean"
   lake --no-cache build
-  lake env lean --root="$scratch" -DwarningAsError=true "$scratch/Audit.lean"
+  if ! lake env lean --root="$scratch" -DwarningAsError=true "$scratch/Audit.lean" > "$scratch/audit.log" 2>&1; then
+    tail -n 30 "$scratch/audit.log"
+    exit 1
+  fi
+  rg 'Checked foundations' "$scratch/audit.log"
   for file in lean-toolchain lake-manifest.json lakefile.lean scripts/check_lean_policy.py .github/workflows/lean-ci.yml; do
     git -C "$repo" show "$revision:$file" | cmp - "$file"
   done
@@ -165,11 +180,13 @@ import Examples.FiniteDistinguisher
 import Examples.RelationalDecision
 import Examples.RelationalRefinement
 import Examples.ProbabilityDecision
+import Examples.FluxProbabilityDecision
 
 open GCT.Hierarchy GCT.Branching
 open GCT.Examples.FiniteDistinguisher (swapResponse)
 open GCT.Examples.RelationalDecision (actions states edge observe)
 open GCT.Examples.ProbabilityDecision (sevenWeights sevenObserve fairWeights fairObserve)
+open GCT.Examples.FluxProbabilityDecision (countdownWeights countdownObserve countdownFlux nearbyFlux)
 
 def deterministicResults : List (Option (List Bool)) :=
   [[false, true], [false]].map fun alphabet =>
@@ -197,7 +214,7 @@ def probabilityResults : List Bool :=
    checkProbabilityEquivalence fairWeights fairObserve 0 1,
    checkProbabilityEquivalence fairWeights fairObserve 0 2]
 
-def nearbyWeights (_ : Fin 1) (start finish : Fin 3) : ℚ :=
+def closeProbabilityWeights (_ : Fin 1) (start finish : Fin 3) : ℚ :=
   let hit : ℚ := if start.val = 1 then 1 / 2 + 1 / (10 ^ 20) else 1 / 2
   if start.val = 2 then if finish.val = 2 then 1 else 0
   else if finish.val = 2 then hit else if finish.val = 0 then 1 - hit else 0
@@ -205,9 +222,20 @@ def nearbyWeights (_ : Fin 1) (start finish : Fin 3) : ℚ :=
 def nearbyObserve (state : Fin 3) : Bool := state.val == 2
 
 def nearbyResults : List Bool :=
-  [checkProbabilityRound nearbyWeights nearbyObserve 0 0 1,
-   checkProbabilityRound nearbyWeights nearbyObserve 1 0 1,
-   checkProbabilityEquivalence nearbyWeights nearbyObserve 0 1]
+  [checkProbabilityRound closeProbabilityWeights nearbyObserve 0 0 1,
+   checkProbabilityRound closeProbabilityWeights nearbyObserve 1 0 1,
+   checkProbabilityEquivalence closeProbabilityWeights nearbyObserve 0 1]
+
+def fluxCountdown : List Bool :=
+  [0, 1, 2].map fun depth =>
+    checkFluxProbabilityRound countdownWeights countdownObserve countdownFlux depth 1 2
+
+def fluxResults : List Bool :=
+  let weights := GCT.Examples.FluxProbabilityDecision.nearbyWeights
+  let readout := GCT.Examples.FluxProbabilityDecision.nearbyObserve
+  [checkProbabilityEquivalence weights readout 0 1,
+   checkFluxProbabilityEquivalence weights readout nearbyFlux 0 1,
+   checkFluxProbabilityEquivalence weights readout nearbyFlux 2 3]
 
 #eval deterministicResults
 #eval relationalResults
@@ -215,17 +243,21 @@ def nearbyResults : List Bool :=
 #eval probabilityRounds
 #eval probabilityResults
 #eval nearbyResults
+#eval fluxCountdown
+#eval fluxResults
 #guard deterministicResults == [some [false, true], none]
 #guard relationalResults == [false, true, true]
 #guard sevenRounds == [true, true, false, false]
 #guard probabilityRounds == [true, true, false]
 #guard probabilityResults == [false, true, false]
 #guard nearbyResults == [true, false, false]
+#guard fluxCountdown == [true, true, false]
+#guard fluxResults == [true, false, true]
 LEAN
 )
 ```
 
-隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 98 个 Lean 文件，从空项目构建目录生成 97 个模块。1,695 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。三类判定器的六组运行结果均通过核对。工具链和依赖编译产物取自云环境，GitHub Actions 查询受代理限制，远端 CI 尚未核实。[本轮验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [44 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 117 个 Lean 文件，从空项目构建目录生成 116 个模块。2,161 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行结果均通过核对。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [50 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [44 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
 
 ## 仍缺的证据
 
