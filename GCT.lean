@@ -33,6 +33,7 @@ import GCT.Branching.Projected
 import GCT.Branching.ProbabilisticProjection
 import GCT.Branching.StoppedFluxProjection
 import GCT.Branching.FluxProbabilityRefinement
+import GCT.Branching.FluxProbabilityDecision
 import GCT.Branching.ProbabilityRefinement
 import GCT.Branching.ProbabilityDecision
 import GCT.Time.BranchClock

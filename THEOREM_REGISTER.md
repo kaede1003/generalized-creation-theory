@@ -72,6 +72,7 @@
 | GCT-T066 | 一步残差期望为零时，停止时累计残差的平方期望等于逐步残差平方和的期望。所有有界规则的累计残差平方期望为零，当且仅当每条正概率转移逐条平衡 | WP-07 有界停止残差，新证明 | 有限受控模型。恒等式依赖一步零均值。统一零值判据可取一步点质量策略，无需另加均值前提 | 已验收（本地） |
 | GCT-T067 | 所有同读数状态对在每个动作下的下一读数和单步通量联合分布相同，当且仅当它们在任意共同公开策略和有界停止规则下的停止读数与累计通量联合分布相同 | WP-09 停止通量投影，新证明 | 规则可读公开动作、读数、通量前缀及当前读数。原读数轨迹与单步通量边际分别相同仍可丢失联合信息 | 已验收（本地） |
 | GCT-T068 | 保留原读数的最粗联合通量相容划分，可由按后继类和通量标签汇总概率的细化在至多 `n−c` 轮达到 | WP-09 联合通量细化，新证明 | `n` 为状态数，`c` 为初始读数类数。动作与通量类型可无限。三状态倒数模型达到界 | 已验收（本地） |
+| GCT-T069 | 完整编号的有限状态动作模型中，精确有理数判定器的各轮结果等价于实数联合通量细化，默认深度判定最粗相容划分 | WP-09 可执行联合通量判定，新证明 | 概率行非负且归一。通量标签只需可判等。两个边际相同且联合概率仅差 `10⁻²⁰` 时仍可区分 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -308,6 +309,10 @@
 ### GCT-T068 最粗联合通量相容细化
 
 [`flux_probability_round_coarsest_stable` 与 `flux_probability_round_eq_coarsest_of_enough`](GCT/Branching/FluxProbabilityRefinement.lean) 证明最粗性和稳定轮数界。`flux_probability_stable_iff_stopped_probabilities` 将相容性连接到 T067 的商类读数与累计通量联合分布。[三状态倒数模型](Examples/FluxProbabilityRefinement.lean) 达到两轮上界。[复现与范围](ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-REFINEMENT.md)
+
+### GCT-T069 精确有理数联合通量判定器
+
+[`check_flux_probability_round_correct` 与 `check_flux_probability_equivalence_correct`](GCT/Branching/FluxProbabilityDecision.lean) 给出逐轮和默认深度的正确性。在[运行见证](Examples/FluxProbabilityDecision.lean)中，三状态模型到第二轮才分开，四状态模型的联合概率仅差 `10⁻²⁰` 时第一轮即分开。[复现与范围](ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-DECISION.md)
 
 ## 登记及升级规则
 

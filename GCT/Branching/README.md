@@ -5,3 +5,5 @@
 [StoppedFluxProjection.lean](StoppedFluxProjection.lean) 验证有界公开停止下联合保留读数和累计通量的精确一步判据。[停止通量投影断点](../../ResearchLogs/2026-11-25-WP-09-STOPPED-FLUX-PROJECTION.md)
 
 [FluxProbabilityRefinement.lean](FluxProbabilityRefinement.lean) 证明保留原读数的最粗联合通量相容细化与有限轮数界。[联合通量细化断点](../../ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-REFINEMENT.md)
+
+[FluxProbabilityDecision.lean](FluxProbabilityDecision.lean) 实现精确有理数的联合通量判定，并验证与实数细化逐轮一致。[联合通量判定断点](../../ResearchLogs/2026-11-25-WP-09-FLUX-PROBABILITY-DECISION.md)

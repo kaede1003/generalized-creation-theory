@@ -16,6 +16,7 @@ import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection
 import Examples.FluxProbabilityRefinement
+import Examples.FluxProbabilityDecision
 import Examples.ProbabilityRefinement
 import Examples.ProbabilityDecision
 import Examples.Integrated
