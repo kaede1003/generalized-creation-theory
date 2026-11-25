@@ -20,6 +20,7 @@ import Examples.SnapshotBranching
 import Examples.SnapshotBranchingBoundary
 import Examples.DatedSnapshotFork
 import Examples.DatedSnapshotBoundary
+import Examples.SnapshotCompactness
 import Examples.Realization
 import Examples.ProjectedDynamics
 import Examples.Coupling

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 109（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T120。基础设施冒烟用例单独记录。[T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 110（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T121。基础设施冒烟用例单独记录。[T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -124,6 +124,7 @@
 | GCT-T118 | 共同记忆与独立重抽在固定自然两步试验下具有相同可见律。实际记忆设假与设真时，共同模型第二步读真概率为 `0`、`1`，直通模型均为 `3/4`。自然联合读出的记忆与第二可见位相等概率分别为 `1`、`5/8` | WP-P1 同一基准上的竞争机制与排除规则 | 控制隔离和读出接口决定可区分性。独立重复的假设用于批量排除界。适配该协议的公开数据未在已核对来源中找到 | 已验收（本地） |
 | GCT-T119 | 可数支撑的离散概率转移中，对所有同原线读数起点及匹配原线指令的有限词，完整原线记录同分布，当且仅当对应一步原线读出律相同。可借逐行精确的原线转移复现有限记录 | WP-L1 从 T111 移除有限状态枚举 | 比较预先指定的指令词。仅核对单一快照首步可能遗漏延迟反馈 | 已验收（本地） |
 | GCT-T120 | 固定初态与归一可测历史转移核在自然数时刻构成唯一的完整原线概率测度，投影到任一有限前缀等于该前缀的联合读出律。可测原线完整律相等恰等价于全部有限前缀联合律相等 | WP-L2 无限时间及观测投影 | 使用序列的积可测结构，有限前缀含时间零。逐时刻边缘可能相同而联合律不同。任意正率的几何等待反馈可使一个无限路径事件可完全区分 | 已验收（本地） |
+| GCT-T121 | 紧致合法域中，日期和各层匹配纤维闭合时，带日期的无限尺度快照有共同合法见证，当且仅当任意有限尺度组都有同日期的共同合法见证 | WP-L3 T110 的有限交扩展 | 空尺度组仍需合法日期。离散自然数域中的递增阈值说明非紧致时可逐有限满足、整体无解 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -564,6 +565,10 @@
 ### GCT-T120 完整原线概率律由有限前缀唯一确定
 
 `exists_unique_observed_trajectory_law` 从固定初态和归一可测的逐历史核构造唯一的原线路径律。`observed_trajectory_laws_eq_iff_prefix_laws_eq` 把完整等价化为所有联合前缀相等，隐藏状态类型可以不同。`feedback_alarm_at` 和 `feedback_ever_alarm` 给出微小反馈的精确累计例。独立验收核对了时间零、不同隐藏状态域和相同单时刻边缘的情形。[可测路径律源码](GCT/Branching/InfiniteTrace.lean) · [累积反例](Examples/InfiniteTraceFeedback.lean) · [复验记录](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md)
+
+### GCT-T121 紧致合法域中的无限尺度快照实现
+
+`dated_snapshot_attainable_iff_finite_on_compact` 把日期纤维与各尺度纤维同时限制到既定紧致合法域。每有限尺度组有共同合法见证，恰等价于完整快照可实现。`dated_snapshot_attainable_iff_finite_on_compact_of_continuous` 在 Hausdorff 值域中由读出的连续性提供闭性。正例用不同长度的布尔前缀，非紧致反例用自然数阈值。[Lean 定理](GCT/Branching/SnapshotCompactness.lean) · [正反例](Examples/SnapshotCompactness.lean) · [独立复验](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md)
 
 ## 登记及升级规则
 
