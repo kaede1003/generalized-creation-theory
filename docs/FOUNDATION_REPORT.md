@@ -90,6 +90,8 @@
 
 若每条完整读数序列独立重抽隐藏状态，并在同条序列内保留该状态，`N>0` 条样本的前 `k` 位全真频率是第 `k` 阶偏置矩 `Mₖ` 的无偏估计，方差为 `Mₖ(1−Mₖ)/N≤1/(4N)`。四条样本的两状态带噪例给出 `M₂=5/16` 和方差 `55/1024`。若所有序列共享一个随机隐藏状态，即使每条序列的边缘分布相同，频率方差也可对任意正样本数保持 `1/4`。[定理](../GCT/Causality/BinaryPrefixMomentSampling.lean) · [正例](../Examples/BinaryPrefixMomentSampling.lean) · [反例](../Examples/BinaryPrefixMomentSamplingBoundary.lean)
 
+对同一批 `N>0` 条独立序列，用各自的全真前缀频率估计第 `1` 至第 `K` 阶矩。它们同时满足绝对误差不超过 `τ>0` 的概率至少为 `1−K/(4Nτ²)`，其中 `K` 不超过单条序列长度。不同阶数的频率可以相关。两阶矩、64 条样本且容许误差 `1/4` 的对照给出至少 `7/8` 的保证。共用一个隐藏状态的反例中，单阶误差可始终超过 `1/4`，尽管每条序列的边缘分布正确。[定理](../GCT/Causality/BinaryPrefixMomentConfidence.lean) · [正例](../Examples/BinaryPrefixMomentConfidence.lean) · [反例](../Examples/BinaryPrefixMomentConfidenceBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
@@ -344,6 +346,6 @@ PYFIXTURE
 
 ## 仍缺的证据
 
-- **原始历史证明。** LEG-01 至 LEG-03 原始 ZIP 当前缺失。清单保存此前记录的来源和摘要。重新核验和重放需从匹配登记摘要的 LEG-01 开始，再复核内嵌的版本链。当前仓库的构建结果无法为历史证明提供新的复现证据。[原始材料清单](LEGACY_IMPORT.md) · [WP-00 断点](../ResearchLogs/2026-11-24-WP-00.md)
+- **原始历史证明。** 用户上传的 LEG-03 与内嵌 LEG-02、LEG-01 均匹配登记摘要。三个历史包的 Lean 重放和依赖审计仍待完成，从 LEG-01 开始。[原始材料清单](LEGACY_IMPORT.md) · [WP-00 恢复点](../ResearchLogs/2026-11-25-WP-00-ARCHIVE-RECOVERY.md)
 - **数学扩展。** 判定器目前适用于完整枚举的有限输入。有限后继定理给出任意深度匹配的条件。一般概率空间、任意目标的可计算恢复及连续稳定性仍需分别研究。
 - **经验对应。** 本轮的预测与反例限于指定数学模型。物质、意识、思想、传统神通、引力与推进及实际平行宇宙的物理或心理对应仍缺独立证据。[应用范围](APPLICATION_CATALOG.md)

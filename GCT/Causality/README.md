@@ -37,3 +37,5 @@
 [BinaryWordMisfitStability.lean](BinaryWordMisfitStability.lean) 合并完整分布拟合误差与校准误差，控制参考偏置类的恢复。[恢复误差断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-MISFIT-STABILITY.md)
 
 [BinaryPrefixMomentSampling.lean](BinaryPrefixMomentSampling.lean) 给出独立完整读数序列的前缀频率的无偏性与精确方差。[样本矩误差断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-PREFIX-MOMENT-SAMPLING.md)
+
+[BinaryPrefixMomentConfidence.lean](BinaryPrefixMomentConfidence.lean) 将单阶方差界转成同一批样本上多个前缀矩的同时误差保证。[同时误差断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-PREFIX-MOMENT-CONFIDENCE.md)

@@ -52,6 +52,8 @@ import Examples.BinaryWordMisfitStability
 import Examples.BinaryWordMisfitStabilityBoundary
 import Examples.BinaryPrefixMomentSampling
 import Examples.BinaryPrefixMomentSamplingBoundary
+import Examples.BinaryPrefixMomentConfidence
+import Examples.BinaryPrefixMomentConfidenceBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection
