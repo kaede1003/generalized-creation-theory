@@ -41,6 +41,8 @@ import Examples.BinaryBiasComparisonBoundary
 import Examples.UniformBinaryIdentification
 import Examples.BinaryMomentStability
 import Examples.BinaryMomentStabilityBoundary
+import Examples.BinaryWordStability
+import Examples.BinaryWordStabilityBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 81（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 82（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -95,6 +95,7 @@
 | GCT-T089 | 两个模型的偏置并集大小至多为 `m+1` 时，`m` 次同状态条件独立二值读取的完整分布相等，等价于加权偏置分布相等 | WP-08 跨通道偏置分布比较，新证明 | 允许不同隐藏状态域和通道。加权偏置分布相等时任意长度的读数分布相等。每个模型只有两个偏置时，仍可出现两次读数完全相同的不同模型 | 已验收（本地） |
 | GCT-T090 | 各模型至多有 `d` 个偏置时，`m` 次读取能统一比较任意两个模型的加权偏置分布，当且仅当 `2d ≤ m+1` | WP-08 跨通道统一读取阈值，新证明 | `d≥1` 时最少为 `2d−1`。等距交错偏置和归一化二项式权重在所有更短长度上给出相同读数分布，但加权偏置分布不同 | 已验收（本地） |
 | GCT-T091 | 已知有限偏置上，各偏置类总质量的误差至多为矩误差上界乘以该类拉格朗日多项式的绝对系数和 | WP-08 矩反演稳定性，新证明 | 已有两偏置实例达到该界。允许偏置任意接近时，即使所有阶矩误差都任意小，某类质量误差仍可为一 | 已验收（本地） |
+| GCT-T092 | 固定通道下，完整读数分布的总变差控制读取长度以内的每阶矩误差，并在 `m+1≥d` 时控制各偏置类的质量误差 | WP-08 读数分布稳定性，新证明 | `d` 是不同偏置个数。类质量界含目标类的绝对系数和。一次读取的正例可取等，读取长度不足时总变差为零也可对应不同类质量 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -423,6 +424,10 @@
 ### GCT-T091 已知偏置上的矩反演稳定性
 
 `binary_prior_mass_sub_eq_sum_moment_differences` 把一个质量差写成对应矩差的精确线性组合。`abs_binary_bias_prior_mass_sub_le_moment_error` 给出各偏置类的误差界，包括通道行有重合偏置时的总质量。[重建](GCT/Causality/BinaryMomentReconstruction.lean) · [稳定性](GCT/Causality/BinaryMomentStability.lean) · [正例](Examples/BinaryMomentStability.lean) · [反例](Examples/BinaryMomentStabilityBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-MOMENT-STABILITY.md)
+
+### GCT-T092 由总变差控制读数矩和偏置类质量
+
+`abs_binary_word_moment_sub_le_total_variation` 将完整读数分布的总变差用于全真前缀事件。`abs_binary_bias_prior_mass_sub_le_word_total_variation` 把该界代入类质量的矩反演界。[总变差](GCT/Entropy/TotalVariation.lean) · [读数矩](GCT/Causality/BinaryWordTotalVariation.lean) · [稳定性](GCT/Causality/BinaryWordStability.lean) · [正例](Examples/BinaryWordStability.lean) · [反例](Examples/BinaryWordStabilityBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-WORD-STABILITY.md)
 
 ## 登记及升级规则
 

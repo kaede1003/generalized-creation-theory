@@ -44,6 +44,7 @@ import GCT.Causality.BinaryBiasIdentification
 import GCT.Causality.BinaryBiasComparison
 import GCT.Causality.UniformBinaryIdentification
 import GCT.Causality.BinaryMomentStability
+import GCT.Causality.BinaryWordStability
 import GCT.Branching.Projected
 import GCT.Branching.ProbabilisticProjection
 import GCT.Branching.StoppedFluxProjection

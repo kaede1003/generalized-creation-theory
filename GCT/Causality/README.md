@@ -25,3 +25,5 @@
 [CrossBinaryMoments.lean](CrossBinaryMoments.lean) 给出跨通道读数分布与偏置矩相等的等价条件。[UniformBinaryIdentification.lean](UniformBinaryIdentification.lean) 证明每侧至多有 `d` 个偏置时的统一最少读取次数。[统一阈值断点](../../ResearchLogs/2026-11-25-WP-08-UNIFORM-BINARY-IDENTIFICATION.md)
 
 [BinaryMomentReconstruction.lean](BinaryMomentReconstruction.lean) 给出类质量差的矩表示。[BinaryMomentStability.lean](BinaryMomentStability.lean) 量化矩误差对各偏置类质量的影响。[矩反演稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-MOMENT-STABILITY.md)
+
+[BinaryWordTotalVariation.lean](BinaryWordTotalVariation.lean) 用完整读数分布的总变差界定偏置矩误差。[BinaryWordStability.lean](BinaryWordStability.lean) 将这一界传给各类质量。[读数分布稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-STABILITY.md)
