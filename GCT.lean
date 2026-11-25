@@ -26,6 +26,7 @@ import GCT.Energy.SecondMomentInvariant
 import GCT.Energy.AdaptiveExpectedInvariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
+import GCT.Branching.SharedReunion
 import GCT.Branching.ForkIndependence
 import GCT.Branching.SnapshotInitialization
 import GCT.Branching.SnapshotCompactness
@@ -52,6 +53,8 @@ import GCT.Causality.TwoStageFeedbackSharpness
 import GCT.Causality.FeedbackProxyCalibration
 import GCT.Causality.FeedbackRobustInterval
 import GCT.Causality.MatchedFeedback
+import GCT.Causality.AutonomousTrace
+import GCT.Causality.MonotoneInputIdentification
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn

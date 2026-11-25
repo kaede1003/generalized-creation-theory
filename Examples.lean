@@ -77,6 +77,9 @@ import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback
 import Examples.TwoStageFeedback
 import Examples.MatchedFeedback
+import Examples.AutonomousTrace
+import Examples.MonotoneInputIdentification
+import Examples.SharedReunion
 import Examples.ObservationCoupling
 import Examples.JointRecordIdentifiability
 import Examples.JointRecordForest
