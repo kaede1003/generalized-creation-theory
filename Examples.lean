@@ -85,6 +85,9 @@ import Examples.ProbabilityDecision
 import Examples.Integrated
 import Examples.IntegratedGeneration
 import Examples.IntegratedGenerationBoundary
+import Examples.IntegratedHistory
+import Examples.IntegratedInformation
+import Examples.IntegratedFeedback
 import Examples.BranchClocks
 import Examples.BoundedStopping
 import Examples.BoundedFlux

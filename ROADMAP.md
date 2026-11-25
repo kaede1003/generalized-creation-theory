@@ -26,7 +26,7 @@
 
 ### 阶段接续
 
-第一阶段已验证两个有限层级的共同分布和受控共同转移。相同的重叠边缘允许两层逐行构造，三个成对规律仍可整体冲突。第二阶段的 T115–T116 已在同一个共享记忆模型中连接确定与随机生成、共同读出和守恒。WP-I3 接着用该模型的合法历史核对内部钟、信息、反馈和快照分叉。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
+第一阶段已验证有限共同分布、受控共同转移与多层相容边界。第二阶段已在同一个共享记忆模型中连接两种生成、共同读出、守恒、内部钟、信息、反馈和快照分叉。第三阶段从 WP-P1 开始，以同一两步测试比较共同记忆与直通机制。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
 
 ## 完成与停止条件
 

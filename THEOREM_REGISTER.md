@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 105（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 106（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -120,6 +120,7 @@
 | GCT-T114 | 两个有限局部内核在合法共同状态上具有保留各自完整后继边缘的共同转移，当且仅当每个共同指令和合法起点的下一共同读数同分布。逐步边缘精确投影保持有限轨迹概率 | WP-U2 共同受控转移 | 运行实例另需合法初态。轨迹使用固定指令记录。三组局部成对律在各重叠同分布仍可无法共同实现 | 已验收（本地） |
 | GCT-T115 | 将合法域上的确定性动作转为点质量转移后，从给定初态出发的每条有限指令与读数记录的概率，等于它与同指令词确定记录相符的指示值 | WP-I1 共用确定性与概率轨迹 | 逐步记录动作完成后的读数。终点读数相同仍可有不同前缀。可见的随机后继能产生介于零与一之间的概率 | 已验收（本地） |
 | GCT-T116 | 八状态模型的两层读数恰在共享记忆一致时可以联合实现。给定共同写入分布，联合转移精确保留两侧局部轨迹，点质量写入复现确定模式，指定随机模式在正概率后继上保标签 | WP-I2 共同合法域上的确定和随机生成 | 同样合法的局部读数可因记忆相反而无法联合。单侧改动写入律会破坏转移相容。左层全部有限轨迹仍可隐藏标签 | 已验收（本地） |
+| GCT-T117 | 在共享记忆模型的同一历史中，合法扩展推进记录钟，记忆读出使下一可见位条件熵降为零。读取记忆的反馈保留概率为 `3/4`，只读可见历史至多 `5/8`。从同一合法快照的续支在第三步才出现可见概率差 | WP-I3 内部钟、信息与合法分叉 | 完整终态仍可隐藏日期。控制对照限定首指令及两步评分。相反记忆阻止同日读出拼接，共享指令改变可能影响后续可见位 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -544,6 +545,10 @@
 ### GCT-T116 同一合法域上的确定与随机生成
 
 `exists_shared_state_iff` 给出共享记忆相容的精确判据。`trace_probability_left_projection` 和 `trace_probability_right_projection` 针对任意共同写入分布保留两侧轨迹，点分布模式等于 T115 的确定核。指定随机模式每步正概率后继保标签，故有限期望守恒。同一两步左记录由两模式赋予 `1`、`9/16`。可单独实现的局部读数可能静态冲突，单边写入概率 `3/4` 对 `1/4` 可使后续转移无解。[共同模型](Examples/IntegratedGeneration.lean) · [守恒与反例](Examples/IntegratedGenerationBoundary.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md)
+
+### GCT-T117 共享历史的钟、信息、反馈与分支
+
+`same_source_different_ticks` 及 `no_source_clock_recovers_history_tick` 给出完整状态相同而日期不同的合法见证。两个条件熵分别为 `h(3/4)>0` 和 `0`。两步记忆保留事件的可见策略得分为 `3/8+q/4`，其中 `q` 是在首条可见记录后选择真指令的概率。合法快照的两条分支先有相同读数，再以 `3/4`、`1/4` 的概率读真。同日相反记忆的拼接无共同见证。[时钟与分叉](Examples/IntegratedHistory.lean) · [条件信息](Examples/IntegratedInformation.lean) · [反馈](Examples/IntegratedFeedback.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md)
 
 ## 登记及升级规则
 
