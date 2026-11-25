@@ -19,3 +19,5 @@
 [BinaryWordIdentification.lean](BinaryWordIdentification.lean) 给出从固定通道的联合读数分布识别整个先验的充要条件及最少读取次数。[识别次数断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-IDENTIFICATION.md)
 
 [BinaryBiasClasses.lean](BinaryBiasClasses.lean) 将状态分布沿实际出现的偏置聚合。[BinaryBiasIdentification.lean](BinaryBiasIdentification.lean) 给出识别偏置类总质量的精确阈值。[类质量识别断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-IDENTIFICATION.md)
+
+[CommonBinaryBias.lean](CommonBinaryBias.lean) 将两个不同二值通道嵌入共同偏置域。[BinaryBiasComparison.lean](BinaryBiasComparison.lean) 给出跨通道加权偏置分布的识别条件。[跨通道比较断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-COMPARISON.md)

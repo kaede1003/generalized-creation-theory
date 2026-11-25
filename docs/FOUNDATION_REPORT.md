@@ -72,6 +72,8 @@
 
 固定已知的二值通道下，共享同一条件真值概率的状态组成一类。读数分布只依赖各类的先验总质量。若有 `d≥1` 个不同真值概率，只需 `d−1` 次读取就能唯一识别所有类质量，少于该次数时会有不同类质量给出相同完整分布。三个状态中有两个偏置相同的例子具有两类，一次读取就够，类内的逐状态质量仍可变化。[定理](../GCT/Causality/BinaryBiasIdentification.lean) · [正例](../Examples/BinaryBiasIdentification.lean) · [反例](../Examples/BinaryBiasIdentificationBoundary.lean)
 
+比较两个隐藏状态类型或通道都可不同的模型时，可把两者的先验推到偏置并集上。如果并集含 `r` 个偏置，`m+1≥r` 时，完整读数分布相等就意味着两模型在每个偏置上的总质量相等。相同的加权偏置分布在任何读取长度上都产生同一分布。两个模型各有两个不同的偏置时，仍可在两次读取上完全一致，第三次才区分。[定理](../GCT/Causality/BinaryBiasComparison.lean) · [正例](../Examples/BinaryBiasComparison.lean) · [反例](../Examples/BinaryBiasComparisonBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 78（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 79（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -92,6 +92,7 @@
 | GCT-T086 | 保留同一个有限高层状态作 `m` 次条件独立二值读取时，两个先验的完整读数分布相等，当且仅当条件真值概率的第 `0` 至第 `m` 阶矩相等 | WP-08 多次二值回传，新证明 | 每次使用同一固定通道。两次读数分布即使相同，三次也可区分先验。条件边缘相同的依赖读数可能丢失二阶矩 | 已验收（本地） |
 | GCT-T087 | 同一有限高层状态的 `m` 次条件独立二值读取能唯一识别整个先验，当且仅当各状态的条件真值概率两两不同且状态数至多为 `m+1` | WP-08 先验识别最少读取次数，新证明 | 非空域且偏置两两不同时，最少读取次数为状态数减一。两个状态的偏置重合时，任意有限次数都有同分布的不同点先验 | 已验收（本地） |
 | GCT-T088 | 固定通道上，`m` 次同状态条件独立二值读取能识别各条件真值概率类的总质量，当且仅当不同真值概率的个数至多为 `m+1` | WP-08 偏置类质量识别，新证明 | 同一偏置类的内部质量可改变而保持任意长度的完整读数分布。次数不足时，不同类质量也可能对应同一完整分布 | 已验收（本地） |
+| GCT-T089 | 两个模型的偏置并集大小至多为 `m+1` 时，`m` 次同状态条件独立二值读取的完整分布相等，等价于加权偏置分布相等 | WP-08 跨通道偏置分布比较，新证明 | 允许不同隐藏状态域和通道。加权偏置分布相等时任意长度的读数分布相等。每个模型只有两个偏置时，仍可出现两次读数完全相同的不同模型 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -408,6 +409,10 @@
 ### GCT-T088 重合偏置的类质量识别
 
 `binary_word_return_eq_bias_class_return` 证明高层混合读数经偏置类分布分解。`binary_word_return_identifies_bias_prior_iff` 利用任意类分布均可提升到高层先验，给出类数对应的精确读取阈值。[偏置类](GCT/Causality/BinaryBiasClasses.lean) · [定理](GCT/Causality/BinaryBiasIdentification.lean) · [正例](Examples/BinaryBiasIdentification.lean) · [反例](Examples/BinaryBiasIdentificationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-IDENTIFICATION.md)
+
+### GCT-T089 不同通道的加权偏置分布比较
+
+`binary_word_return_eq_iff_common_bias_prior` 把两个通道的偏置嵌入同一个有限集合，比较其先验推送分布。`binary_word_return_eq_of_same_common_bias_prior` 将偏置分布相等推广到任意长度的观测等价。[共同偏置域](GCT/Causality/CommonBinaryBias.lean) · [定理](GCT/Causality/BinaryBiasComparison.lean) · [正例](Examples/BinaryBiasComparison.lean) · [反例](Examples/BinaryBiasComparisonBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-COMPARISON.md)
 
 ## 登记及升级规则
 
