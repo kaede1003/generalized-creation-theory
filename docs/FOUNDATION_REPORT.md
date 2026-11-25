@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `e0c073d2bd9a361316e06aff5eb2b3957c45e217`，覆盖 59 项本地验收主命题（GCT-T011 至 GCT-T069）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md)
+核验基准为 `main` 上的 `cc885cefbe6e3e95e69627aa4f003c6fab5808d3`，覆盖 66 项本地验收主命题（GCT-T011 至 GCT-T076）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md)
 
 ## 何时能够统一描述
 
@@ -99,11 +99,11 @@
 
 完整编号、转移行非负且归一、读数和通量标签可判等时，联合通量判定器逐轮比较精确有理概率和。标签由比较的两行转移给出。从任意可查询的状态对出发，默认 `n−1` 轮足以判定最粗相容划分。四状态例的原读数和通量边际分别一致，联合结果的概率仅差 `10⁻²⁰`，判定器在第一轮即可分开。[精确判定器](../GCT/Branching/FluxProbabilityDecision.lean) · [运行见证](../Examples/FluxProbabilityDecision.lean)
 
-隔离基准之后证明，恰在划分满足联合通量相容时，商上存在唯一精确转移规律。每步共同抽样后继类和该步通量。从原状态和对应商类出发，使用相同的公开策略、有限步数上限及停止规则，可复现读数与累计通量的终点联合分布。公开读数可以是商类本身，也可以由商类解码。四状态模型中，同一后继类携带通量零与一的概率各为 `1/4`，必须保留这两种联合结果。[精确商转移定理](../GCT/Branching/QuotientFlux.lean) · [四状态见证](../Examples/QuotientFlux.lean)
+恰在划分满足联合通量相容时，商上存在唯一精确转移规律。每步共同抽样后继类和该步通量。从原状态和对应商类出发，使用相同的公开策略、有限步数上限及停止规则，可复现读数与累计通量的终点联合分布。公开读数可以是商类本身，也可以由商类解码。四状态模型中，同一后继类携带通量零与一的概率各为 `1/4`，必须保留这两种联合结果。[精确商转移定理](../GCT/Branching/QuotientFlux.lean) · [四状态见证](../Examples/QuotientFlux.lean)
 
 给定细划分到粗划分的映射，保留通量，把精确细商的每行后继结果按粗类汇总，与从源模型直接汇总该行一致。只有当同粗类的各条汇总行完全相同时，才可以得到只依赖粗类的第二级商核。此时两级商核与直接商核相等，共用粗层公开规则时，有界停止的公开读数与累计通量联合分布也一致。读数与通量边际分别相同仍可能遗漏这种联合一致性。[商转移复合定理](../GCT/Branching/QuotientFluxComposition.lean) · [复合与失败见证](../Examples/QuotientFluxComposition.lean)
 
-状态和通量标签可以同时映射。状态映射满射时，精确粗核存在且唯一，恰当同一粗状态的各原状态给出相同的映射后联合转移。若标签映射在允许到达的累计值和正概率转移上保持加法，共用投影后的公开历史时，也可复现映射后的停止读数与累计通量。平方映射在每步通量都为一时保持一步转移，但两步原累计的平方为 `4`，逐步平方后累计为 `2`。[同步映射定理](../GCT/Branching/JointFluxProjection.lean) · [正反例](../Examples/JointFluxProjection.lean)
+状态和通量标签可以同时映射。状态映射满射时，精确粗核存在且唯一，恰当同一粗状态的各原状态给出相同的映射后联合转移。若标签映射在正概率更新下封闭的「状态、累计值」域上保持加法，从域内起点与对应初始累计值出发、共用投影后的公开历史，也可复现映射后的停止读数与累计通量。平方映射在每步通量都为一、从零开始时给出相同的一步结果。两步原累计的平方为 `4`，逐步平方后累计为 `2`。[同步映射定理](../GCT/Branching/JointFluxProjection.lean) · [正反例](../Examples/JointFluxProjection.lean)
 
 给定动作、粗前态、粗后态和通量标签，实际账目残差能在已实现记录上唯一恢复，恰当同记录转移的存量变化之差恰好等于通量之差。只要两项的差可确定，两项本身仍可分别隐藏。三状态反例的粗账逐条平衡，细账也在期望下平衡，但同一粗记录对应 `−2` 和 `+2` 的细层残差，公平一步的平方期望为 `4`。[残差恢复定理](../GCT/Energy/LedgerRecovery.lean) · [模型对照](../Examples/LedgerRecovery.lean)
 
@@ -111,7 +111,7 @@
 
 即使同一粗边含多个细层残差，只要同粗类的每个起点都给出同样的「后继类、公开标签、残差」联合转移，就有唯一精确商核。每次联合抽样，再把标签加入公开历史、残差加入累计值，可复现公开有界停止的终点分布。三状态账目可用等权残差 `−2` 和 `+2` 重放。四状态对照的公开转移与残差边际各自相同，某个联合结果的概率却分别为 `1/4` 与 `0`。[定理](../GCT/Energy/HiddenLedgerReplay.lean) · [正例](../Examples/HiddenRewardReplay.lean) · [反例](../Examples/HiddenRewardIncompatibility.lean)
 
-只重放累计残差的均值、二阶矩和更一般的二次终点函数时，逐个「后继粗类、公开标签」转移格匹配质量、加权残差及加权残差平方就足够。正例的两个残差分布具有相同低阶矩，一步四阶矩分别为 `1` 和 `4`。反例保留各格质量和二阶矩，也保留整个残差边际，但改变了继续分支的一阶矩。同一公开停止规则给出平方期望 `1/2` 和 `5/2`。[矩重放定理](../GCT/Energy/StoppedLedgerMoments.lean) · [正例](../Examples/StoppedRewardMomentReplay.lean) · [反例](../Examples/StoppedRewardMomentBoundary.lean)
+只重放累计残差的均值、二阶矩和更一般的二次终点函数时，逐个「后继粗类、公开标签」转移格匹配质量、加权残差及加权残差平方就足够。这三项一致等价于所有按格选系数的单步二次测试期望一致。正例的两个残差分布具有相同低阶矩，一步四阶矩分别为 `1` 和 `4`。反例保留各格质量和二阶矩，也保留整个残差边际，但改变了继续分支的一阶矩。同一公开停止规则给出平方期望 `1/2` 和 `5/2`。[单步判据](../GCT/Branching/RewardMoments.lean) · [矩重放定理](../GCT/Energy/StoppedLedgerMoments.lean) · [正例](../Examples/StoppedRewardMomentReplay.lean) · [反例](../Examples/StoppedRewardMomentBoundary.lean)
 
 ## 应用对照
 
@@ -140,7 +140,7 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=e0c073d2bd9a361316e06aff5eb2b3957c45e217
+  revision=cc885cefbe6e3e95e69627aa4f003c6fab5808d3
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -174,8 +174,8 @@ from pathlib import Path
 rows = [int(row.split('|')[1].strip().removeprefix('GCT-T'))
         for row in Path('THEOREM_REGISTER.md').read_text().splitlines()
         if row.startswith('| GCT-T') and '| 已验收（本地' in row]
-assert rows == list(range(11, 70)), rows
-print(f"Verified {len(rows)} registered principal results from T011 to T069")
+assert rows == list(range(11, 77)), rows
+print(f"Verified {len(rows)} registered principal results from T011 to T076")
 PYREGISTER
   lean --version
   python3 scripts/check_lean_policy.py --emit-audit "$scratch/Audit.lean"
@@ -271,7 +271,7 @@ LEAN
 )
 ```
 
-隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 117 个 Lean 文件，从空项目构建目录生成 116 个模块。2,161 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行结果均通过核对。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [50 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [44 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-54.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 137 个 Lean 文件，从空项目构建目录生成 136 个模块。2,672 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照均通过，合计 24 个判定结果。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [50 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
 
 ## 仍缺的证据
 
