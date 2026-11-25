@@ -7,6 +7,7 @@ import GCT.Time.CausalClock
 import GCT.Time.UnitCausalClock
 import GCT.Time.LongestPathClock
 import GCT.Time.Sampling
+import GCT.Time.Reparametrization
 import GCT.Entropy.Fibers
 import GCT.Hierarchy.Projection
 import GCT.Hierarchy.ObservationOrder

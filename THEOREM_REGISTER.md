@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 90（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 91（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -104,6 +104,7 @@
 | GCT-T098 | `N>0` 条独立完整序列上，第 `1` 至第 `K≤m` 阶的矩估计同时误差不超过 `τ>0` 的概率至少为 `1−K/(4Nτ²)` | WP-08 前缀矩同时误差保证，新证明 | 所有频率由同一批样本计算。并集界容许不同阶数的频率相关。共享隐藏状态反例中，即使各序列边缘正确，同时成功概率也可为零 | 已验收（本地） |
 | GCT-T099 | 已知 `d` 个偏置类且 `m≥d−1` 时，`N>0` 条独立同分布序列的矩估计给出全类质量误差 `τ>0` 乘各自非恒定系数绝对值之和的同时界，概率至少 `1−(d−1)/(4Nτ²)` | WP-08 有限样本类质量估计，新证明 | 每条序列独立地从同一先验抽出状态，同条序列内保留状态并条件独立读取。线性估计之和为一，单类估计可为负。保证适用于类总质量和固定校准通道 | 已验收（本地） |
 | GCT-T100 | 总和为一的有符号权重截零并归一化后得到合法分布。相对任意真实分布的总绝对误差至多为原误差除以保留的正权重总和 `S`。T099 的事件同时给出修正分布的总变差界 | WP-08 有限样本分布修正，新证明 | `1/S` 可取等。原权重未归一时误差可增加。修正可使原本无偏的类质量估计有偏 | 已验收（本地） |
+| GCT-T101 | 固定联合读出的可达像和全部逐点规律在重参数化下保持，当且仅当每种原有读数组合仍有代表。相对于给定先后关系，所有原先后对有效的二点规律可传到新先后对，当且仅当映射保序 | WP-04 接续 LEG-03，固定读出精确条件与方向判据 | 两个边缘值域相同仍可丢失联合读数。双射可反转次序，保序可遗漏读数。严格先后下若新参数两两可比较，保序映射不能合并不同参数 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -468,6 +469,10 @@
 ### GCT-T100 合法分布修正的误差与偏差
 
 `sum_abs_clip_normalize_sub_le_div` 给出可取等的总绝对误差缩放。`predicate_probability_binary_bias_repaired_total_variation_ge` 将 T099 的同时误差事件用于已修正的概率分布。单次读数模型中的高偏置类真实质量与原估计均值同为 `1/4`，修正均值升至 `3/8`。[修正引理](GCT/Entropy/ClipNormalize.lean) · [总变差定理](GCT/Causality/BinaryBiasMassRepair.lean) · [取等与去前提对照](Examples/ClipNormalize.lean) · [抽样实例](Examples/BinaryBiasMassRepair.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-MASS-REPAIR.md)
+
+### GCT-T101 重参数化的联合读出与方向
+
+`covers_readout_iff_range_eq` 和 `covers_readout_iff_pointwise_laws` 把每个联合读数具有新代表分别等价为值域相等及按同一读数表达的所有逐点规律保持。`covers_readout_comp_iff` 给出分阶段判据。`preserves_earlier_iff_causal_laws` 给出先后对上的规律从旧域传到新域的精确条件。[定理](GCT/Time/Reparametrization.lean) · [联合覆盖实例](Examples/Reparametrization.lean) · [方向正反例](Examples/ReparametrizationOrder.lean) · [复现与历史对照](ResearchLogs/2026-11-25-WP-04-REPARAMETRIZATION.md)
 
 ## 登记及升级规则
 

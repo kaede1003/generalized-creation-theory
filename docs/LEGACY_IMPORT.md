@@ -17,4 +17,4 @@
 ## 重跑与迁移
 
 1. 在已有固定工具链和依赖的工作区，用 `python3 scripts/replay_legacy.py /path/to/Universe_Universal_Input_Time_Verification.zip` 重跑三包。脚本先核对 ZIP 摘要，只将证明模块交给固定 Lean 编译器，并在各自的临时目录进行依赖审计和实例检查。[复现脚本](../scripts/replay_legacy.py)
-2. 迁移具体命题时先核对当前定理登记、所需前提和独立反例。归档中的重参数化和闭环接口辨识可逐项迁移。保留原包摘要和声明名，发布时按需要引用相应的证明与见证。[定理登记册](../THEOREM_REGISTER.md) · [历史与当前对应](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+2. 迁移具体命题时先核对当前定理登记、所需前提和独立反例。LEG-03 的重参数化已在 T101 中得到固定联合读出的精确覆盖条件。闭环接口辨识仍可按所需命题迁移。保留原包摘要和声明名，发布时按需要引用相应的证明与见证。[定理登记册](../THEOREM_REGISTER.md) · [历史与当前对应](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [T101 历史对照](../ResearchLogs/2026-11-25-WP-04-REPARAMETRIZATION.md)

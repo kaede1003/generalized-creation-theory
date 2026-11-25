@@ -3,6 +3,8 @@ import Examples.SourceState
 import Examples.Generator
 import Examples.Response
 import Examples.Clock
+import Examples.Reparametrization
+import Examples.ReparametrizationOrder
 import Examples.CausalClock
 import Examples.CausalClockBoundary
 import Examples.UnitCausalClock
