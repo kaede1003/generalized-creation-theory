@@ -2,6 +2,8 @@
 
 完成广义创世理论可独立复验的数学首版。给定一族观测及其允许的作用，确定何时存在共同合法源态与统一生成规律，何时能从可用数据恢复源态或其响应等价类，何时可以区分不同实现，以及何时由相容性反例排除共同生成。将内部时间、层级、信息、能量与守恒、反馈和分支作为这个共同框架中的定义、约束和推论。[研究章程](RESEARCH_CHARTER.md) · [研究架构](docs/RESEARCH_ARCHITECTURE.md)
 
+长期路线按已确认的七项主张登记数学覆盖与现实证据缺口。第七条「系统中不存在造物主」从自治生成和外部作用的可辨识性切入，《金刚经》与量子力学提供概念与模型参照。[七项最终研究目标](docs/GCT_FINAL_CLAIMS.md) · [经文、量子理论与复算](docs/GCT_FOUNDATIONS_REFERENCES.md)
+
 ## 续研基准
 
 以 `648cd073082360a63cfa07565e549eedb2afe862` 为起点。T107 基准验收了基础模块、可计算判据及历史材料复验。T109 至 T112 补齐了确定性原线独立性、多尺度快照与后续、随机分支读出和独立高层干预。起点已有的 101 项主命题的定义、量词及证据范围见台账。[形式化基础交付](docs/RESEARCH_DELIVERY.md) · [定理登记册](THEOREM_REGISTER.md) · [快照和分叉](docs/SNAPSHOT_BRANCHING.md) · [层级反馈](ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
@@ -74,4 +76,4 @@ T127 已验收不同隐藏模式下的个体完整路径、同步配对和跨时
 
 ## 循环验证与可执行交付
 
-从 `31d1212` 启动跨层双向反馈的验收轮。每个周期先核对材料真伪、来源和记录时序，再用可区分的预测进入推导或复算。首周期执行 WP-F1，对照材料已包含可重跑的回忆实验，程序与报告在目标生成时序上的不同也已登记。[循环验证设计](docs/superpowers/specs/2026-11-26-rolling-verification-design.md) · [首周期资料与复算](ResearchLogs/2026-11-26-ROLLING-FEEDBACK-CASE-VERIFICATION.md)
+从 `31d1212` 启动跨层双向反馈的验收轮。每个周期先核对材料真伪、来源和记录时序，再用可区分的预测进入推导或复算。首周期 WP-F1 已验收端到端风险差的锐界。对照材料已包含可重跑的回忆实验，程序与报告在目标生成时序上的不同也已登记。WP-F2 继续检验中介读出的校准与旁路。[循环验证设计](docs/superpowers/specs/2026-11-26-rolling-verification-design.md) · [WP-F1 冻结复验](ResearchLogs/2026-11-26-WP-F1-TWO-STAGE-FEEDBACK.md) · [首周期资料与复算](ResearchLogs/2026-11-26-ROLLING-FEEDBACK-CASE-VERIFICATION.md)

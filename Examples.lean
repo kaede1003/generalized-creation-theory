@@ -75,6 +75,7 @@ import Examples.ProjectiveTrajectory
 import Examples.ProbabilisticForkObservation
 import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback
+import Examples.TwoStageFeedback
 import Examples.ObservationCoupling
 import Examples.JointRecordIdentifiability
 import Examples.JointRecordForest
