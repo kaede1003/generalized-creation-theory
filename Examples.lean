@@ -18,6 +18,8 @@ import Examples.FiniteReturn
 import Examples.FiniteReturnBoundary
 import Examples.ReturnExpectation
 import Examples.ReturnExpectationBoundary
+import Examples.ReturnScore
+import Examples.ReturnScoreBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

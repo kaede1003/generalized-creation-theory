@@ -7,3 +7,5 @@
 [FiniteReturn.lean](FiniteReturn.lean) 用通道是否消去非零零和扰动，刻画一般有限回传能否识别高层状态分布。[有限回传断点](../../ResearchLogs/2026-11-25-WP-08-FINITE-RETURN.md)
 
 [ReturnExpectation.lean](ReturnExpectation.lean) 刻画低层分布能唯一识别的高层期望，并给出实际低层分布上的解码判据。[期望识别断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-EXPECTATION.md)
+
+[ReturnScore.lean](ReturnScore.lean) 证明有限通道上的可识别高层期望恰好能写成某个实值低层评分的期望。[评分表示断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-SCORE.md)
