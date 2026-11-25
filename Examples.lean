@@ -30,6 +30,8 @@ import Examples.ReturnPosterior
 import Examples.ReturnPosteriorBoundary
 import Examples.RepeatedBinaryReturn
 import Examples.RepeatedBinaryReturnBoundary
+import Examples.BinaryWordReturn
+import Examples.BinaryWordReturnBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

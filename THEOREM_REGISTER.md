@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 75（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 76（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@
 | GCT-T083 | 严格自然数钟存在，当且仅当到达每个状态的有限路径长度有上界。最长路径长度给出逐点最小的严格钟 | WP-04 最小严格钟，新证明 | 路径可从任意状态出发，允许空路径。上界可随终点变化。无限无环关系可能在一个终点有任意长的路径 | 已验收（本地） |
 | GCT-T084 | 固定有限回传通道下，给定正概率读数后的高层后验期望可由完整低层分布识别，当且仅当似然加权的目标有实值低层评分表示 | WP-08 后验期望识别，新证明 | 匹配评分期望后除以所给读数的概率。概率为零时加权分子也为零，后验分布只在正概率读数上定义 | 已验收（本地） |
 | GCT-T085 | 对同一三值高层状态作两次条件独立的二值读取，成对分布能唯一识别先验，当且仅当三个状态的真值概率两两不同 | WP-08 成对二值回传，新证明 | 固定相同的读取通道。复制第一次读数或两次各自重抽高层状态可能保留单次歧义 | 已验收（本地） |
+| GCT-T086 | 保留同一个有限高层状态作 `m` 次条件独立二值读取时，两个先验的完整读数分布相等，当且仅当条件真值概率的第 `0` 至第 `m` 阶矩相等 | WP-08 多次二值回传，新证明 | 每次使用同一固定通道。两次读数分布即使相同，三次也可区分先验。条件边缘相同的依赖读数可能丢失二阶矩 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -393,6 +394,10 @@
 ### GCT-T085 同状态下成对二值回传的分布识别
 
 `paired_binary_return_first_true` 与 `paired_binary_return_both_true` 提取条件真值概率的一阶矩和二阶矩。`paired_binary_return_injective_iff` 给出三状态先验识别的充要条件。[矩公式](GCT/Causality/BinaryPairReturn.lean) · [定理](GCT/Causality/RepeatedBinaryReturn.lean) · [正例](Examples/RepeatedBinaryReturn.lean) · [反例](Examples/RepeatedBinaryReturnBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-REPEATED-BINARY-RETURN.md)
+
+### GCT-T086 有限次二值回传的矩等价
+
+`binary_word_return_eq_iff_moments` 用前 `k` 位全真的边缘事件提取第 `k` 阶矩，并用每个完整读数序列的多项式展开重建分布。零次读取只保留归一化。[乘积通道与前缀公式](GCT/Causality/BinaryWordLaw.lean) · [定理](GCT/Causality/BinaryWordReturn.lean) · [正例](Examples/BinaryWordReturn.lean) · [反例](Examples/BinaryWordReturnBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-WORD-RETURN.md)
 
 ## 登记及升级规则
 

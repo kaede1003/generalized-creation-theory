@@ -66,6 +66,8 @@
 
 保留同一个三值高层状态，用同一二值通道作两次条件独立读取时，成对分布恰在三个条件真值概率两两不同时识别整个先验。两次都为真的概率是各状态真值概率的平方按先验加权求和。三状态正例的两个先验给出同一个单次分布，两次都为真的概率却分别为 `1/4` 和 `5/16`。复制第一次读数，或每次读取前分别重抽高层状态，两个先验的成对分布仍相同。[定理](../GCT/Causality/RepeatedBinaryReturn.lean) · [正例](../Examples/RepeatedBinaryReturn.lean) · [反例](../Examples/RepeatedBinaryReturnBoundary.lean)
 
+把这类读取推广到 `m` 次，完整读数分布等价于潜在状态条件真值概率的第 `0` 至第 `m` 阶矩。四个偏置为 `1/8`、`3/8`、`5/8`、`7/8` 时，两组先验可以给出完全相同的两次分布，但三次都为真的概率分别为 `47/256` 与 `53/256`。即使每次读取的条件边缘分布符合通道，条件依赖也可使成对分布无法识别二阶矩。[定理](../GCT/Causality/BinaryWordReturn.lean) · [正例](../Examples/BinaryWordReturn.lean) · [反例](../Examples/BinaryWordReturnBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)

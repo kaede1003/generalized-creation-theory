@@ -13,3 +13,5 @@
 [ReturnConditioning.lean](ReturnConditioning.lean) 定义正概率读数对应的后验分布。[ReturnPosterior.lean](ReturnPosterior.lean) 给出后验期望由完整低层分布识别的评分判据。[后验期望断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-POSTERIOR.md)
 
 [BinaryPairReturn.lean](BinaryPairReturn.lean) 构造给定同一高层状态时条件独立的成对读取。[RepeatedBinaryReturn.lean](RepeatedBinaryReturn.lean) 刻画三状态先验何时可由成对分布识别。[成对回传断点](../../ResearchLogs/2026-11-25-WP-08-REPEATED-BINARY-RETURN.md)
+
+[BinaryWordLaw.lean](BinaryWordLaw.lean) 构造任意有限次条件独立二值读取的联合分布。[BinaryWordReturn.lean](BinaryWordReturn.lean) 证明完整分布与读取次数以内的条件真值概率矩等价。[多次回传断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-RETURN.md)
