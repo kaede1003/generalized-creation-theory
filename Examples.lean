@@ -16,6 +16,8 @@ import Examples.Hierarchy
 import Examples.Invariants
 import Examples.Feedback
 import Examples.Branching
+import Examples.SnapshotBranching
+import Examples.SnapshotBranchingBoundary
 import Examples.Realization
 import Examples.ProjectedDynamics
 import Examples.Coupling

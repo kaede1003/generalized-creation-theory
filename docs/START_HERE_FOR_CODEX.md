@@ -108,6 +108,7 @@
 - WP-A9 已验证有限共享通道的最紧总变差收缩系数、严格收缩的行重叠判据和三状态反例。[统一收缩界](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-CONTRACTION.md)
 - WP-08 与 WP-A9 已验证固定有限通道的统一正下界、左逆误差界以及正且互异的通道行仍丢失先验判别的反例。[稳定恢复](../ResearchLogs/2026-11-25-WP-08-FINITE-RETURN-STABILITY.md)
 - WP-11 已隔离复验至 T107，独立重验 T102 至 T107，复验三个历史包并完成形式化交付说明。[97 项综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [交付说明](RESEARCH_DELIVERY.md)
+- WP-S1 已验证从快照启动新分支时保持原线的条件，含同原线输入逐步一致和延迟干扰反例。[快照与分叉计划](SNAPSHOT_BRANCHING.md) · [T109 复现](../ResearchLogs/2026-11-25-WP-S1-SNAPSHOT-FORK.md)
 - 不得从对话摘要重建或声称复现旧证明。
 - 当前基础设施 smoke test 不计为研究成果。
 - 长期研究以工作包为单位逐项推进。

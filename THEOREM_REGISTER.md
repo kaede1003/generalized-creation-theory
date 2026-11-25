@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 97（本地验收）。** 基础设施冒烟用例单独记录。[T107 隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [形式化交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 98（本地验收）。** 基础设施冒烟用例单独记录。[快照与分叉研究](docs/SNAPSHOT_BRANCHING.md) · [T107 隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [形式化交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -111,6 +111,8 @@
 | GCT-T105 | 两个有限观测律经共享随机通道后，保持等权最优平均误判率，当且仅当没有一个输出能以正概率收到严格偏向相反模型的输入。误判率增加量等于按通道权重计算的逐输出可抵消概率差之和的一半 | WP-A9 最优风险与随机读出，由 T104 推广 | 按声明的有限载体求和。共用通道是关键前提，两模型各用一个通道时风险可能下降 | 已验收（本地） |
 | GCT-T106 | 共享有限随机通道的最小非负总变差收缩系数是所有行对的总变差最大值。系数为正时由一对点分布达到。系数严格小于一，当且仅当每对通道行都有共同的正概率输出 | WP-A9 通道的统一判别界，Dobrushin 收缩系数 | 输入载体非空。重叠图连通时仍可能有两行完全不重叠，各对可以在不同输出上重叠 | 已验收（本地） |
 | GCT-T107 | 固定的有限概率通道能唯一识别所有先验，当且仅当输出总变差对输入总变差有统一的正比例下界。线性左逆的列绝对值和给出误差放大界 | WP-08 与 WP-A9，连接 T078 与 T106 | 比较完整有限分布。所有通道行均为正且彼此不同，仍可能使两个总变差为一的先验输出完全相同 | 已验收（本地） |
+| GCT-T108 | 循环方向的预留编号 | 循环研究 | 草稿本地暂存 | 暂存 |
+| GCT-T109 | 共享原线输入史时，任意相同原线起点的分支比较保持所有前缀的原线投影，当且仅当每个合法状态对满足单步独立性 | WP-S1 快照与分叉，固定原线输入的独立性 | 可对完整原线状态或指定投影应用。仅在初始状态检查单步一致可能遗漏延迟反馈。改变原线输入也可改变原线 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -503,6 +505,10 @@
 ### GCT-T107 固定有限通道的稳定恢复
 
 `finite_return_total_variation_le_of_left_inverse` 用左逆的逐列绝对值和给出可核验的逆向误差界。`finite_return_total_variation_positive_lower_bound_iff` 将统一正下界与单射等价。`exists_finite_return_total_variation_one_of_effect_zero` 把任意不可见的非零零和扰动化为两组总变差为一且输出完全相同的合法先验。[定理](GCT/Causality/FiniteReturnStability.lean) · [严格收缩与稳定恢复](Examples/FiniteReturnStability.lean) · [失败见证](Examples/FiniteReturnStabilityBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-FINITE-RETURN-STABILITY.md)
+
+### GCT-T109 快照分叉后的原线独立性
+
+`original_run_noninterference_iff` 在相同原线输入史的比较中，将单步独立性与任意有限时域上的原线结果一致等价。`original_prefix_states_agree` 给出每个前缀的一致性。`original_step_independent_iff_update` 刻画实际原线读数上只依赖原线输入的更新。模型验证从已保存快照启动分支并改变其输入的正例，以及分支先写入状态、到第二步才影响原线的反例。[定理](GCT/Branching/ForkIndependence.lean) · [正例](Examples/SnapshotBranching.lean) · [反馈反例](Examples/SnapshotBranchingBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-S1-SNAPSHOT-FORK.md)
 
 ## 登记及升级规则
 

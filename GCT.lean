@@ -26,6 +26,7 @@ import GCT.Energy.SecondMomentInvariant
 import GCT.Energy.AdaptiveExpectedInvariant
 import GCT.Causality.Feedback
 import GCT.Branching.History
+import GCT.Branching.ForkIndependence
 import GCT.Branching.Retrospective
 import GCT.Branching.ObservationLaw
 import GCT.Branching.PairedObservationLaw
