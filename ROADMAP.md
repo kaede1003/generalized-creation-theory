@@ -63,3 +63,7 @@ T119–T121 已通过冻结版本的全库构建、依赖审计和独立验收�
 ## 跨层双向作用与反馈的续研提案
 
 提案以 `baecce1` 为基准。先研究同一对象的两段回传能从分别测得的作用确定多少，再核对误分类、旁路及跨轮联合记录。全球案例线已完成首批公开查档，重点是通灵、道法和佛法修炼中的记录对象、对照及可测中介。[待启动设计](docs/superpowers/specs/2026-11-25-feedback-identification-and-case-evidence-design.md) · [首批资料](ResearchLogs/2026-11-25-FEEDBACK-CASE-EVIDENCE.md)
+
+## 合一、个体记录与共同生成的辨识
+
+从 `46167df` 启动。数学首包将问题落实到已知允许配对及两侧个体记录。T125 已验收叶消去的充分条件，以及相同个体律下联合总变差为一的布尔反例。接续核对一般森林条件、同步补测及跨时联合轨迹。三部作品的段落与版本记录随研究并行。[研究设计](docs/superpowers/specs/2026-11-25-unity-joint-records-design.md) · [首包证明](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [文本核查](ResearchLogs/2026-11-25-UNITY-SOURCE-REVIEW.md)

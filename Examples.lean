@@ -76,6 +76,7 @@ import Examples.ProbabilisticForkObservation
 import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback
 import Examples.ObservationCoupling
+import Examples.JointRecordIdentifiability
 import Examples.ControlledObservationCoupling
 import Examples.TripleObservationCoupling
 import Examples.DeterministicTrace
