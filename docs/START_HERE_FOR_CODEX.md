@@ -90,7 +90,7 @@
 - WP-08 已验证由矩到偏置类质量的误差传递，并核对偏置任意接近时无统一稳定性界。[研究断点](../ResearchLogs/2026-11-25-WP-08-BINARY-MOMENT-STABILITY.md)
 - WP-08 已验证完整读数分布总变差对矩误差与类质量误差的控制，并核对长度不足时总变差为零的反例。[研究断点](../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-STABILITY.md)
 - WP-08 已验证由已知偏置间隔得到的显式误差界，以及两偏置下误差系数随间隔缩小而增大的下界。[研究断点](../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-STABILITY.md)
-- WP-11 已隔离复现 83 项主命题，独立复核 T084 至 T093，并重跑四种判定器。[最新综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md)
+- WP-11 已隔离复现 83 项主命题，独立复核 T084 至 T093，并重跑四种判定器。[83 项综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md)
 - WP-08 已验证最少读取长度下的间隔指数下界，并独立核对三偏置模型的精确二次缩放。[研究断点](../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-SHARPNESS.md)
 - WP-08 已验证对齐状态的偏置校准误差怎样传到完整读数分布，并核对共同先验条件和精确取等例。[研究断点](../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-CALIBRATION.md)
 - WP-08 已验证不同校准下的参考类质量误差界，并核对拟合误差和校准误差各自不可省略的例子。[研究断点](../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-MISFIT-STABILITY.md)
@@ -100,6 +100,7 @@
 - WP-08 已验证从同一批样本的前缀频率估计全部已知偏置类的质量，含估计总和和出现负估计的边界。[类质量估计](../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-MASS-ESTIMATION.md)
 - WP-08 已验证截零归一化对总绝对误差的可取等改进、有限样本总变差保证和引入抽样偏差的实例。[分布修正](../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-MASS-REPAIR.md)
 - WP-04 已从 LEG-03 的满射条件推进到固定联合读出的精确覆盖判据，并独立验证了覆盖与保序可以各自失效。[重参数化](../ResearchLogs/2026-11-25-WP-04-REPARAMETRIZATION.md)
+- WP-11 已隔离复验 91 项主命题，重跑四种判定器，独立复核 T094 至 T101，并重放三个历史包。[91 项综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md)
 - 不得从对话摘要重建或声称复现旧证明。
 - 当前基础设施 smoke test 不计为研究成果。
 - 长期研究以工作包为单位逐项推进。

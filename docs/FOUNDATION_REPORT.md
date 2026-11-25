@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `f926612f6b903b57b9384aeb3156a7bb541ed2b2`，覆盖 83 项本地验收主命题（GCT-T011 至 GCT-T093）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md)
+核验基准为 `main` 上的 `9a97d78f01aadd6941231265b0d130a4d47e2fab`，覆盖 91 项本地验收主命题（GCT-T011 至 GCT-T101）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md)
 
 ## 何时能够统一描述
 
@@ -62,7 +62,7 @@
 
 对有限通道，每个可识别的高层期望都有一个逐个低层读数赋值的实值评分。各高层状态下的评分条件期望须等于该状态的目标值。上述三状态模型中，第三个状态的概率可由低层评分的期望恢复，真假两项评分被唯一确定为假 `−1/2`、真 `3/2`。用同一通道匹配另一目标 `(3/8, 3/8, 5/8)` 时，可用区间内的评分 `1/4` 与 `3/4`。[定理](../GCT/Causality/ReturnScore.lean) · [有界评分正例](../Examples/ReturnScore.lean) · [区间约束反例](../Examples/ReturnScoreBoundary.lean)
 
-隔离基准之后，进一步验证了给定正概率读数的后验期望识别。用该读数的似然逐状态乘以目标值，所得高层量恰在可以用低层评分表示时，才能从完整低层分布推出后验期望。计算时用低层评分期望除以所给读数的概率。两个高层点分布即使给出同一低层分布且所给读数概率为 `1/4`，仍可能对应不同的后验期望。[定理](../GCT/Causality/ReturnPosterior.lean) · [正例](../Examples/ReturnPosterior.lean) · [反例](../Examples/ReturnPosteriorBoundary.lean)
+给定正概率读数，用该读数的似然逐状态乘以目标值，所得高层量恰在可以用低层评分表示时，才能从完整低层分布推出后验期望。计算时用低层评分期望除以所给读数的概率。两个高层点分布即使给出同一低层分布且所给读数概率为 `1/4`，仍可能对应不同的后验期望。[定理](../GCT/Causality/ReturnPosterior.lean) · [正例](../Examples/ReturnPosterior.lean) · [反例](../Examples/ReturnPosteriorBoundary.lean)
 
 保留同一个三值高层状态，用同一二值通道作两次条件独立读取时，成对分布恰在三个条件真值概率两两不同时识别整个先验。两次都为真的概率是各状态真值概率的平方按先验加权求和。三状态正例的两个先验给出同一个单次分布，两次都为真的概率却分别为 `1/4` 和 `5/16`。复制第一次读数，或每次读取前分别重抽高层状态，两个先验的成对分布仍相同。[定理](../GCT/Causality/RepeatedBinaryReturn.lean) · [正例](../Examples/RepeatedBinaryReturn.lean) · [反例](../Examples/RepeatedBinaryReturnBoundary.lean)
 
@@ -82,7 +82,7 @@
 
 若任意不同偏置至少相隔 `γ>0`，并且读取长度 `m` 与偏置数 `d` 满足 `m+1≥d`，则每个偏置类的质量误差至多为完整读数分布的总变差乘以 `(2/γ)^(d−1)`。两偏置上可以达到 `1/γ` 的放大倍数。通用上界也可有余量，例如偏置 `0,1/2` 的一次读取实例中，界为 `2`，质量差为 `1`。[定理](../GCT/Causality/BinaryBiasGapStability.lean) · [正例](../Examples/BinaryBiasGapStability.lean) · [下界](../Examples/BinaryBiasGapStabilityBoundary.lean)
 
-在上述隔离基准之后，已验证当 `d≥2` 且只读取 `d−1` 次时，任何低于 `d−1` 的非负整数间隔指数都无法统一控制类质量误差。等距偏置配交错二项式先验，可令端点质量差保持正数而总变差至多按 `γ^(d−1)` 收缩。三偏置例的两次读取总变差恰为 `2γ²`，端点质量差为 `1/2`。[定理](../GCT/Causality/BinaryBiasGapSharpness.lean) · [三偏置实例](../Examples/BinaryBiasGapSharpness.lean)
+当 `d≥2` 且只读取 `d−1` 次时，任何低于 `d−1` 的非负整数间隔指数都无法统一控制类质量误差。等距偏置配交错二项式先验，可令端点质量差保持正数而总变差至多按 `γ^(d−1)` 收缩。三偏置例的两次读取总变差恰为 `2γ²`，端点质量差为 `1/2`。[定理](../GCT/Causality/BinaryBiasGapSharpness.lean) · [三偏置实例](../Examples/BinaryBiasGapSharpness.lean)
 
 当两个通道的隐藏状态已对齐且共用先验时，若逐状态的真值概率误差不超过 `ε≤1`，`m` 次条件独立读取的完整联合分布的总变差至多为 `1−(1−ε)^m`，进一步至多为 `mε`。偏置由 `0` 改为 `ε` 的单状态模型可达到前一上界。保持通道相同却改变先验时，即使校准误差为零，读数分布仍可有总变差一。[定理](../GCT/Causality/BinaryWordCalibration.lean) · [取等实例](../Examples/BinaryWordCalibration.lean) · [先验变化反例](../Examples/BinaryWordCalibrationBoundary.lean)
 
@@ -181,7 +181,7 @@
 
 ## 隔离复现与证据
 
-固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从含本报告及本轮研究记录、且已配置工具链与依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并复现四种判定器和十项补充 Lean 验收。
+固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从含本报告及本轮研究记录、且已配置工具链与依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并复现四种判定器、附加守卫和九项独立 Lean 验收。
 
 ```bash
 (
@@ -190,7 +190,7 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=f926612f6b903b57b9384aeb3156a7bb541ed2b2
+  revision=9a97d78f01aadd6941231265b0d130a4d47e2fab
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -224,11 +224,11 @@ from pathlib import Path
 rows = [int(row.split('|')[1].strip().removeprefix('GCT-T'))
         for row in Path('THEOREM_REGISTER.md').read_text().splitlines()
         if row.startswith('| GCT-T') and '| 已验收（本地' in row]
-assert rows == list(range(11, 94)), rows
-print(f"Verified {len(rows)} registered principal results from T011 to T093")
+assert rows == list(range(11, 102)), rows
+print(f"Verified {len(rows)} registered principal results from T011 to T101")
 source_files = sorted(path for directory in ['GCT', 'Examples'] for path in Path(directory).rglob('*.lean'))
 source_files.extend([Path('GCT.lean'), Path('Examples.lean')])
-assert len(source_files) == 209, len(source_files)
+assert len(source_files) == 242, len(source_files)
 Path('../project-sources.txt').write_text(''.join(f'{path}\n' for path in source_files))
 PYREGISTER
   xargs -r sha256sum < "$scratch/project-sources.txt" > "$scratch/project-before.sha256"
@@ -334,23 +334,30 @@ def fluxResults : List Bool :=
 #guard fluxCountdown == [true, true, false]
 #guard fluxResults == [true, false, true]
 LEAN
-  python3 - "$repo/ResearchLogs/2026-11-25-WP-11-BASELINE-93.md" "$scratch/WP11NewResults.lean" <<'PYFIXTURE'
+  python3 - "$repo/ResearchLogs/2026-11-25-WP-11-BASELINE-101.md" "$scratch" <<'PYFIXTURE'
 from hashlib import sha256
 from pathlib import Path
+import re
 import sys
 
 log = Path(sys.argv[1]).read_bytes()
-fixture = log.split(b'```lean\n', 1)[1].split(b'\n```', 1)[0] + b'\n'
-assert sha256(fixture).hexdigest() == '002dfaf6adf96099e2ab10e97879d21eb56cc331c90a0a91181f9233cb063385'
-Path(sys.argv[2]).write_bytes(fixture)
+fixtures = re.findall(rb'^```lean\n(.*?)^```\n', log, re.M | re.S)
+expected = (
+    ('WP11Acceptance.lean', '55ff7627d532c33f4754e7b474f3c7228d45d9530bf775e5100b8e1ac9054024'),
+    ('WP11CheckerEdges.lean', '70f52bf457f10c0fa7c5c7340d06e2b556af0beacaf232966cf94cc5d82bd5f6'),
+)
+for fixture, (name, digest) in zip(fixtures, expected, strict=True):
+    assert sha256(fixture).hexdigest() == digest, name
+    Path(sys.argv[2], name).write_bytes(fixture)
 PYFIXTURE
-  lake env lean --root="$scratch" -DwarningAsError=true "$scratch/WP11NewResults.lean"
+  lake env lean --root="$scratch" -DwarningAsError=true "$scratch/WP11Acceptance.lean"
+  lake env lean --root="$scratch" -DwarningAsError=true "$scratch/WP11CheckerEdges.lean"
 )
 ```
 
-隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 210 个 Lean 文件，从空项目构建目录生成 209 个模块。3,462 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照共 24 个结果，与十项补充 Lean 验收均通过。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[83 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [73 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 243 个 Lean 文件，从空项目构建目录生成 242 个模块。3,889 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照共 24 个结果，六条附加守卫和九项独立 Lean 验收也通过。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[91 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [83 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [73 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md)
 
-用户上传的 LEG-03 与内嵌 LEG-02、LEG-01 已按原始摘要和工具链隔离编译，共 22 个证明模块。内核依赖审计逐项核对了 314 个历史索引定理，并重新验证了代表性的非平凡例子和边界。当前主框架的验收与历史复验各有独立登记。[原始材料清单](LEGACY_IMPORT.md) · [隔离复验及源码映射](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+用户上传的 LEG-03 与内嵌 LEG-02、LEG-01 已在本基准再次按原始摘要和工具链隔离编译。22 个证明模块的 598 项安全内核声明通过审计，314 条历史索引的依赖逐项吻合，代表性的正例和边界均通过。[原始材料清单](LEGACY_IMPORT.md) · [隔离复验及源码映射](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 ## 仍缺的证据
 
