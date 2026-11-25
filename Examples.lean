@@ -102,6 +102,8 @@ import Examples.CouplingIntervention
 import Examples.PeriodicPoisson
 import Examples.BranchObservations
 import Examples.PairedBranchObservations
+import Examples.ObservationDiscrimination
+import Examples.ObservationDiscriminationBoundary
 import Examples.ObservationOrder
 import Examples.ContinuousFactorization
 import Examples.CommonObservation

@@ -1,5 +1,5 @@
 import GCT.Causality.BinaryWordLaw
-import GCT.Entropy.SampleMean
+import GCT.Entropy.EventSampling
 
 namespace GCT.Causality
 
@@ -25,22 +25,6 @@ theorem expectation_binary_prefix_indicator_eq_moment {High : Type u} [Fintype H
   intro word _
   split <;> simp_all
 
-private theorem indicator_centered_square {Outcome : Type u} [Fintype Outcome]
-    (population : Distribution (Finset.univ : Finset Outcome)) (score : Outcome → ℝ)
-    (indicator : ∀ outcome, score outcome = 0 ∨ score outcome = 1) :
-    let mean := expectation population score
-    expectation population (fun outcome => (score outcome - mean) ^ 2) = mean * (1 - mean) := by
-  let mean := expectation population score
-  have weighted (outcome : Outcome) :
-      population.mass outcome * (score outcome - mean) ^ 2 =
-        (1 - 2 * mean) * (population.mass outcome * score outcome) + population.mass outcome * mean ^ 2 := by
-    rcases indicator outcome with value | value <;> rw [value] <;> ring
-  change (∑ outcome, population.mass outcome * (score outcome - mean) ^ 2) = mean * (1 - mean)
-  simp_rw [weighted]
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, population.normalized, one_mul]
-  change (1 - 2 * mean) * mean + mean ^ 2 = _
-  ring
-
 /-- Independent full-word samples give an unbiased estimate of the prefix moment. -/
 theorem expectation_binary_prefix_frequency_eq_moment {High : Type u} [Fintype High]
     (prior : Distribution (Finset.univ : Finset High)) (channel : High → BinaryLaw)
@@ -58,7 +42,7 @@ theorem expectation_binary_prefix_frequency_centered_square_eq {High : Type u} [
     expectation (independentSamples (mixture prior (binaryWordChannel channel reads)) count)
       (fun sample => (binaryPrefixFrequency within sample - moment) ^ 2) = moment * (1 - moment) / (count : ℝ) := by
   let population := mixture prior (binaryWordChannel channel reads)
-  have bernoulli := indicator_centered_square population (binaryPrefixIndicator within) (by
+  have bernoulli := expectation_indicator_centered_square population (binaryPrefixIndicator within) (by
     intro word
     unfold binaryPrefixIndicator
     split
