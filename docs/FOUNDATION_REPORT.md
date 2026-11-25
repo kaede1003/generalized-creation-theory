@@ -84,6 +84,8 @@
 
 在上述隔离基准之后，已验证当 `d≥2` 且只读取 `d−1` 次时，任何低于 `d−1` 的非负整数间隔指数都无法统一控制类质量误差。等距偏置配交错二项式先验，可令端点质量差保持正数而总变差至多按 `γ^(d−1)` 收缩。三偏置例的两次读取总变差恰为 `2γ²`，端点质量差为 `1/2`。[定理](../GCT/Causality/BinaryBiasGapSharpness.lean) · [三偏置实例](../Examples/BinaryBiasGapSharpness.lean)
 
+当两个通道的隐藏状态已对齐且共用先验时，若逐状态的真值概率误差不超过 `ε≤1`，`m` 次条件独立读取的完整联合分布的总变差至多为 `1−(1−ε)^m`，进一步至多为 `mε`。偏置由 `0` 改为 `ε` 的单状态模型可达到前一上界。保持通道相同却改变先验时，即使校准误差为零，读数分布仍可有总变差一。[定理](../GCT/Causality/BinaryWordCalibration.lean) · [取等实例](../Examples/BinaryWordCalibration.lean) · [先验变化反例](../Examples/BinaryWordCalibrationBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)

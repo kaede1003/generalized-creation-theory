@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 84（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 85（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -98,6 +98,7 @@
 | GCT-T092 | 固定通道下，完整读数分布的总变差控制读取长度以内的每阶矩误差，并在 `m+1≥d` 时控制各偏置类的质量误差 | WP-08 读数分布稳定性，新证明 | `d` 是不同偏置个数。类质量界含目标类的绝对系数和。一次读取的正例可取等，读取长度不足时总变差为零也可对应不同类质量 | 已验收（本地） |
 | GCT-T093 | 不同偏置至少相隔 `γ>0`，且 `m+1≥d` 时，每个偏置类的质量误差至多为完整读数分布的总变差乘以 `(2/γ)^(d−1)` | WP-08 分离度稳定性，新证明 | `d` 是不同偏置个数。该系数可以有余量；两偏置反例表明统一系数至少需要随间隔按 `1/γ` 增长 | 已验收（本地） |
 | GCT-T094 | 对 `d≥2` 个已知偏置和恰好 `d−1` 次读取，将类质量误差统一控制为总变差乘以间隔倒数的非负整数次幂时，最小指数为 `d−1` | WP-08 间隔稳定性下界，新证明 | 两个先验每次使用同一已知通道。对每个更低非负整数指数和任意固定系数，都有校准内反例。系数的最优值和更多读取时的界另需研究 | 已验收（本地） |
+| GCT-T095 | 对齐状态、共用先验且逐状态偏置误差至多为 `ε≤1` 时，`m` 次读取分布的总变差至多为 `1−(1−ε)^m`，也至多为 `mε` | WP-08 校准误差传播，新证明 | 读取在给定同一状态后独立。单状态偏置 `0,ε` 可达到非线性界。仅改变先验，即使校准误差为零也可有总变差一 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -438,6 +439,10 @@
 ### GCT-T094 最少读取时的间隔放大指数下界
 
 `binary_word_total_variation_eq_top_moment_of_lower_eq` 将匹配低阶矩时的总变差精确化为最高阶矩差。`no_smaller_inverse_bias_gap_power` 用等距校准和交错二项式权重否定更低非负整数指数的统一界。[最高阶矩](GCT/Causality/BinaryWordMomentTotalVariation.lean) · [下界](GCT/Causality/BinaryBiasGapSharpness.lean) · [三偏置对照](Examples/BinaryBiasGapSharpness.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-SHARPNESS.md)
+
+### GCT-T095 偏置校准误差向完整读数分布传播
+
+`binary_word_calibration_total_variation_le_expectation` 给出逐状态误差界的先验加权平均。`binary_word_calibration_total_variation_le_of_bias_error` 给出统一校准误差下的精确上界。[有限分布重叠](GCT/Entropy/TotalVariationOverlap.lean) · [条件读数](GCT/Causality/BinaryWordCalibrationRow.lean) · [混合读数](GCT/Causality/BinaryWordCalibration.lean) · [取等实例](Examples/BinaryWordCalibration.lean) · [先验变化反例](Examples/BinaryWordCalibrationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-WORD-CALIBRATION.md)
 
 ## 登记及升级规则
 
