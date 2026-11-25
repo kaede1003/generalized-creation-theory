@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 67（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 68（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -81,6 +81,7 @@
 | GCT-T075 | 同粗类起点的后继类、公开通量标签和残差联合转移行一致，当且仅当存在唯一精确商核。联合抽样可重放公开有界停止的终点读数与累计残差联合分布 | WP-07 随机残差，新证明 | 控制器只读公开历史。公开联合转移和残差边际即使各自相同，也可能缺少精确商核 | 已验收（本地） |
 | GCT-T076 | 每个公开转移格上的加权零至二阶残差矩相同，当且仅当所有按格选系数的单步二次测试期望相同。该条件足以重放公开有界停止下累计残差的二次函数期望 | WP-07 残差矩重放，新证明 | 二次函数的系数可依终点读数。单步残差的整个边际与各格二阶矩均相同，仍可能在公开停止后得到不同的二阶矩 | 已验收（本地） |
 | GCT-T077 | 固定二值回传通道能由低层分布唯一确定高层分布，当且仅当两种高层状态的返回概率不同 | WP-08 二值概率回传，新证明 | 逆公式依赖通道概率。各干预若改变通道，高层分布差异可以被掩盖，也可以在高层分布相同时产生低层差异 | 已验收（本地） |
+| GCT-T078 | 固定有限回传通道能从低层分布唯一确定任意高层分布，当且仅当唯一映为零的零和有符号扰动是零向量 | WP-08 有限概率回传，新证明 | 对整个高层概率单纯形量化。通道行两两不同仍可能把不同高层混合映成相同低层分布 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -353,6 +354,10 @@
 ### GCT-T077 二值概率回传的分布识别
 
 `binary_return_injective_iff` 给出固定通道的单射判据。`binary_return_decode_true_mass` 和 `binary_return_distance` 分别给出逆公式与概率差的缩放比例。相同行和随干预变化的通道有独立反例。[定理](GCT/Causality/BinaryReturn.lean) · [带噪正例](Examples/BinaryReturn.lean) · [反例](Examples/BinaryReturnBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-RETURN.md)
+
+### GCT-T078 有限概率回传的分布识别
+
+`finite_return_eq_iff_effect_zero` 刻画两组高层分布何时有相同的低层返回。`finite_return_injective_iff` 给出固定通道的单射判据，逆向构造用到了非零零和扰动的正负部分归一化。[定理](GCT/Causality/FiniteReturn.lean) · [归一化](GCT/Entropy/SignedDifference.lean) · [正例](Examples/FiniteReturn.lean) · [反例](Examples/FiniteReturnBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-FINITE-RETURN.md)
 
 ## 登记及升级规则
 

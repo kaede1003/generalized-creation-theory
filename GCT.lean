@@ -30,6 +30,7 @@ import GCT.Hierarchy.Dynamics
 import GCT.Causality.Coupling
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
+import GCT.Causality.FiniteReturn
 import GCT.Branching.Projected
 import GCT.Branching.ProbabilisticProjection
 import GCT.Branching.StoppedFluxProjection

@@ -14,6 +14,8 @@ import Examples.Coupling
 import Examples.ProbabilisticFeedback
 import Examples.BinaryReturn
 import Examples.BinaryReturnBoundary
+import Examples.FiniteReturn
+import Examples.FiniteReturnBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

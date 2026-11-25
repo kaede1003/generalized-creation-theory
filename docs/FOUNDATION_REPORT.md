@@ -56,6 +56,8 @@
 
 隔离基准之后验证了固定二值概率回传。若高层两个状态的返回真值概率为 `a`、`b`，高层真值概率 `p` 产生的低层真值概率为 `q = a + (b−a)p`。固定且已标定的通道在 `a ≠ b` 时可从低层分布恢复高层分布。两个干预的概率差会乘以 `b−a`。若干预也改变通道，两个各自可逆的通道仍可把不同高层分布变成相同低层分布。[定理](../GCT/Causality/BinaryReturn.lean) · [带噪正例](../Examples/BinaryReturn.lean) · [反例](../Examples/BinaryReturnBoundary.lean)
 
+推广到一般有限回传时，同一个固定通道可以识别任意高层分布，恰当它无法消去任何非零零和扰动。三输入、三输出的带噪正例把零和概率差逐项减半，仍能完整恢复。三输入、二输出的反例中，每种高层状态单独产生的低层分布都不同，但中间状态和两个端点的等概率混合给出同一低层分布。[定理](../GCT/Causality/FiniteReturn.lean) · [正例](../Examples/FiniteReturn.lean) · [反例](../Examples/FiniteReturnBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
