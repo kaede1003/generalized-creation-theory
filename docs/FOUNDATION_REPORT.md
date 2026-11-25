@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `cc885cefbe6e3e95e69627aa4f003c6fab5808d3`，覆盖 66 项本地验收主命题（GCT-T011 至 GCT-T076）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md)
+核验基准为 `main` 上的 `5258c99b66f1cdca41930db3583670d96ff520a1`，覆盖 73 项本地验收主命题（GCT-T011 至 GCT-T083）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md)
 
 ## 何时能够统一描述
 
@@ -54,7 +54,7 @@
 - **分支预测。** 两个有限分支模型对单次观测的所有有限读数事件给出相同概率，恰当两个模型对每个读数分配的总权重相同。相同分支支持仍可产生不同概率。额外可测标签也可解除粗读数的等价。联合试验还需要联合抽样规律。[观测概率](../GCT/Branching/ObservationLaw.lean) · [三分支见证](../Examples/BranchObservations.lean)
 - **成对预测。** 对已规定抽样方式的二值成对读数，两项边际为真的概率和两位相等的概率共同确定全部成对事件的概率。重复记录同一个公平位，或分别记录两个独立公平位，两种方式的边际均为 `1/2`，两位相等的概率分别为 `1` 和 `1/2`。[联合分布判据](../GCT/Branching/PairedObservationLaw.lean) · [公平位对照](../Examples/PairedBranchObservations.lean)
 
-隔离基准之后验证了固定二值概率回传。若高层两个状态的返回真值概率为 `a`、`b`，高层真值概率 `p` 产生的低层真值概率为 `q = a + (b−a)p`。固定且已标定的通道在 `a ≠ b` 时可从低层分布恢复高层分布。两个干预的概率差会乘以 `b−a`。若干预也改变通道，两个各自可逆的通道仍可把不同高层分布变成相同低层分布。[定理](../GCT/Causality/BinaryReturn.lean) · [带噪正例](../Examples/BinaryReturn.lean) · [反例](../Examples/BinaryReturnBoundary.lean)
+若高层两个状态的返回真值概率为 `a`、`b`，高层真值概率 `p` 产生的低层真值概率为 `q = a + (b−a)p`。固定且已标定的通道在 `a ≠ b` 时可从低层分布恢复高层分布。两个干预的概率差会乘以 `b−a`。若干预也改变通道，两个各自可逆的通道仍可把不同高层分布变成相同低层分布。[定理](../GCT/Causality/BinaryReturn.lean) · [带噪正例](../Examples/BinaryReturn.lean) · [反例](../Examples/BinaryReturnBoundary.lean)
 
 推广到一般有限回传时，同一个固定通道可以识别任意高层分布，恰当它无法消去任何非零零和扰动。三输入、三输出的带噪正例把零和概率差逐项减半，仍能完整恢复。三输入、二输出的反例中，每种高层状态单独产生的低层分布都不同，但中间状态和两个端点的等概率混合给出同一低层分布。[定理](../GCT/Causality/FiniteReturn.lean) · [正例](../Examples/FiniteReturn.lean) · [反例](../Examples/FiniteReturnBoundary.lean)
 
@@ -87,9 +87,9 @@
 | 实现与区域稳定 | 最大分量代价下联合增益界等价于各分量的共同界，相同中间代价允许复合界相乘。自然数平方函数可精确实现，绝对差代价下无全域有限增益界。区域闭合、等级零必在区域内、且区域外每步的自然数等级严格下降时，初始等级给出进入区域的步数上界。进入后仍可变化。 [增益定理](../GCT/Realization/Stability.lean) · [平方反例](../Examples/Stability.lean) · [进入上界](../GCT/Causality/Stability.lean) · [区域见证](../Examples/RegionStability.lean) |
 | 采样与历史 | 已知、无噪声采样表上任意布尔信号的完整恢复等价于覆盖全部时刻。未知对齐时，覆盖仍可能不足以确定信号。历史目标经现态和档案恢复的条件是目标在联合读数的原像上恒定。档案固定、后续状态由现态确定时，可恢复的目标范围只能缩小或保持。仅由现态生成补录无法弥补合流造成的损失。 [采样](../GCT/Time/Sampling.lean) · [对齐反例](../Examples/SignalSampling.lean) · [历史恢复](../GCT/Branching/Retrospective.lean) · [历史反例](../Examples/HistoryRecovery.lean) |
 
-隔离基准之后验证了有限因果转移的全局钟判据。不存在非空回返路径时，给每个状态赋值为它的严格前驱数，钟就在每条边上严格递增，且钟值小于状态总数。菱形分支的两个中间状态可共用一个钟值。三状态图若同时含两步路径和通向同一终点的捷径，则每边恰加一会给终点两个不同读数。无限模型中，反向自然数链无环，仍无严格递增的自然数钟。[全局钟定理](../GCT/Time/CausalClock.lean) · [分支正例](../Examples/CausalClock.lean) · [边界见证](../Examples/CausalClockBoundary.lean)
+有限因果转移不存在非空回返路径时，给每个状态赋值为它的严格前驱数，钟就在每条边上严格递增，且钟值小于状态总数。菱形分支的两个中间状态可共用一个钟值。三状态图若同时含两步路径和通向同一终点的捷径，则每边恰加一会给终点两个不同读数。无限模型中，反向自然数链无环，仍无严格递增的自然数钟。[全局钟定理](../GCT/Time/CausalClock.lean) · [分支正例](../Examples/CausalClock.lean) · [边界见证](../Examples/CausalClockBoundary.lean)
 
-根状态可达全图时，逐边恰加一的全局钟存在且唯一，恰当从根到同一个终点的所有路径长度一致，且根钟固定为零。此判据也适用于无限状态。未覆盖的状态可能含有自环，使全局钟无法存在。无边相连的孤立状态也可能让钟值无法由根状态确定。[固定步长定理](../GCT/Time/UnitCausalClock.lean) · [正例](../Examples/UnitCausalClock.lean) · [边界见证](../Examples/UnitCausalClockBoundary.lean)
+根状态可达全图时，根值为零且逐边恰加一的全局钟存在且唯一，恰当从根到同一个终点的所有路径长度一致。此判据也适用于无限状态。未覆盖的状态可能含有自环，使全局钟无法存在。无边相连的孤立状态也可能让钟值无法由根状态确定。[固定步长定理](../GCT/Time/UnitCausalClock.lean) · [正例](../Examples/UnitCausalClock.lean) · [边界见证](../Examples/UnitCausalClockBoundary.lean)
 
 对任意状态及动作类型，严格自然数钟存在，恰当到达每个状态的有限路径长度分别有界。到达一个状态的最长路径长度给出逐点最小钟。四状态菱形顶点的最小值为 `2`，严格前驱数为 `3`。无限无环图的同一个终点可以汇入任意长的有限路径，使它无法取得有限钟值。[定理](../GCT/Time/LongestPathClock.lean) · [正例](../Examples/LongestPathClock.lean) · [反例](../Examples/LongestPathClockBoundary.lean)
 
@@ -154,7 +154,7 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=cc885cefbe6e3e95e69627aa4f003c6fab5808d3
+  revision=5258c99b66f1cdca41930db3583670d96ff520a1
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -188,8 +188,8 @@ from pathlib import Path
 rows = [int(row.split('|')[1].strip().removeprefix('GCT-T'))
         for row in Path('THEOREM_REGISTER.md').read_text().splitlines()
         if row.startswith('| GCT-T') and '| 已验收（本地' in row]
-assert rows == list(range(11, 77)), rows
-print(f"Verified {len(rows)} registered principal results from T011 to T076")
+assert rows == list(range(11, 84)), rows
+print(f"Verified {len(rows)} registered principal results from T011 to T083")
 PYREGISTER
   lean --version
   python3 scripts/check_lean_policy.py --emit-audit "$scratch/Audit.lean"
@@ -285,7 +285,7 @@ LEAN
 )
 ```
 
-隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 137 个 Lean 文件，从空项目构建目录生成 136 个模块。2,672 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照均通过，合计 24 个判定结果。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [50 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-60.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 161 个 Lean 文件，从空项目构建目录生成 160 个模块。3,019 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照均通过，合计 24 个判定结果。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[73 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
 
 ## 仍缺的证据
 
