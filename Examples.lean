@@ -83,6 +83,8 @@ import Examples.JointFluxProjection
 import Examples.ProbabilityRefinement
 import Examples.ProbabilityDecision
 import Examples.Integrated
+import Examples.IntegratedGeneration
+import Examples.IntegratedGenerationBoundary
 import Examples.BranchClocks
 import Examples.BoundedStopping
 import Examples.BoundedFlux
