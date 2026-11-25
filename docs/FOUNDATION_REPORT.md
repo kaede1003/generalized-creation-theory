@@ -91,6 +91,8 @@
 
 根状态可达全图时，逐边恰加一的全局钟存在且唯一，恰当从根到同一个终点的所有路径长度一致，且根钟固定为零。此判据也适用于无限状态。未覆盖的状态可能含有自环，使全局钟无法存在。无边相连的孤立状态也可能让钟值无法由根状态确定。[固定步长定理](../GCT/Time/UnitCausalClock.lean) · [正例](../Examples/UnitCausalClock.lean) · [边界见证](../Examples/UnitCausalClockBoundary.lean)
 
+对任意状态及动作类型，严格自然数钟存在，恰当到达每个状态的有限路径长度分别有界。到达一个状态的最长路径长度给出逐点最小钟。四状态菱形顶点的最小值为 `2`，严格前驱数为 `3`。无限无环图的同一个终点可以汇入任意长的有限路径，使它无法取得有限钟值。[定理](../GCT/Time/LongestPathClock.lean) · [正例](../Examples/LongestPathClock.lean) · [反例](../Examples/LongestPathClockBoundary.lean)
+
 ### 有界随机演化中的守恒与投影
 
 状态有限且转移行非负、归一时，从任意状态出发的每条固定有限动作序列保持实值状态量的期望，当且仅当每个动作在每个状态保持一步期望。每条正概率转移保持原量可保证期望守恒。公平转移可从量值 `1` 走到 `0` 或 `2`，两个分支的量都变化，期望仍为 `1`。后继支持相同而权重改变时，期望也可改变。[期望守恒定理](../GCT/Energy/ExpectedInvariant.lean) · [三状态正反例](../Examples/ExpectedInvariant.lean)
