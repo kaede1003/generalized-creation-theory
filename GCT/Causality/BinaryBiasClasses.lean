@@ -35,7 +35,7 @@ theorem binary_bias_prior_mass (channel : High → BinaryLaw) (prior : Distribut
   classical
   simp only [binaryBiasPrior, pushforwardDistribution, readingProbability, Finset.sum_filter]
 
-private theorem binary_bias_bounds (channel : High → BinaryLaw) (bias : ↥(binaryBiases channel)) :
+theorem binary_bias_bounds (channel : High → BinaryLaw) (bias : ↥(binaryBiases channel)) :
     0 ≤ bias.val ∧ bias.val ≤ 1 := by
   obtain ⟨state, rfl⟩ := binary_bias_class_surjective channel bias
   have nonnegativeFalse := (channel state).nonnegative false (Finset.mem_univ false)

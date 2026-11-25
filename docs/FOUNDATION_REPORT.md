@@ -80,6 +80,8 @@
 
 完整读数分布的总变差界也能用于类质量误差，因为前 `k` 位全真的概率就是第 `k` 阶偏置矩。当读取长度 `m` 与不同偏置个数 `d` 满足 `m+1≥d`，各类质量误差至多为总变差乘以对应拉格朗日多项式的绝对系数和。一次读取的正例达到该界；四偏置反例仅作两次读取时，总变差为零但偏置 `1/8` 的类质量相差 `1/4`。[定理](../GCT/Causality/BinaryWordStability.lean) · [正例](../Examples/BinaryWordStability.lean) · [反例](../Examples/BinaryWordStabilityBoundary.lean)
 
+若任意不同偏置至少相隔 `γ>0`，并且读取长度 `m` 与偏置数 `d` 满足 `m+1≥d`，则每个偏置类的质量误差至多为完整读数分布的总变差乘以 `(2/γ)^(d−1)`。两偏置上可以达到 `1/γ` 的放大倍数。通用上界也可有余量，例如偏置 `0,1/2` 的一次读取实例中，界为 `2`，质量差为 `1`。[定理](../GCT/Causality/BinaryBiasGapStability.lean) · [正例](../Examples/BinaryBiasGapStability.lean) · [下界](../Examples/BinaryBiasGapStabilityBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)

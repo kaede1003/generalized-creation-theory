@@ -27,3 +27,5 @@
 [BinaryMomentReconstruction.lean](BinaryMomentReconstruction.lean) 给出类质量差的矩表示。[BinaryMomentStability.lean](BinaryMomentStability.lean) 量化矩误差对各偏置类质量的影响。[矩反演稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-MOMENT-STABILITY.md)
 
 [BinaryWordTotalVariation.lean](BinaryWordTotalVariation.lean) 用完整读数分布的总变差界定偏置矩误差。[BinaryWordStability.lean](BinaryWordStability.lean) 将这一界传给各类质量。[读数分布稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-STABILITY.md)
+
+[BiasSeparation.lean](BiasSeparation.lean) 用偏置间隔控制拉格朗日多项式的绝对系数和。[BinaryBiasGapStability.lean](BinaryBiasGapStability.lean) 给出显式类质量误差界。[间隔稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-STABILITY.md)
