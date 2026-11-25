@@ -31,7 +31,8 @@ jobs:
         run: |
           lean --version
           lake exe cache get Mathlib.Data.Nat.Basic Mathlib.Analysis.SpecialFunctions.BinaryEntropy \
-            Mathlib.Probability.ProbabilityMassFunction.Constructions Mathlib.Probability.Distributions.Geometric
+            Mathlib.Probability.ProbabilityMassFunction.Constructions Mathlib.Probability.Distributions.Geometric \
+            Mathlib.Probability.Kernel.IonescuTulcea.Traj
           git diff --exit-code -- lake-manifest.json
       - name: Compile and audit all project declarations
         run: |

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 108（本地验收）。** 数学首版冻结于 107 项，续研加入 T119。基础设施冒烟用例单独记录。[T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 109（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T120。基础设施冒烟用例单独记录。[T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -123,6 +123,7 @@
 | GCT-T117 | 在共享记忆模型的同一历史中，合法扩展推进记录钟，记忆读出使下一可见位条件熵降为零。读取记忆的反馈保留概率为 `3/4`，只读可见历史至多 `5/8`。从同一合法快照的续支在第三步才出现可见概率差 | WP-I3 内部钟、信息与合法分叉 | 完整终态仍可隐藏日期。控制对照限定首指令及两步评分。相反记忆阻止同日读出拼接，共享指令改变可能影响后续可见位 | 已验收（本地） |
 | GCT-T118 | 共同记忆与独立重抽在固定自然两步试验下具有相同可见律。实际记忆设假与设真时，共同模型第二步读真概率为 `0`、`1`，直通模型均为 `3/4`。自然联合读出的记忆与第二可见位相等概率分别为 `1`、`5/8` | WP-P1 同一基准上的竞争机制与排除规则 | 控制隔离和读出接口决定可区分性。独立重复的假设用于批量排除界。适配该协议的公开数据未在已核对来源中找到 | 已验收（本地） |
 | GCT-T119 | 可数支撑的离散概率转移中，对所有同原线读数起点及匹配原线指令的有限词，完整原线记录同分布，当且仅当对应一步原线读出律相同。可借逐行精确的原线转移复现有限记录 | WP-L1 从 T111 移除有限状态枚举 | 比较预先指定的指令词。仅核对单一快照首步可能遗漏延迟反馈 | 已验收（本地） |
+| GCT-T120 | 固定初态与归一可测历史转移核在自然数时刻构成唯一的完整原线概率测度，投影到任一有限前缀等于该前缀的联合读出律。可测原线完整律相等恰等价于全部有限前缀联合律相等 | WP-L2 无限时间及观测投影 | 使用序列的积可测结构，有限前缀含时间零。逐时刻边缘可能相同而联合律不同。任意正率的几何等待反馈可使一个无限路径事件可完全区分 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -559,6 +560,10 @@
 ### GCT-T119 可数支撑转移的原线有限轨迹
 
 `GCT.Branching.CountableTrace.same_next_reading_iff_projected_traces` 比较匹配的原线指令词和初始读数，对状态和指令类型无有限性假设。每个转移是归一的 `PMF`，其支撑至多可数。`projected_trace_eq_iff_of_map` 核对给定原线转移与联合模型逐步投影的精确相容性。正例的每条转移有无限个正质量后继。延迟反馈反例从同一快照出发，第一步同律，第二步出现不同的完整读数列表。[Lean 源码](GCT/Branching/CountableTrace.lean) · [正反例](Examples/CountableTrace.lean) · [复验记录](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md)
+
+### GCT-T120 完整原线概率律由有限前缀唯一确定
+
+`exists_unique_observed_trajectory_law` 从固定初态和归一可测的逐历史核构造唯一的原线路径律。`observed_trajectory_laws_eq_iff_prefix_laws_eq` 把完整等价化为所有联合前缀相等，隐藏状态类型可以不同。`feedback_alarm_at` 和 `feedback_ever_alarm` 给出微小反馈的精确累计例。独立验收核对了时间零、不同隐藏状态域和相同单时刻边缘的情形。[可测路径律源码](GCT/Branching/InfiniteTrace.lean) · [累积反例](Examples/InfiniteTraceFeedback.lean) · [复验记录](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md)
 
 ## 登记及升级规则
 
