@@ -38,6 +38,7 @@ import Examples.BinaryBiasIdentification
 import Examples.BinaryBiasIdentificationBoundary
 import Examples.BinaryBiasComparison
 import Examples.BinaryBiasComparisonBoundary
+import Examples.UniformBinaryIdentification
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

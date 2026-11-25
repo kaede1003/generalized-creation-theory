@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 79（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 80（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -93,6 +93,7 @@
 | GCT-T087 | 同一有限高层状态的 `m` 次条件独立二值读取能唯一识别整个先验，当且仅当各状态的条件真值概率两两不同且状态数至多为 `m+1` | WP-08 先验识别最少读取次数，新证明 | 非空域且偏置两两不同时，最少读取次数为状态数减一。两个状态的偏置重合时，任意有限次数都有同分布的不同点先验 | 已验收（本地） |
 | GCT-T088 | 固定通道上，`m` 次同状态条件独立二值读取能识别各条件真值概率类的总质量，当且仅当不同真值概率的个数至多为 `m+1` | WP-08 偏置类质量识别，新证明 | 同一偏置类的内部质量可改变而保持任意长度的完整读数分布。次数不足时，不同类质量也可能对应同一完整分布 | 已验收（本地） |
 | GCT-T089 | 两个模型的偏置并集大小至多为 `m+1` 时，`m` 次同状态条件独立二值读取的完整分布相等，等价于加权偏置分布相等 | WP-08 跨通道偏置分布比较，新证明 | 允许不同隐藏状态域和通道。加权偏置分布相等时任意长度的读数分布相等。每个模型只有两个偏置时，仍可出现两次读数完全相同的不同模型 | 已验收（本地） |
+| GCT-T090 | 各模型至多有 `d` 个偏置时，`m` 次读取能统一比较任意两个模型的加权偏置分布，当且仅当 `2d ≤ m+1` | WP-08 跨通道统一读取阈值，新证明 | `d≥1` 时最少为 `2d−1`。等距交错偏置和归一化二项式权重在所有更短长度上给出相同读数分布，但加权偏置分布不同 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -413,6 +414,10 @@
 ### GCT-T089 不同通道的加权偏置分布比较
 
 `binary_word_return_eq_iff_common_bias_prior` 把两个通道的偏置嵌入同一个有限集合，比较其先验推送分布。`binary_word_return_eq_of_same_common_bias_prior` 将偏置分布相等推广到任意长度的观测等价。[共同偏置域](GCT/Causality/CommonBinaryBias.lean) · [定理](GCT/Causality/BinaryBiasComparison.lean) · [正例](Examples/BinaryBiasComparison.lean) · [反例](Examples/BinaryBiasComparisonBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-COMPARISON.md)
+
+### GCT-T090 跨通道比较的统一最少读取次数
+
+`uniform_binary_bias_identification_iff` 用并集基数证明充分性，并用每侧有 `d` 个偏置的交错二项式构造证明必要性。`binary_word_return_eq_iff_cross_moments` 将跨通道完整分布的相等转成矩相等。[跨通道矩](GCT/Causality/CrossBinaryMoments.lean) · [交错模型](GCT/Causality/InterleavedBinaryMixtures.lean) · [阈值](GCT/Causality/UniformBinaryIdentification.lean) · [实例](Examples/UniformBinaryIdentification.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-UNIFORM-BINARY-IDENTIFICATION.md)
 
 ## 登记及升级规则
 

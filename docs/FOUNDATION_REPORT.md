@@ -74,6 +74,8 @@
 
 比较两个隐藏状态类型或通道都可不同的模型时，可把两者的先验推到偏置并集上。如果并集含 `r` 个偏置，`m+1≥r` 时，完整读数分布相等就意味着两模型在每个偏置上的总质量相等。相同的加权偏置分布在任何读取长度上都产生同一分布。两个模型各有两个不同的偏置时，仍可在两次读取上完全一致，第三次才区分。[定理](../GCT/Causality/BinaryBiasComparison.lean) · [正例](../Examples/BinaryBiasComparison.lean) · [反例](../Examples/BinaryBiasComparisonBoundary.lean)
 
+若两侧模型各至多有 `d≥1` 个偏置，`2d−1` 次读取是所有模型对的统一最小保证。对每个 `d`，可将 `2d` 个等距偏置按奇偶位置分给两组模型，再用二项式系数归一化各自的先验。两组的偏置集合不相交，长度小于 `2d−1` 的完整读数分布仍完全相同。达到 `2d−1` 次时才能区分这组模型。[定理](../GCT/Causality/UniformBinaryIdentification.lean) · [实例](../Examples/UniformBinaryIdentification.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
