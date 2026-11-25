@@ -1,6 +1,6 @@
 # 数学首版核心问题与验收范围
 
-数学首版以各层能否由共同合法源态和统一生成规律实现为主问题，基准为 `e21410ed9f34457e96bdbc7e89000a373d3e85a8`。基础见证采用有限合法状态和有限操作表，包括确定性演化与归一化随机演化。一般类型、连续性及无限关系的既有定理沿用各自的前提。此处规定首版的验收问题，各项已证明范围以定理台账为准。[总目标](../ROADMAP.md) · [研究章程](../RESEARCH_CHARTER.md) · [定理台账](../THEOREM_REGISTER.md) · [T113 共同分布](../ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](../ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T115 确定性轨迹](../ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T116 共同生成](../ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](../ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md)
+数学首版以各层能否由共同合法源态和统一生成规律实现为主问题，基准为 `e21410ed9f34457e96bdbc7e89000a373d3e85a8`。基础见证采用有限合法状态和有限操作表，包括确定性演化与归一化随机演化。一般类型、连续性及无限关系的既有定理沿用各自的前提。此处规定首版的验收问题，各项已证明范围以定理台账为准。[总目标](../ROADMAP.md) · [研究章程](../RESEARCH_CHARTER.md) · [定理台账](../THEOREM_REGISTER.md) · [T113 共同分布](../ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](../ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T115 确定性轨迹](../ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T116 共同生成](../ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](../ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T118 机制对照](../ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md)
 
 | 基础模块 | 首版核心问题及验收标准 | 已有依据与待补环节 |
 | --- | --- | --- |
@@ -11,9 +11,9 @@
 | 熵与秩序 | 在同一概率实例上定义一个条件信息量。说明哪种粗化或细化改变它，核对等号条件。 | T018、T031 分别给出有限纤维计数和条件 Shannon 熵判据。T117 的下一可见位条件信息熵在加入记忆读出后归零。[多类条件熵](../GCT/Entropy/Categorical.lean) · [熵正反例](../Examples/CategoricalEntropy.lean) |
 | 层级与投影 | 定义至少两种不同读出及其共同信息。分别检验联合实现以及确定性或有限概率更新在指定读出上的相容性。 | T022、T045、T048、T057 分别处理动作下降、信息序、关系相容和概率相容。联合实现与动力学下降各自需要证明。[确定性下降](../GCT/Hierarchy/Dynamics.lean) · [观察信息序](../GCT/Hierarchy/ObservationOrder.lean) |
 | 广义能量与不变量 | 为实例指定状态量及所用单位或抽象数值域，核对逐步守恒、通量平衡或随机期望守恒。给出一个所选条件失效时的具体反例。 | T013、T027、T061–T062 给出确定性守恒、有限账本及随机矩判据。T116 以标签为共同模型的守恒量。经验能量对应需独立的物理测量。[不变量](../GCT/Energy/Invariant.lean) · [账本](../GCT/Energy/Ledger.lean) · [期望守恒反例](../Examples/ExpectedInvariant.lean) |
-| 因果反馈与动力学 | 明确先写入、再返回的时序和允许干预，描述普通读数相同的竞争解释。给出预先指定的可区分干预和一个旁路或隐藏状态反例。 | T042、T060、T112 处理独立设值、公开历史控制及有限反馈。T117 在固定首指令之后给出富读出策略与仅可见策略的精确两步差异。[公开历史反馈](../GCT/Causality/ProbabilisticFeedback.lean) · [层级反馈对照](../Examples/HierarchicalFeedback.lean) |
+| 因果反馈与动力学 | 明确先写入、再返回的时序和允许干预，描述普通读数相同的竞争解释。给出预先指定的可区分干预和一个旁路或隐藏状态反例。 | T042、T060、T112 处理独立设值、公开历史控制及有限反馈。T117 给出两种读出策略的两步差异，T118 给出自然记录等价的备选机制及独立设值的区分条件。[公开历史反馈](../GCT/Causality/ProbabilisticFeedback.lean) · [层级反馈对照](../Examples/HierarchicalFeedback.lean) |
 | 分支与继承 | 从同一合法快照给出不同的后续输入。验证共同规律或不变量的继承，并说明何时原线不变，何时共享状态会破坏独立性。 | T021、T109–T111 给出继承、快照充分性和原线轨迹判据。T117 给出同一合法快照的延迟可见分叉及同日拼接失败。[分支继承](../GCT/Branching/History.lean) · [快照和分叉](SNAPSHOT_BRANCHING.md) |
-| 统一实现 | 用同一合法域和共同行为约束连接上列模块。交付确定性和非退化随机见证，给出跨模块条件定理及删去关键条件的反例。 | T014、T024、T046 支持关系实现、联合见证与连续降级。T113–T114 已验证两层的共同分布和受控共同转移，并给出重叠边缘相同但无共同三元律的反例。T116–T117 在同一八状态模型连接两种生成、观测、时间、控制和分叉。第三阶段将同一基准用于竞争解释。[实现关系](../GCT/Realization/Relation.lean) · [形式化基础](RESEARCH_DELIVERY.md) |
+| 统一实现 | 用同一合法域和共同行为约束连接上列模块。交付确定性和非退化随机见证，给出跨模块条件定理及删去关键条件的反例。 | T014、T024、T046 支持关系实现、联合见证与连续降级。T113–T114 已验证两层的共同分布和受控共同转移，并给出重叠边缘相同但无共同三元律的反例。T116–T117 在同一八状态模型连接两种生成、观测、时间、控制和分叉。T118 在同一基准验收竞争解释、排除规则及证据范围。[实现关系](../GCT/Realization/Relation.lean) · [形式化基础](RESEARCH_DELIVERY.md) |
 
 ## 首版验收
 

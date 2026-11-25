@@ -88,6 +88,8 @@ import Examples.IntegratedGenerationBoundary
 import Examples.IntegratedHistory
 import Examples.IntegratedInformation
 import Examples.IntegratedFeedback
+import Examples.IntegratedMechanism
+import Examples.IntegratedMechanismBoundary
 import Examples.BranchClocks
 import Examples.BoundedStopping
 import Examples.BoundedFlux

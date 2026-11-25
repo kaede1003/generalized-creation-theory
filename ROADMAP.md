@@ -26,7 +26,7 @@
 
 ### 阶段接续
 
-第一阶段已验证有限共同分布、受控共同转移与多层相容边界。第二阶段已在同一个共享记忆模型中连接两种生成、共同读出、守恒、内部钟、信息、反馈和快照分叉。第三阶段从 WP-P1 开始，以同一两步测试比较共同记忆与直通机制。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
+第一阶段已验证有限共同分布、受控共同转移与多层相容边界。第二阶段已在同一个共享记忆模型中连接两种生成、共同读出、守恒、内部钟、信息、反馈和快照分叉。第三阶段已核对自然低层等价、独立设值的差异预测与排除规则。第四阶段 WP-R1 综合十个核心模块，冻结源码并完成全库独立复验。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
 
 ## 完成与停止条件
 

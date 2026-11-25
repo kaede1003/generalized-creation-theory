@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 106（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 107（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -121,6 +121,7 @@
 | GCT-T115 | 将合法域上的确定性动作转为点质量转移后，从给定初态出发的每条有限指令与读数记录的概率，等于它与同指令词确定记录相符的指示值 | WP-I1 共用确定性与概率轨迹 | 逐步记录动作完成后的读数。终点读数相同仍可有不同前缀。可见的随机后继能产生介于零与一之间的概率 | 已验收（本地） |
 | GCT-T116 | 八状态模型的两层读数恰在共享记忆一致时可以联合实现。给定共同写入分布，联合转移精确保留两侧局部轨迹，点质量写入复现确定模式，指定随机模式在正概率后继上保标签 | WP-I2 共同合法域上的确定和随机生成 | 同样合法的局部读数可因记忆相反而无法联合。单侧改动写入律会破坏转移相容。左层全部有限轨迹仍可隐藏标签 | 已验收（本地） |
 | GCT-T117 | 在共享记忆模型的同一历史中，合法扩展推进记录钟，记忆读出使下一可见位条件熵降为零。读取记忆的反馈保留概率为 `3/4`，只读可见历史至多 `5/8`。从同一合法快照的续支在第三步才出现可见概率差 | WP-I3 内部钟、信息与合法分叉 | 完整终态仍可隐藏日期。控制对照限定首指令及两步评分。相反记忆阻止同日读出拼接，共享指令改变可能影响后续可见位 | 已验收（本地） |
+| GCT-T118 | 共同记忆与独立重抽在固定自然两步试验下具有相同可见律。实际记忆设假与设真时，共同模型第二步读真概率为 `0`、`1`，直通模型均为 `3/4`。自然联合读出的记忆与第二可见位相等概率分别为 `1`、`5/8` | WP-P1 同一基准上的竞争机制与排除规则 | 控制隔离和读出接口决定可区分性。独立重复的假设用于批量排除界。适配该协议的公开数据未在已核对来源中找到 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -549,6 +550,10 @@
 ### GCT-T117 共享历史的钟、信息、反馈与分支
 
 `same_source_different_ticks` 及 `no_source_clock_recovers_history_tick` 给出完整状态相同而日期不同的合法见证。两个条件熵分别为 `h(3/4)>0` 和 `0`。两步记忆保留事件的可见策略得分为 `3/8+q/4`，其中 `q` 是在首条可见记录后选择真指令的概率。合法快照的两条分支先有相同读数，再以 `3/4`、`1/4` 的概率读真。同日相反记忆的拼接无共同见证。[时钟与分叉](Examples/IntegratedHistory.lean) · [条件信息](Examples/IntegratedInformation.lean) · [反馈](Examples/IntegratedFeedback.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md)
+
+### GCT-T118 同一可见记录下的设值判别
+
+`ordinary_low_record_probabilities`、`clamped_low_record_probabilities` 分别核对自然及两个设值条件下的全记录律。自然时同一后处理保持等价，额外读取实际记忆能区分。设假后，共同记忆模型的独立样本中出现真端点的概率为零，直通模型的全假批次概率为 `(1/4)^n`。有理数枚举复算了六张概率表及旁路可复现的边界。[机制和完整概率表](Examples/IntegratedMechanism.lean) · [判别与重复](Examples/IntegratedMechanismBoundary.lean) · [排除协议、公开资料和隔离复验](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md)
 
 ## 登记及升级规则
 
