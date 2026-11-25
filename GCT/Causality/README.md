@@ -11,3 +11,5 @@
 [ReturnScore.lean](ReturnScore.lean) 证明有限通道上的可识别高层期望恰好能写成某个实值低层评分的期望。[评分表示断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-SCORE.md)
 
 [ReturnConditioning.lean](ReturnConditioning.lean) 定义正概率读数对应的后验分布。[ReturnPosterior.lean](ReturnPosterior.lean) 给出后验期望由完整低层分布识别的评分判据。[后验期望断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-POSTERIOR.md)
+
+[BinaryPairReturn.lean](BinaryPairReturn.lean) 构造给定同一高层状态时条件独立的成对读取。[RepeatedBinaryReturn.lean](RepeatedBinaryReturn.lean) 刻画三状态先验何时可由成对分布识别。[成对回传断点](../../ResearchLogs/2026-11-25-WP-08-REPEATED-BINARY-RETURN.md)

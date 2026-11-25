@@ -37,6 +37,7 @@ import GCT.Causality.FiniteReturn
 import GCT.Causality.ReturnExpectation
 import GCT.Causality.ReturnScore
 import GCT.Causality.ReturnPosterior
+import GCT.Causality.RepeatedBinaryReturn
 import GCT.Branching.Projected
 import GCT.Branching.ProbabilisticProjection
 import GCT.Branching.StoppedFluxProjection

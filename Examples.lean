@@ -28,6 +28,8 @@ import Examples.ReturnScore
 import Examples.ReturnScoreBoundary
 import Examples.ReturnPosterior
 import Examples.ReturnPosteriorBoundary
+import Examples.RepeatedBinaryReturn
+import Examples.RepeatedBinaryReturnBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection
