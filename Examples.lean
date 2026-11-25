@@ -54,6 +54,7 @@ import Examples.BinaryPrefixMomentSampling
 import Examples.BinaryPrefixMomentSamplingBoundary
 import Examples.BinaryPrefixMomentConfidence
 import Examples.BinaryPrefixMomentConfidenceBoundary
+import Examples.BinaryBiasMassEstimation
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

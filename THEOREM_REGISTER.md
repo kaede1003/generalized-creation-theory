@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 88（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 89（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -102,6 +102,7 @@
 | GCT-T096 | 对齐两个通道且读取长度足够时，参考偏置类质量误差至多为拟合分布误差加拟合先验下的校准修正，再乘目标类稳定系数 | WP-08 校准误差下的类质量恢复，新证明 | 目标类由参考通道确定。可用统一校准误差和参考偏置间隔给出显式界。两项可同时非零并取等，也各有单独不可省略的反例 | 已验收（本地） |
 | GCT-T097 | 用 `N>0` 条独立完整读数序列的前 `k` 位全真频率估计第 `k≤m` 阶偏置矩 `Mₖ`，估计量无偏，方差为 `Mₖ(1−Mₖ)/N≤1/(4N)` | WP-08 有限样本偏置矩估计，新证明 | 每条序列重新抽取状态，同条序列内保留该状态。跨样本共用隐藏状态时，即使每条边缘分布正确，方差也可固定为 `1/4` | 已验收（本地） |
 | GCT-T098 | `N>0` 条独立完整序列上，第 `1` 至第 `K≤m` 阶的矩估计同时误差不超过 `τ>0` 的概率至少为 `1−K/(4Nτ²)` | WP-08 前缀矩同时误差保证，新证明 | 所有频率由同一批样本计算。并集界容许不同阶数的频率相关。共享隐藏状态反例中，即使各序列边缘正确，同时成功概率也可为零 | 已验收（本地） |
+| GCT-T099 | 已知 `d` 个偏置类且 `m≥d−1` 时，`N>0` 条独立同分布序列的矩估计给出全类质量误差 `τ>0` 乘各自非恒定系数绝对值之和的同时界，概率至少 `1−(d−1)/(4Nτ²)` | WP-08 有限样本类质量估计，新证明 | 每条序列独立地从同一先验抽出状态，同条序列内保留状态并条件独立读取。线性估计之和为一，单类估计可为负。保证适用于类总质量和固定校准通道 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -458,6 +459,10 @@
 ### GCT-T098 多个前缀矩的同时误差保证
 
 `predicate_probability_binary_prefix_moment_error_le` 给出单阶失败概率上界。`predicate_probability_all_binary_prefix_moments_within_ge` 用有限并集界得到同一批样本上的同时保证。[有限事件](GCT/Entropy/PredicateProbability.lean) · [Chebyshev 不等式](GCT/Entropy/FiniteChebyshev.lean) · [定理](GCT/Causality/BinaryPrefixMomentConfidence.lean) · [数值实例](Examples/BinaryPrefixMomentConfidence.lean) · [依赖采样反例](Examples/BinaryPrefixMomentConfidenceBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-PREFIX-MOMENT-CONFIDENCE.md)
+
+### GCT-T099 有限样本下的偏置类质量估计
+
+`abs_empirical_binary_bias_mass_sub_le_of_prefix_moments` 将同批样本的矩误差传到全部类，`predicate_probability_all_binary_bias_masses_within_ge` 继承同时概率界。`sum_empirical_binary_bias_mass` 核对总和为一。在两偏置例中，64 条独立序列给出至少 `3/4` 的概率使两类误差均不超过 `1/4`。全真样本有正概率且给出 `−1/2,3/2`。[定理](GCT/Causality/BinaryBiasMassEstimation.lean) · [实例与反例](Examples/BinaryBiasMassEstimation.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-MASS-ESTIMATION.md)
 
 ## 登记及升级规则
 

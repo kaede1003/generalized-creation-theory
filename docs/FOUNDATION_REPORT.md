@@ -92,6 +92,8 @@
 
 对同一批 `N>0` 条独立序列，用各自的全真前缀频率估计第 `1` 至第 `K` 阶矩。它们同时满足绝对误差不超过 `τ>0` 的概率至少为 `1−K/(4Nτ²)`，其中 `K` 不超过单条序列长度。不同阶数的频率可以相关。两阶矩、64 条样本且容许误差 `1/4` 的对照给出至少 `7/8` 的保证。共用一个隐藏状态的反例中，单阶误差可始终超过 `1/4`，尽管每条序列的边缘分布正确。[定理](../GCT/Causality/BinaryPrefixMomentConfidence.lean) · [正例](../Examples/BinaryPrefixMomentConfidence.lean) · [反例](../Examples/BinaryPrefixMomentConfidenceBoundary.lean)
 
+当固定通道有 `d` 个已知偏置且序列至少有 `d−1` 位时，可将前缀频率代入拉格朗日选择多项式来估计各类的总质量。令 `C_j` 为第 `j` 类选择多项式的非恒定系数绝对值之和，则所有类同时满足误差 `≤τC_j` 的概率至少为 `1−(d−1)/(4Nτ²)`。估计之和恒为一。偏置 `1/4,3/4` 的模型中，全真样本有正概率，估计为 `−1/2,3/2`。[定理](../GCT/Causality/BinaryBiasMassEstimation.lean) · [数值保证与边界](../Examples/BinaryBiasMassEstimation.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)

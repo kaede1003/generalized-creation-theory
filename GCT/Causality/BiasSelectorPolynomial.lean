@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Real.Basic
 
@@ -49,5 +50,23 @@ theorem bias_selector_eval_of_ne (bias : State → ℝ) (target state : State) (
     simp only [biasProduct, eval_prod, eval_sub, eval_X, eval_C]
     exact Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨different, Finset.mem_univ state⟩) (sub_self _)
   rw [biasSelectorPolynomial, eval_mul, eval_C, zero, mul_zero]
+
+theorem sum_bias_selector_polynomial_eq_one (bias : State → ℝ) (distinct : Function.Injective bias)
+    [Nonempty State] : (∑ target, biasSelectorPolynomial bias target) = 1 := by
+  classical
+  have sumDegree : (∑ target, biasSelectorPolynomial bias target).natDegree ≤ Fintype.card State - 1 :=
+    natDegree_sum_le_of_forall_le _ _ (fun target _ =>
+      Nat.le_pred_of_lt (bias_selector_natDegree_lt_card bias target))
+  apply sub_eq_zero.mp
+  apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ distinct
+  · intro state
+    rw [eval_sub, eval_one, eval_finset_sum, Finset.sum_eq_single_of_mem state (Finset.mem_univ state),
+      bias_selector_eval_self bias distinct, sub_self]
+    intro target _ different
+    exact bias_selector_eval_of_ne bias target state different.symm
+  · refine (natDegree_sub_le _ _).trans_lt (max_lt ?_ ?_)
+    · exact sumDegree.trans_lt (Nat.sub_lt Fintype.card_pos (by decide))
+    · rw [natDegree_one]
+      exact Fintype.card_pos
 
 end GCT.Causality

@@ -17,6 +17,18 @@ theorem predicate_probability_eq_sum_ite {Outcome : Type u} {outcomes : Finset O
   classical
   exact Finset.sum_filter (s := outcomes) event law.mass
 
+theorem predicate_probability_mono {Outcome : Type u} {outcomes : Finset Outcome}
+    (law : Distribution outcomes) (first second : Outcome → Prop)
+    (implies : ∀ outcome, first outcome → second outcome) :
+    predicateProbability law first ≤ predicateProbability law second := by
+  classical
+  unfold predicateProbability
+  refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
+  · intro outcome included
+    obtain ⟨inCarrier, satisfies⟩ := Finset.mem_filter.mp included
+    exact Finset.mem_filter.mpr ⟨inCarrier, implies outcome satisfies⟩
+  · exact fun outcome included _ => law.nonnegative outcome (Finset.mem_filter.mp included).1
+
 /-- The probability that all conditions hold is at least one minus the sum of their failure probabilities. -/
 theorem predicate_probability_forall_ge_one_sub_sum_complement {Outcome : Type u} {outcomes : Finset Outcome}
     {Index : Type v} [Fintype Index] (law : Distribution outcomes) (events : Index → Outcome → Prop) :
