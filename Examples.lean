@@ -5,6 +5,8 @@ import Examples.Response
 import Examples.Clock
 import Examples.CausalClock
 import Examples.CausalClockBoundary
+import Examples.UnitCausalClock
+import Examples.UnitCausalClockBoundary
 import Examples.Fibers
 import Examples.Hierarchy
 import Examples.Invariants

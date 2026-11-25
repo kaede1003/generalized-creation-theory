@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 71（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 72（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@
 | GCT-T079 | 指定高层量的期望能在所有实际低层分布上唯一解码，当且仅当该量与每个被通道消去的零和扰动的加权和为零 | WP-08 高层期望识别，新证明 | 固定有限通道。完整高层分布不可识别时，某个状态或状态集合的概率仍可识别 | 已验收（本地） |
 | GCT-T080 | 固定有限通道下可识别的高层期望，恰能表示为某个实值低层评分的期望 | WP-08 低层评分表示，新证明 | 同一个评分须匹配所有条件转移行。即使高层量在 `[0,1]` 内，也可能需要区间之外的低层评分 | 已验收（本地） |
 | GCT-T081 | 有限转移关系存在沿每条边严格递增的全局自然数钟，当且仅当没有非空路径返回起点 | WP-04 全局因果钟，新证明 | 严格前驱数小于状态总数。无环关系也可能无法每边恰加一。无限无环关系可能无严格自然数钟 | 已验收（本地） |
+| GCT-T082 | 根状态能到达全部状态时，存在唯一根值为零且逐边恰加一的自然数钟，当且仅当从根到同一终点的所有路径长度一致 | WP-04 固定步长因果钟，新证明 | 容许无限状态与动作。去掉根可达性时，根路径一致仍可缺少全局钟，或者无法保证唯一性 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -373,6 +374,10 @@
 ### GCT-T081 有限因果关系的全局钟
 
 `exists_strict_causal_clock_iff` 给出无环性判据。`causal_predecessor_clock_strict` 与 `causal_predecessor_clock_lt_card` 验证严格前驱数钟及其上界。[定理](GCT/Time/CausalClock.lean) · [菱形见证](Examples/CausalClock.lean) · [边界见证](Examples/CausalClockBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-04-CAUSAL-CLOCK.md)
+
+### GCT-T082 单根可达模型的逐边加一钟
+
+`unit_causal_clock_reaches_length` 给出沿路径的钟值差。`exists_unique_rooted_unit_causal_clock_iff` 以根路径长度一致性刻画唯一的根归零钟。[定理](GCT/Time/UnitCausalClock.lean) · [正例](Examples/UnitCausalClock.lean) · [边界见证](Examples/UnitCausalClockBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-04-UNIT-CAUSAL-CLOCK.md)
 
 ## 登记及升级规则
 
