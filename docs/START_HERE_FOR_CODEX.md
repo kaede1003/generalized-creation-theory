@@ -2,6 +2,8 @@
 
 先查阅数学首版及有限到无限续研的总交付记录。T119–T121 分别处理可数状态的原线轨迹、无限时间的可测路径律和无限尺度快照的共同源态。[数学首版总报告](RESEARCH_DELIVERY.md) · [首版冻结复验](../ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [续研总报告](../ResearchLogs/2026-11-25-FINITE-TO-INFINITE-REPLAY.md) · [续研工作包](../WORK_PACKAGES.md#有限到无限)
 
+当前一轮以条件预测增益为数学首包，全球传统知识与经验对照并行取证，后续核对多尺度共同初态与生成。[当前设计](superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md) · [当前工作包](../WORK_PACKAGES.md#条件观测与多尺度共同生成)
+
 ## 当前状态
 - 基础模块、反例与复现步骤见 [形式化基础报告](FOUNDATION_REPORT.md)。
 - WP-01 的最小源态模型已通过本地验证和独立审查。见 [研究断点](../ResearchLogs/2026-11-24-WP-01.md)。
