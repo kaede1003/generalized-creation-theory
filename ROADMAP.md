@@ -77,3 +77,5 @@ T127 已验收不同隐藏模式下的个体完整路径、同步配对和跨时
 ## 循环验证与可执行交付
 
 从 `31d1212` 启动跨层双向反馈的验收轮。每个周期先核对材料真伪、来源和记录时序，再用可区分的预测进入推导或复算。首周期 WP-F1 已验收端到端风险差的锐界。对照材料已包含可重跑的回忆实验，程序与报告在目标生成时序上的不同也已登记。WP-F2 继续检验中介读出的校准与旁路。[循环验证设计](docs/superpowers/specs/2026-11-26-rolling-verification-design.md) · [WP-F1 冻结复验](ResearchLogs/2026-11-26-WP-F1-TWO-STAGE-FEEDBACK.md) · [首周期资料与复算](ResearchLogs/2026-11-26-ROLLING-FEEDBACK-CASE-VERIFICATION.md)
+
+WP-F2 验收了真实中介率与代理率的校准关系、零辨识边界及有界差异下的精确区间。按用户对第 4 条的新定义，将请求输入、实际生效输入和输出配对逐项记录。公开冥想试点独立重算了区块与对照的安排，独立中介读出仍缺。[WP-F2 证明及复算](ResearchLogs/2026-11-26-WP-F2-PROXY-AND-ROBUST-INTERVAL.md) · [第 4 条的输入与输出](docs/GCT_FINAL_CLAIMS.md#第-4-条的输入与输出)
