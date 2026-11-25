@@ -26,6 +26,8 @@ import Examples.ReturnExpectation
 import Examples.ReturnExpectationBoundary
 import Examples.ReturnScore
 import Examples.ReturnScoreBoundary
+import Examples.ReturnPosterior
+import Examples.ReturnPosteriorBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 73（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 74（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -87,6 +87,7 @@
 | GCT-T081 | 有限转移关系存在沿每条边严格递增的全局自然数钟，当且仅当没有非空路径返回起点 | WP-04 全局因果钟，新证明 | 严格前驱数小于状态总数。无环关系也可能无法每边恰加一。无限无环关系可能无严格自然数钟 | 已验收（本地） |
 | GCT-T082 | 根状态能到达全部状态时，存在唯一根值为零且逐边恰加一的自然数钟，当且仅当从根到同一终点的所有路径长度一致 | WP-04 固定步长因果钟，新证明 | 容许无限状态与动作。去掉根可达性时，根路径一致仍可缺少全局钟，或者无法保证唯一性 | 已验收（本地） |
 | GCT-T083 | 严格自然数钟存在，当且仅当到达每个状态的有限路径长度有上界。最长路径长度给出逐点最小的严格钟 | WP-04 最小严格钟，新证明 | 路径可从任意状态出发，允许空路径。上界可随终点变化。无限无环关系可能在一个终点有任意长的路径 | 已验收（本地） |
+| GCT-T084 | 固定有限回传通道下，给定正概率读数后的高层后验期望可由完整低层分布识别，当且仅当似然加权的目标有实值低层评分表示 | WP-08 后验期望识别，新证明 | 匹配评分期望后除以所给读数的概率。概率为零时加权分子也为零，后验分布只在正概率读数上定义 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -383,6 +384,10 @@
 ### GCT-T083 逐点最小的严格自然数钟
 
 `exists_strict_causal_clock_iff_incoming_paths_bounded` 刻画严格钟何时存在。`longest_path_clock_attained` 保证最长长度由实际路径达到，`longest_path_clock_strict` 与 `longest_path_clock_le` 验证严格性和逐点最小性。[定理](GCT/Time/LongestPathClock.lean) · [正例](Examples/LongestPathClock.lean) · [反例](Examples/LongestPathClockBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-04-LONGEST-PATH-CLOCK.md)
+
+### GCT-T084 正概率读数后的高层后验期望
+
+`return_posterior_expectation_eq_iff_score` 等价于似然加权目标的实值评分存在。`expectation_return_posterior_eq_score_div` 由完整低层分布计算该后验期望。[后验构造](GCT/Causality/ReturnConditioning.lean) · [定理](GCT/Causality/ReturnPosterior.lean) · [正例](Examples/ReturnPosterior.lean) · [反例](Examples/ReturnPosteriorBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-RETURN-POSTERIOR.md)
 
 ## 登记及升级规则
 

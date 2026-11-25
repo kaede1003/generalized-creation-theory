@@ -9,3 +9,5 @@
 [ReturnExpectation.lean](ReturnExpectation.lean) 刻画低层分布能唯一识别的高层期望，并给出实际低层分布上的解码判据。[期望识别断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-EXPECTATION.md)
 
 [ReturnScore.lean](ReturnScore.lean) 证明有限通道上的可识别高层期望恰好能写成某个实值低层评分的期望。[评分表示断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-SCORE.md)
+
+[ReturnConditioning.lean](ReturnConditioning.lean) 定义正概率读数对应的后验分布。[ReturnPosterior.lean](ReturnPosterior.lean) 给出后验期望由完整低层分布识别的评分判据。[后验期望断点](../../ResearchLogs/2026-11-25-WP-08-RETURN-POSTERIOR.md)
