@@ -33,3 +33,5 @@
 [BinaryWordMomentTotalVariation.lean](BinaryWordMomentTotalVariation.lean) 给出低阶矩相同时的精确总变差。[BinaryBiasGapSharpness.lean](BinaryBiasGapSharpness.lean) 证明最少读取长度下的间隔指数下界。[间隔指数断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-SHARPNESS.md)
 
 [BinaryWordCalibrationRow.lean](BinaryWordCalibrationRow.lean) 从单条二值通道行的校准误差控制条件读数分布。[BinaryWordCalibration.lean](BinaryWordCalibration.lean) 将该界推广到共同先验下的完整读数分布。[校准误差断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-CALIBRATION.md)
+
+[BinaryWordMisfitStability.lean](BinaryWordMisfitStability.lean) 合并完整分布拟合误差与校准误差，控制参考偏置类的恢复。[恢复误差断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-MISFIT-STABILITY.md)

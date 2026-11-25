@@ -20,13 +20,15 @@ theorem abs_binary_word_moment_sub_le_total_variation {High : Type u} [Fintype H
     (mixture second (binaryWordChannel channel reads))
     (fun word => ∀ i : Fin k, word (Fin.castLE within i) = true)
 
-/-- For a single binary reading, the word-law distance is exactly the first-moment difference in absolute value. -/
-theorem one_read_binary_total_variation_eq_abs_moment_sub {High : Type u} [Fintype High]
-    (first second : Distribution (Finset.univ : Finset High)) (channel : High → BinaryLaw) :
-    totalVariation (mixture first (binaryWordChannel channel 1))
-        (mixture second (binaryWordChannel channel 1)) =
-      |expectation first (fun state => (channel state).mass true) -
-        expectation second (fun state => (channel state).mass true)| := by
+/-- The distance between two single-reading laws is their absolute first-moment difference. -/
+theorem one_read_binary_total_variation_eq_abs_moment_sub_of_channels
+    {Left : Type u} [Fintype Left] {Right : Type v} [Fintype Right]
+    (first : Distribution (Finset.univ : Finset Left)) (second : Distribution (Finset.univ : Finset Right))
+    (firstChannel : Left → BinaryLaw) (secondChannel : Right → BinaryLaw) :
+    totalVariation (mixture first (binaryWordChannel firstChannel 1))
+        (mixture second (binaryWordChannel secondChannel 1)) =
+      |expectation first (fun state => (firstChannel state).mass true) -
+        expectation second (fun state => (secondChannel state).mass true)| := by
   let asWord : Bool ≃ (Fin 1 → Bool) :=
     { toFun := fun bit _ => bit
       invFun := fun word => word 0
@@ -41,12 +43,18 @@ theorem one_read_binary_total_variation_eq_abs_moment_sub {High : Type u} [Finty
     have normalized := law.normalized
     rw [sumWords] at normalized
     linarith
-  have trueMass (prior : Distribution (Finset.univ : Finset High)) :
-      (mixture prior (binaryWordChannel channel 1)).mass (fun _ => true) =
-        expectation prior (fun state => (channel state).mass true) := by
-    simp only [mixture, binary_word_channel_all_true, pow_one, expectation]
   have complementDifference (x y : ℝ) : 1 - x - (1 - y) = -(x - y) := by ring
-  rw [totalVariation, sumWords, falseMass, falseMass, trueMass, trueMass, complementDifference, abs_neg]
+  rw [totalVariation, sumWords, falseMass, falseMass, complementDifference, abs_neg]
+  simp only [mixture, binary_word_channel_all_true, pow_one, expectation]
   ring
+
+/-- The single-reading distance formula for two priors under the same channel. -/
+theorem one_read_binary_total_variation_eq_abs_moment_sub {High : Type u} [Fintype High]
+    (first second : Distribution (Finset.univ : Finset High)) (channel : High → BinaryLaw) :
+    totalVariation (mixture first (binaryWordChannel channel 1))
+        (mixture second (binaryWordChannel channel 1)) =
+      |expectation first (fun state => (channel state).mass true) -
+        expectation second (fun state => (channel state).mass true)| :=
+  one_read_binary_total_variation_eq_abs_moment_sub_of_channels first second channel channel
 
 end GCT.Causality

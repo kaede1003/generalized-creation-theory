@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 85（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 86（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -99,6 +99,7 @@
 | GCT-T093 | 不同偏置至少相隔 `γ>0`，且 `m+1≥d` 时，每个偏置类的质量误差至多为完整读数分布的总变差乘以 `(2/γ)^(d−1)` | WP-08 分离度稳定性，新证明 | `d` 是不同偏置个数。该系数可以有余量；两偏置反例表明统一系数至少需要随间隔按 `1/γ` 增长 | 已验收（本地） |
 | GCT-T094 | 对 `d≥2` 个已知偏置和恰好 `d−1` 次读取，将类质量误差统一控制为总变差乘以间隔倒数的非负整数次幂时，最小指数为 `d−1` | WP-08 间隔稳定性下界，新证明 | 两个先验每次使用同一已知通道。对每个更低非负整数指数和任意固定系数，都有校准内反例。系数的最优值和更多读取时的界另需研究 | 已验收（本地） |
 | GCT-T095 | 对齐状态、共用先验且逐状态偏置误差至多为 `ε≤1` 时，`m` 次读取分布的总变差至多为 `1−(1−ε)^m`，也至多为 `mε` | WP-08 校准误差传播，新证明 | 读取在给定同一状态后独立。单状态偏置 `0,ε` 可达到非线性界。仅改变先验，即使校准误差为零也可有总变差一 | 已验收（本地） |
+| GCT-T096 | 对齐两个通道且读取长度足够时，参考偏置类质量误差至多为拟合分布误差加拟合先验下的校准修正，再乘目标类稳定系数 | WP-08 校准误差下的类质量恢复，新证明 | 目标类由参考通道确定。可用统一校准误差和参考偏置间隔给出显式界。两项可同时非零并取等，也各有单独不可省略的反例 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -443,6 +444,10 @@
 ### GCT-T095 偏置校准误差向完整读数分布传播
 
 `binary_word_calibration_total_variation_le_expectation` 给出逐状态误差界的先验加权平均。`binary_word_calibration_total_variation_le_of_bias_error` 给出统一校准误差下的精确上界。[有限分布重叠](GCT/Entropy/TotalVariationOverlap.lean) · [条件读数](GCT/Causality/BinaryWordCalibrationRow.lean) · [混合读数](GCT/Causality/BinaryWordCalibration.lean) · [取等实例](Examples/BinaryWordCalibration.lean) · [先验变化反例](Examples/BinaryWordCalibrationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-WORD-CALIBRATION.md)
+
+### GCT-T096 通道校准误差下的参考类质量恢复
+
+`abs_reference_binary_bias_prior_mass_sub_le_fit_add_calibration` 先把拟合先验代回参考通道，再用总变差三角不等式合并两种误差。`abs_reference_binary_bias_prior_mass_sub_le_fit_add_bias_error_of_gap` 用统一校准误差和参考偏置间隔给出显式界。[总变差三角不等式](GCT/Entropy/TotalVariationTriangle.lean) · [定理](GCT/Causality/BinaryWordMisfitStability.lean) · [取等实例](Examples/BinaryWordMisfitStability.lean) · [反例](Examples/BinaryWordMisfitStabilityBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-WORD-MISFIT-STABILITY.md)
 
 ## 登记及升级规则
 

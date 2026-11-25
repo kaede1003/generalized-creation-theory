@@ -86,6 +86,8 @@
 
 当两个通道的隐藏状态已对齐且共用先验时，若逐状态的真值概率误差不超过 `ε≤1`，`m` 次条件独立读取的完整联合分布的总变差至多为 `1−(1−ε)^m`，进一步至多为 `mε`。偏置由 `0` 改为 `ε` 的单状态模型可达到前一上界。保持通道相同却改变先验时，即使校准误差为零，读数分布仍可有总变差一。[定理](../GCT/Causality/BinaryWordCalibration.lean) · [取等实例](../Examples/BinaryWordCalibration.lean) · [先验变化反例](../Examples/BinaryWordCalibrationBoundary.lean)
 
+若拟合通道与参考通道校准不同，可先将拟合先验代回参考通道。在读取长度足够时，参考类质量误差由拟合总变差与按拟合先验加权的校准修正之和控制，再乘目标类的系数绝对值之和。具体一次读取中，两项分别为 `1/16` 和 `3/16`，目标系数为一，恰好给出类质量差 `1/4`。单独将拟合误差或校准误差置零，类质量差仍可为正。[定理](../GCT/Causality/BinaryWordMisfitStability.lean) · [取等实例](../Examples/BinaryWordMisfitStability.lean) · [反例](../Examples/BinaryWordMisfitStabilityBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
