@@ -50,6 +50,8 @@ import Examples.BinaryWordCalibration
 import Examples.BinaryWordCalibrationBoundary
 import Examples.BinaryWordMisfitStability
 import Examples.BinaryWordMisfitStabilityBoundary
+import Examples.BinaryPrefixMomentSampling
+import Examples.BinaryPrefixMomentSamplingBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

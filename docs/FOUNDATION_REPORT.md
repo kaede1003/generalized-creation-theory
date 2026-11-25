@@ -88,6 +88,8 @@
 
 若拟合通道与参考通道校准不同，可先将拟合先验代回参考通道。在读取长度足够时，参考类质量误差由拟合总变差与按拟合先验加权的校准修正之和控制，再乘目标类的系数绝对值之和。具体一次读取中，两项分别为 `1/16` 和 `3/16`，目标系数为一，恰好给出类质量差 `1/4`。单独将拟合误差或校准误差置零，类质量差仍可为正。[定理](../GCT/Causality/BinaryWordMisfitStability.lean) · [取等实例](../Examples/BinaryWordMisfitStability.lean) · [反例](../Examples/BinaryWordMisfitStabilityBoundary.lean)
 
+若每条完整读数序列独立重抽隐藏状态，并在同条序列内保留该状态，`N>0` 条样本的前 `k` 位全真频率是第 `k` 阶偏置矩 `Mₖ` 的无偏估计，方差为 `Mₖ(1−Mₖ)/N≤1/(4N)`。四条样本的两状态带噪例给出 `M₂=5/16` 和方差 `55/1024`。若所有序列共享一个随机隐藏状态，即使每条序列的边缘分布相同，频率方差也可对任意正样本数保持 `1/4`。[定理](../GCT/Causality/BinaryPrefixMomentSampling.lean) · [正例](../Examples/BinaryPrefixMomentSampling.lean) · [反例](../Examples/BinaryPrefixMomentSamplingBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
