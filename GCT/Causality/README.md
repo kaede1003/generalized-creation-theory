@@ -29,3 +29,5 @@
 [BinaryWordTotalVariation.lean](BinaryWordTotalVariation.lean) 用完整读数分布的总变差界定偏置矩误差。[BinaryWordStability.lean](BinaryWordStability.lean) 将这一界传给各类质量。[读数分布稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-STABILITY.md)
 
 [BiasSeparation.lean](BiasSeparation.lean) 用偏置间隔控制拉格朗日多项式的绝对系数和。[BinaryBiasGapStability.lean](BinaryBiasGapStability.lean) 给出显式类质量误差界。[间隔稳定性断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-STABILITY.md)
+
+[BinaryWordMomentTotalVariation.lean](BinaryWordMomentTotalVariation.lean) 给出低阶矩相同时的精确总变差。[BinaryBiasGapSharpness.lean](BinaryBiasGapSharpness.lean) 证明最少读取长度下的间隔指数下界。[间隔指数断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-SHARPNESS.md)

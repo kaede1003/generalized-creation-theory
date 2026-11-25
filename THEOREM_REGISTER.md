@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 83（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 84（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -97,6 +97,7 @@
 | GCT-T091 | 已知有限偏置上，各偏置类总质量的误差至多为矩误差上界乘以该类拉格朗日多项式的绝对系数和 | WP-08 矩反演稳定性，新证明 | 已有两偏置实例达到该界。允许偏置任意接近时，即使所有阶矩误差都任意小，某类质量误差仍可为一 | 已验收（本地） |
 | GCT-T092 | 固定通道下，完整读数分布的总变差控制读取长度以内的每阶矩误差，并在 `m+1≥d` 时控制各偏置类的质量误差 | WP-08 读数分布稳定性，新证明 | `d` 是不同偏置个数。类质量界含目标类的绝对系数和。一次读取的正例可取等，读取长度不足时总变差为零也可对应不同类质量 | 已验收（本地） |
 | GCT-T093 | 不同偏置至少相隔 `γ>0`，且 `m+1≥d` 时，每个偏置类的质量误差至多为完整读数分布的总变差乘以 `(2/γ)^(d−1)` | WP-08 分离度稳定性，新证明 | `d` 是不同偏置个数。该系数可以有余量；两偏置反例表明统一系数至少需要随间隔按 `1/γ` 增长 | 已验收（本地） |
+| GCT-T094 | 对 `d≥2` 个已知偏置和恰好 `d−1` 次读取，将类质量误差统一控制为总变差乘以间隔倒数的非负整数次幂时，最小指数为 `d−1` | WP-08 间隔稳定性下界，新证明 | 两个先验每次使用同一已知通道。对每个更低非负整数指数和任意固定系数，都有校准内反例。系数的最优值和更多读取时的界另需研究 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -433,6 +434,10 @@
 ### GCT-T093 由偏置间隔控制类质量误差放大
 
 `bias_selector_coefficient_sum_le_gap` 用系数递推和分母间隔下界估计拉格朗日多项式的绝对系数和。`abs_binary_bias_prior_mass_sub_le_word_total_variation_of_gap` 将该因子代入类质量稳定性定理。[系数递推](GCT/Causality/BiasProductCoefficientBound.lean) · [间隔界](GCT/Causality/BiasSeparation.lean) · [稳定性](GCT/Causality/BinaryBiasGapStability.lean) · [正例](Examples/BinaryBiasGapStability.lean) · [下界](Examples/BinaryBiasGapStabilityBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-STABILITY.md)
+
+### GCT-T094 最少读取时的间隔放大指数下界
+
+`binary_word_total_variation_eq_top_moment_of_lower_eq` 将匹配低阶矩时的总变差精确化为最高阶矩差。`no_smaller_inverse_bias_gap_power` 用等距校准和交错二项式权重否定更低非负整数指数的统一界。[最高阶矩](GCT/Causality/BinaryWordMomentTotalVariation.lean) · [下界](GCT/Causality/BinaryBiasGapSharpness.lean) · [三偏置对照](Examples/BinaryBiasGapSharpness.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-GAP-SHARPNESS.md)
 
 ## 登记及升级规则
 

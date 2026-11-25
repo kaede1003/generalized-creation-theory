@@ -45,6 +45,7 @@ import Examples.BinaryWordStability
 import Examples.BinaryWordStabilityBoundary
 import Examples.BinaryBiasGapStability
 import Examples.BinaryBiasGapStabilityBoundary
+import Examples.BinaryBiasGapSharpness
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection
