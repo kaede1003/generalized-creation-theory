@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 66（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 67（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -80,6 +80,7 @@
 | GCT-T074 | 联合粗核精确且正概率边的残差可解码时，可在粗核上重放公开有界停止的累计残差期望，包括二阶矩 | WP-07 粗核账目重放，新证明 | 公开历史保留通量标签，累计量单独加残差。同一粗边隐藏不同残差时，单一确定残差可能无法同时匹配细层均值和二阶矩 | 已验收（本地） |
 | GCT-T075 | 同粗类起点的后继类、公开通量标签和残差联合转移行一致，当且仅当存在唯一精确商核。联合抽样可重放公开有界停止的终点读数与累计残差联合分布 | WP-07 随机残差，新证明 | 控制器只读公开历史。公开联合转移和残差边际即使各自相同，也可能缺少精确商核 | 已验收（本地） |
 | GCT-T076 | 每个公开转移格上的加权零至二阶残差矩相同，当且仅当所有按格选系数的单步二次测试期望相同。该条件足以重放公开有界停止下累计残差的二次函数期望 | WP-07 残差矩重放，新证明 | 二次函数的系数可依终点读数。单步残差的整个边际与各格二阶矩均相同，仍可能在公开停止后得到不同的二阶矩 | 已验收（本地） |
+| GCT-T077 | 固定二值回传通道能由低层分布唯一确定高层分布，当且仅当两种高层状态的返回概率不同 | WP-08 二值概率回传，新证明 | 逆公式依赖通道概率。各干预若改变通道，高层分布差异可以被掩盖，也可以在高层分布相同时产生低层差异 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -348,6 +349,10 @@
 ### GCT-T076 公开转移格的矩匹配与停止重放
 
 `reward_moments_eq_iff_quadratic_tests` 给出零至二阶加权矩和单步二次测试的等价。`expected_at_joint_hidden_reward_stop_eq_of_moments` 证明有界停止重放。`expected_at_quotient_ledger_stop_eq_of_moments` 以商类代表的转移行为粗核。低阶矩匹配仍允许四阶矩不同。[单步判据](GCT/Branching/RewardMoments.lean) · [停止重放](GCT/Branching/StoppedRewardMoments.lean) · [代表元粗核](GCT/Energy/StoppedLedgerMoments.lean) · [正例](Examples/StoppedRewardMomentReplay.lean) · [反例](Examples/StoppedRewardMomentBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-07-STOPPED-LEDGER-MOMENTS.md)
+
+### GCT-T077 二值概率回传的分布识别
+
+`binary_return_injective_iff` 给出固定通道的单射判据。`binary_return_decode_true_mass` 和 `binary_return_distance` 分别给出逆公式与概率差的缩放比例。相同行和随干预变化的通道有独立反例。[定理](GCT/Causality/BinaryReturn.lean) · [带噪正例](Examples/BinaryReturn.lean) · [反例](Examples/BinaryReturnBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-RETURN.md)
 
 ## 登记及升级规则
 

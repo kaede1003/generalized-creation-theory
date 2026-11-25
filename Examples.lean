@@ -12,6 +12,8 @@ import Examples.Realization
 import Examples.ProjectedDynamics
 import Examples.Coupling
 import Examples.ProbabilisticFeedback
+import Examples.BinaryReturn
+import Examples.BinaryReturnBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

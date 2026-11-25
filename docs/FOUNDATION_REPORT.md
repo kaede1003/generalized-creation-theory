@@ -54,6 +54,8 @@
 - **分支预测。** 两个有限分支模型对单次观测的所有有限读数事件给出相同概率，恰当两个模型对每个读数分配的总权重相同。相同分支支持仍可产生不同概率。额外可测标签也可解除粗读数的等价。联合试验还需要联合抽样规律。[观测概率](../GCT/Branching/ObservationLaw.lean) · [三分支见证](../Examples/BranchObservations.lean)
 - **成对预测。** 对已规定抽样方式的二值成对读数，两项边际为真的概率和两位相等的概率共同确定全部成对事件的概率。重复记录同一个公平位，或分别记录两个独立公平位，两种方式的边际均为 `1/2`，两位相等的概率分别为 `1` 和 `1/2`。[联合分布判据](../GCT/Branching/PairedObservationLaw.lean) · [公平位对照](../Examples/PairedBranchObservations.lean)
 
+隔离基准之后验证了固定二值概率回传。若高层两个状态的返回真值概率为 `a`、`b`，高层真值概率 `p` 产生的低层真值概率为 `q = a + (b−a)p`。固定且已标定的通道在 `a ≠ b` 时可从低层分布恢复高层分布。两个干预的概率差会乘以 `b−a`。若干预也改变通道，两个各自可逆的通道仍可把不同高层分布变成相同低层分布。[定理](../GCT/Causality/BinaryReturn.lean) · [带噪正例](../Examples/BinaryReturn.lean) · [反例](../Examples/BinaryReturnBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
