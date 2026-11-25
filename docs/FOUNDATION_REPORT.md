@@ -94,6 +94,8 @@
 
 当固定通道有 `d` 个已知偏置且序列至少有 `d−1` 位时，可将前缀频率代入拉格朗日选择多项式来估计各类的总质量。令 `C_j` 为第 `j` 类选择多项式的非恒定系数绝对值之和，则所有类同时满足误差 `≤τC_j` 的概率至少为 `1−(d−1)/(4Nτ²)`。估计之和恒为一。偏置 `1/4,3/4` 的模型中，全真样本有正概率，估计为 `−1/2,3/2`。[定理](../GCT/Causality/BinaryBiasMassEstimation.lean) · [数值保证与边界](../Examples/BinaryBiasMassEstimation.lean)
 
+把总和为一的估计中的负值截为零，再除以保留的正权重总和 `S`，得到合法分布。修正后的总绝对误差至多为原误差的 `1/S`，且这个系数可取等。在同一个有限样本事件上，修正分布到真实类先验的总变差至多为 `τ∑C_j/(2S)`。截零归一化可改变均值，一次读数的实例中高偏置类原估计均值为真实质量 `1/4`，修正均值为 `3/8`。[误差定理](../GCT/Entropy/ClipNormalize.lean) · [总变差保证](../GCT/Causality/BinaryBiasMassRepair.lean) · [边界](../Examples/ClipNormalize.lean) · [偏差反例](../Examples/BinaryBiasMassRepair.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)

@@ -52,6 +52,7 @@ import GCT.Causality.BinaryWordMisfitStability
 import GCT.Causality.BinaryPrefixMomentSampling
 import GCT.Causality.BinaryPrefixMomentConfidence
 import GCT.Causality.BinaryBiasMassEstimation
+import GCT.Causality.BinaryBiasMassRepair
 import GCT.Branching.Projected
 import GCT.Branching.ProbabilisticProjection
 import GCT.Branching.StoppedFluxProjection
@@ -76,6 +77,7 @@ import GCT.Realization.Stability
 import GCT.Realization.ContinuousFactorization
 import GCT.Entropy.Shannon
 import GCT.Entropy.Categorical
+import GCT.Entropy.ClipNormalize
 import GCT.Generator.Partial
 import GCT.Generator.Relational
 import GCT.Hierarchy.Relational

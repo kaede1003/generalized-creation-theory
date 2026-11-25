@@ -12,7 +12,7 @@ abbrev BiasClass := ↥(binaryBiases noisyChannel)
 
 noncomputable def biasClass (state : Bool) : BiasClass := binaryBiasClass noisyChannel state
 
-private theorem bias_class_injective : Function.Injective biasClass := by
+theorem bias_class_injective : Function.Injective biasClass := by
   intro first second same
   have equal : (noisyChannel first).mass true = (noisyChannel second).mass true := congrArg Subtype.val same
   cases first <;> cases second
