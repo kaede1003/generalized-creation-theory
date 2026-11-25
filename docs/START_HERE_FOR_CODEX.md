@@ -105,6 +105,7 @@
 - WP-A9 已验证等权候选的最优平均误判率及所有最优规则的严格似然条件，含任意成对样本量及中点非最优对照。[最优误判率](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-BAYES-RISK.md)
 - WP-A9 已验证确定性粗读出保持等权最优风险的条件及精确损失，含平局、空组、相反比较和任意成对样本量的对照。[观测粗化](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-COARSENING.md)
 - WP-A9 已验证共享有限随机通道保持等权最优风险的条件及精确损失，含保留判别的噪声模型、共同翻转造成的损失和更换通道的反例。[共享随机读出](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-CHANNEL.md)
+- WP-A9 已验证有限共享通道的最紧总变差收缩系数、严格收缩的行重叠判据和三状态反例。[统一收缩界](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-CONTRACTION.md)
 - 不得从对话摘要重建或声称复现旧证明。
 - 当前基础设施 smoke test 不计为研究成果。
 - 长期研究以工作包为单位逐项推进。
