@@ -67,6 +67,8 @@ import Examples.BinaryBiasMassRepair
 import Examples.ClipNormalize
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
+import Examples.ProbabilisticForkObservation
+import Examples.ProbabilisticForkBoundary
 import Examples.StoppedFluxProjection
 import Examples.FluxProbabilityRefinement
 import Examples.FluxProbabilityDecision
