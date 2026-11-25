@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 115（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T126。基础设施冒烟用例单独记录。[T126 联合记录森林判据](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md) · [T125 个体记录与有限联合律](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 116（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T127。基础设施冒烟用例单独记录。[T127 跨时联合轨迹](ResearchLogs/2026-11-26-WP-O3-SYNCHRONIZED-TRAJECTORY.md) · [T126 联合记录森林判据](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md) · [T125 个体记录与有限联合律](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -130,6 +130,7 @@
 | GCT-T124 | 可数有限相容尺度上，局部核对每个指令和细当前状态逐行投影相容时，存在唯一共同可测转移核。固定及混合初态在同一预定指令下的完整轨迹逐层投影到指定局部路径律，并保留时刻零 | WP-C3 多尺度共同转移与完整轨迹，连接 T120、T123 | 初态相容可与单步冲突并存。公开全轨迹可无法辨识隐藏初态，新增读出可在时刻零区分 | 已验收（本地） |
 | GCT-T125 | 若一个有限允许配对支撑能逐边消去度为一的端点，两侧边缘和相同的实权重在每条允许边上相同 | WP-O1 个体记录与联合律，承接 T113、T120 | 仅确定允许边上的权重。四边布尔支撑上可有两侧边缘均相同、联合总变差为一的概率律 | 已验收（本地） |
 | GCT-T126 | 两侧边缘加已测允许配对的原子质量，普遍识别联合律当且仅当未测边的二部图是森林。一条幸存的环给出全已测数据相同、联合总变差为一的两份律 | WP-O2 同步补测与森林判据，推广 T125 | 量化有限允许边上的全部概率律，对固定生成器须另证反例可实现 | 已验收（本地） |
+| GCT-T127 | 任意匹配的局部预定日程下，存在两个联合轨迹模型的各自完整路径律和所有同时配对律相同，但指定跨时事件概率为 1 与 0。预置共享种子与同层直接传递的观测逐种子一致 | WP-O3 跨时记录与机制不可辨识，承接 T120、T124、T126 | 实际局部动作可改变读数。等价证明适用于所给日程与接口，直接干预隐藏传递可构成新的问题 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -594,6 +595,10 @@
 ### GCT-T126 联合记录的森林判据与必要补测
 
 `leafPeelable_iff_isAcyclic` 以有限边上的最长路径证明森林可逐叶消去。`disjoint_laws_of_cycle` 沿任意简单环归一正、负两组权重。`identifiesJoint_iff_isAcyclic` 给出补测后的精确充要条件。六边环的算例核对只测无关原子仍不充分，补测环上的原子后可恢复。[充要条件](GCT/Branching/JointRecordForest.lean) · [正反例](Examples/JointRecordForest.lean) · [冻结复验](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md)
+
+### GCT-T127 跨时联合轨迹与竞争机制
+
+`local_path_laws_agree` 和 `instantaneous_laws_agree` 核对所有指定日程下的完整个体路径及每一时刻配对律。`cross_time_agreement_probability` 给出 1 对 0 的事件。`local_action_at_two` 见证动作实际改变读数。`transfer_path_eq_joint_path` 则证明预置共同种子与同层传递的观测逐种子相同。[Lean 算例](Examples/SynchronizedTrajectory.lean) · [冻结复验](ResearchLogs/2026-11-26-WP-O3-SYNCHRONIZED-TRAJECTORY.md)
 
 ## 登记及升级规则
 

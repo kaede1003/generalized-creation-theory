@@ -78,6 +78,7 @@ import Examples.HierarchicalFeedback
 import Examples.ObservationCoupling
 import Examples.JointRecordIdentifiability
 import Examples.JointRecordForest
+import Examples.SynchronizedTrajectory
 import Examples.ControlledObservationCoupling
 import Examples.TripleObservationCoupling
 import Examples.DeterministicTrace

@@ -331,7 +331,7 @@ WP-C1 至 WP-C3 已分别验收为 T122 至 T124。WP-E1 提交了公开资料�
 
 ## 合一、个体记录与共同生成
 
-本轮由 WP-O1 与 WP-OE 并行启动，随后推进 WP-O2 和 WP-O3。[研究设计](docs/superpowers/specs/2026-11-25-unity-joint-records-design.md)
+WP-O1 至 WP-O3 逐项验收，WP-OE 汇集作品出处、补充意识材料及可定位公开档案。[综合研究报告](docs/UNITY_JOINT_RECORDS.md)[研究设计](docs/superpowers/specs/2026-11-25-unity-joint-records-design.md)
 
 ### WP-O1 允许配对上的有限唯一性
 
@@ -343,8 +343,8 @@ WP-C1 至 WP-C3 已分别验收为 T122 至 T124。WP-E1 提交了公开资料�
 
 ### WP-O3 跨时联合轨迹和可辨识边界
 
-- **研究结论**　公平三位的精确枚举给出两种模型。每人的两时刻记录及各时刻的双人同步分布分别一致，指定跨时事件的频率分别是 `8/8` 和 `0/8`。局部动作与完整时间轨迹待 Lean 复验。[预检](ResearchLogs/2026-11-25-UNITY-SOURCE-REVIEW.md#首包之外的精确预检)
+- **研究结论**　Lean 证明任何匹配局部日程下，两个模型的各自完整路径律与每一时刻同步配对律分别一致。某跨时事件概率为 1 和 0。预置共用种子与同层直接传递逐路径一致，说明辨认联合规律后仍需新干预来区别机制。[T127 验收](ResearchLogs/2026-11-26-WP-O3-SYNCHRONIZED-TRAJECTORY.md)
 
 ### WP-OE 三部作品的来源与问题表
 
-- **研究结论**　《一的法则》旧版场次已核查。《与神对话》已定位书目及第一章导读，`Seth Speaks` 已定位相关场次的固定转录索引。待取得正式出版版本以确认原文和解释边界。[首批文本核查](ResearchLogs/2026-11-25-UNITY-SOURCE-REVIEW.md)
+- **研究结论**　《一的法则》已以用户提供的简体完整版复核英文场次。《与神对话》第一章和 `Seth Speaks` 场次需以正式版本继续核对。补充阅读比较了《思想形态》与两个《红书》附件的记录类型、译本及页序。CIA 公开的 UFO 回顾和遥视访谈已取得扫描并核对定位。[首批文本](ResearchLogs/2026-11-25-UNITY-SOURCE-REVIEW.md) · [意识材料](ResearchLogs/2026-11-26-CONSCIOUSNESS-SOURCES.md) · [美国档案](ResearchLogs/2026-11-26-CIA-PUBLIC-UAP-REMOTE-VIEWING.md)

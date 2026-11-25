@@ -21,7 +21,7 @@ test ! -e .lake/build
 lean --version
 test "$(lean --githash)" = 6caaee842e9495688c1567e78c0e68dbb96942aa
 
-python3 -E - "$scratch" <<'PY'
+python3 -E - "$scratch" "${@:2}" <<'PY'
 import hashlib
 import json
 from pathlib import Path
@@ -41,10 +41,13 @@ modules = sorted([Path("GCT.lean"), Path("Examples.lean"),
                   *Path("GCT").rglob("*.lean"), *Path("Examples").rglob("*.lean")])
 (scratch / "modules.txt").write_text("".join(f"{path}\n" for path in modules))
 configs = ["lean-toolchain", "lakefile.lean", "lake-manifest.json", "LEAN_POLICY.md",
-           "scripts/check_lean_policy.py", ".github/workflows/lean-ci.yml"]
+           "scripts/check_lean_policy.py", "scripts/replay_conditional_common_generation.sh",
+           ".github/workflows/lean-ci.yml"]
 (scratch / "sources.txt").write_text((scratch / "modules.txt").read_text() + "\n".join(configs) + "\n")
 
-for package in ("C1", "C2", "C3"):
+package_ids = sys.argv[2:] or ["C1", "C2", "C3"]
+for package in package_ids:
+    assert re.fullmatch(r"[A-Z][0-9]+", package), package
     log, = Path("ResearchLogs").glob(f"*-WP-{package}-*.md")
     source = log.read_bytes()
     inputs = re.findall(rb"^```lean\n(.*?)^```\n", source, re.M | re.S)
@@ -64,7 +67,7 @@ python3 -E scripts/check_lean_policy.py --emit-audit "$scratch/Audit.lean"
 lake --no-cache build > "$scratch/build.log" 2>&1 || { tail -n 40 "$scratch/build.log"; exit 1; }
 tail -n 4 "$scratch/build.log"
 
-for input in "$scratch"/C?-acceptance-*.lean; do
+for input in "$scratch"/*-acceptance-*.lean; do
   log="${input%.lean}.log"
   lake env lean --stdin -DwarningAsError=true < "$input" > "$log" 2>&1 || {
     cat "$log"
