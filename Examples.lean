@@ -70,6 +70,7 @@ import Examples.ProbabilisticProjection
 import Examples.ProbabilisticForkObservation
 import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback
+import Examples.ObservationCoupling
 import Examples.StoppedFluxProjection
 import Examples.FluxProbabilityRefinement
 import Examples.FluxProbabilityDecision
