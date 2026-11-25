@@ -8,6 +8,6 @@
 - Lean 内核验证条件性数学命题；不能据此分配任何物理或经验结论的可信度。
 - CI 在推送或 PR 时运行词面检查、编译、依赖审计；不接触密钥或真实数据。复验：`python3 scripts/check_lean_policy.py --emit-audit /tmp/GCTAudit.lean`，随后 `lake exe cache get Mathlib.Data.Nat.Basic Mathlib.Analysis.SpecialFunctions.BinaryEntropy`、`lake build`、`lake env lean --root=/tmp -DwarningAsError=true /tmp/GCTAudit.lean`。当前冒烟代码仅用来检查基础设施，不是旧研究成果。
 
-缓存预热覆盖冒烟用例与二值熵的 Mathlib 导入。新增较重导入时可同步扩充预热项。所有项目模块均须编译并审计。
+CI 缓存预热也含离散概率质量函数和几何分布，完整列表在工作流。所有项目模块均须编译并审计。[Lean CI](.github/workflows/lean-ci.yml)
 
 Mathlib 缓存域不可达时，可使用 `lake build proofwidgets:release` 获取固定版本的 ProofWidgets 发布产物，再执行 `lake --no-cache build` 从源码构建 Lean 依赖。后续依赖审计命令相同。

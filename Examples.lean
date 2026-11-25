@@ -67,6 +67,7 @@ import Examples.BinaryBiasMassRepair
 import Examples.ClipNormalize
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
+import Examples.CountableTrace
 import Examples.ProbabilisticForkObservation
 import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback

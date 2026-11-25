@@ -4,6 +4,8 @@
 
 **数学首版覆盖十个核心模块和 107 项验收主命题。** 总报告给出共同源态的存在和失败条件、可观测恢复、共享生成基准以及可区分机制的预定对照。WP-11 的 T107 基准及三个历史原包保留独立复验记录和源码映射。[数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结版本复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [定理登记册](THEOREM_REGISTER.md) · [历史证明复验](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
+首版后的有限到无限续研依次检查可数状态下的原线轨迹、无限时间的可测路径律和无限尺度快照的共同源态。[续研路线](ROADMAP.md#有限到无限的理论续研) · [续研工作包](WORK_PACKAGES.md#有限到无限)
+
 **快照分叉与层级反馈。** 已验证确定性原线独立性、带日期快照的合法性与后续、随机分叉的联合观测，以及从同一快照干预高层状态时的低层反馈判据。[研究交付](docs/SNAPSHOT_BRANCHING.md) · [三阶段隔离复验](ResearchLogs/2026-11-25-WP-S3-PROBABILISTIC-FORK.md) · [层级反馈与公开证据](ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
 
 ## 从这里开始

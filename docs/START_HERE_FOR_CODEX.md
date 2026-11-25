@@ -1,6 +1,6 @@
 # Codex 启动入口
 
-先查阅数学首版的总报告和冻结复验。续研以用户选定的新问题为起点，依据工作包的适用条件和证据要求推进。[数学首版总报告](RESEARCH_DELIVERY.md) · [冻结复验](../ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [工作包接续顺序](../WORK_PACKAGES.md#当前接续顺序)
+先查阅数学首版的总报告和冻结复验。当前续研依次核对可数状态的原线轨迹、无限时间的可测路径律和无限尺度快照的共同源态。[数学首版总报告](RESEARCH_DELIVERY.md) · [冻结复验](../ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [续研工作包](../WORK_PACKAGES.md#有限到无限)
 
 ## 当前状态
 - 基础模块、反例与复现步骤见 [形式化基础报告](FOUNDATION_REPORT.md)。
