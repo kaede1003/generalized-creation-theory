@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 93（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 94（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -107,6 +107,7 @@
 | GCT-T101 | 固定联合读出的可达像和全部逐点规律在重参数化下保持，当且仅当每种原有读数组合仍有代表。相对于给定先后关系，所有原先后对有效的二点规律可传到新先后对，当且仅当映射保序 | WP-04 接续 LEG-03，固定读出精确条件与方向判据 | 两个边缘值域相同仍可丢失联合读数。双射可反转次序，保序可遗漏读数。严格先后下若新参数两两可比较，保序映射不能合并不同参数 | 已验收（本地） |
 | GCT-T102 | 在同一个独立重复抽样方案下，两个已知有限观测律不同时，存在事件使中点判别的两类误差都可任意小。观测律一致时，任意随机判别的两类错误率之和为一 | WP-A9 有限样本模型判别，新证明 | 事件和阈值由候选观测律给定，独立性要求作用于整条观测。复制同一观测可保持每条边缘分布并让误判固定在 `1/2` | 已验收（本地） |
 | GCT-T103 | 两个已知有限观测律等权时，任意共享随机规则的平均误判率至少为 `(1−TV)/2`。逐条记录选质量较大的候选达到下界，严格比较上的错误选择概率须为零 | WP-A9 固定样本的最优平均误判率，新证明 | 比较完整观测律。平局上的随机化任意。同分布时风险 `1/2`，正支持相离恰对应零最优风险。指定事件的中点规则可有更高风险 | 已验收（本地） |
+| GCT-T104 | 确定性读出粗化保持等权最优平均误判率，当且仅当同一粗读数内没有严格偏向相反模型的两条记录。风险增加量等于各粗读数组中可抵消概率差之和的一半 | WP-A9 最优风险与观测粗化，新证明 | 平局和空组不贡献损失。保留的是给定模型对的最优风险，具体的平局处理仍可能无法经粗读出表达 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -483,6 +484,10 @@
 ### GCT-T103 固定样本的最优平均误判率
 
 `average_decision_error_ge_total_variation` 给出等权平均误判率的精确下界，`average_decision_error_eq_optimal_iff` 刻画所有达到下界的随机规则。`optimal_likelihood_decision_error_eq` 给出确定规则见证。独立成对读数对照的最优平均误判率为 `2^{−(N+1)}`，三值单次观测的反例中指定事件的中点规则误判率为 `1/4`，完整似然规则为 `1/8`。[定理](GCT/Branching/ObservationBayesRisk.lean) · [任意样本量实例](Examples/ObservationBayesRisk.lean) · [边界](Examples/ObservationBayesRiskBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-BAYES-RISK.md)
+
+### GCT-T104 读出粗化何时保持最优判别
+
+`average_decision_error_pushforward` 保证细域计算的粗读出规则和粗域中同一规则的风险一致。`optimal_likelihood_decision_error_pushforward_eq_iff_no_opposite_likelihood` 给出精确等号条件，`optimal_likelihood_decision_error_pushforward_sub_eq_fiber_excess` 算出增加量。[等号条件](GCT/Branching/ObservationBayesRiskCoarsening.lean) · [损失公式](GCT/Branching/ObservationBayesRiskLoss.lean) · [三值正反例](Examples/ObservationBayesRiskCoarsening.lean) · [成对模型](Examples/PairedObservationBayesRiskCoarsening.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-COARSENING.md)
 
 ## 登记及升级规则
 

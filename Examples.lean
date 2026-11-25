@@ -106,6 +106,8 @@ import Examples.ObservationDiscrimination
 import Examples.ObservationDiscriminationBoundary
 import Examples.ObservationBayesRisk
 import Examples.ObservationBayesRiskBoundary
+import Examples.ObservationBayesRiskCoarsening
+import Examples.PairedObservationBayesRiskCoarsening
 import Examples.ObservationOrder
 import Examples.ContinuousFactorization
 import Examples.CommonObservation

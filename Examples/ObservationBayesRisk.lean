@@ -11,14 +11,14 @@ open GCT.Examples.ObservationDiscrimination
   (independentPairObservedLaw repeatedPairObservedLaw equalPairEvent independent_pair_equal_probability)
 open scoped BigOperators
 
-private theorem independent_pair_mass (pair : Bool × Bool) :
+theorem independent_pair_mass (pair : Bool × Bool) :
     independentPairObservedLaw.mass pair = 1 / 4 := by
   rcases pair with ⟨first, second⟩
   change readingProbability independentFair id (first, second) = _
   cases first <;> cases second <;>
     norm_num [readingProbability, independentFair, independentPairs, Finset.filter_insert, Finset.filter_singleton]
 
-private theorem repeated_pair_mass (pair : Bool × Bool) :
+theorem repeated_pair_mass (pair : Bool × Bool) :
     repeatedPairObservedLaw.mass pair = (1 / 2) * eventIndicator equalPairEvent pair := by
   rcases pair with ⟨first, second⟩
   change readingProbability singleDraw repeatedRead (first, second) = _
