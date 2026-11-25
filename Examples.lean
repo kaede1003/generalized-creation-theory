@@ -34,6 +34,8 @@ import Examples.BinaryWordReturn
 import Examples.BinaryWordReturnBoundary
 import Examples.BinaryWordIdentification
 import Examples.BinaryWordIdentificationBoundary
+import Examples.BinaryBiasIdentification
+import Examples.BinaryBiasIdentificationBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

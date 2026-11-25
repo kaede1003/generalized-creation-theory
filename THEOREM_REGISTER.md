@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 77（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 78（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -91,6 +91,7 @@
 | GCT-T085 | 对同一三值高层状态作两次条件独立的二值读取，成对分布能唯一识别先验，当且仅当三个状态的真值概率两两不同 | WP-08 成对二值回传，新证明 | 固定相同的读取通道。复制第一次读数或两次各自重抽高层状态可能保留单次歧义 | 已验收（本地） |
 | GCT-T086 | 保留同一个有限高层状态作 `m` 次条件独立二值读取时，两个先验的完整读数分布相等，当且仅当条件真值概率的第 `0` 至第 `m` 阶矩相等 | WP-08 多次二值回传，新证明 | 每次使用同一固定通道。两次读数分布即使相同，三次也可区分先验。条件边缘相同的依赖读数可能丢失二阶矩 | 已验收（本地） |
 | GCT-T087 | 同一有限高层状态的 `m` 次条件独立二值读取能唯一识别整个先验，当且仅当各状态的条件真值概率两两不同且状态数至多为 `m+1` | WP-08 先验识别最少读取次数，新证明 | 非空域且偏置两两不同时，最少读取次数为状态数减一。两个状态的偏置重合时，任意有限次数都有同分布的不同点先验 | 已验收（本地） |
+| GCT-T088 | 固定通道上，`m` 次同状态条件独立二值读取能识别各条件真值概率类的总质量，当且仅当不同真值概率的个数至多为 `m+1` | WP-08 偏置类质量识别，新证明 | 同一偏置类的内部质量可改变而保持任意长度的完整读数分布。次数不足时，不同类质量也可能对应同一完整分布 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -403,6 +404,10 @@
 ### GCT-T087 识别整个先验所需的最少读取次数
 
 `binary_word_return_injective_iff` 把矩等价与插值、线性维数以及重合偏置的点先验合在一起。四状态正例的最少读取次数为三次。重合偏置反例对任意有限读取次数成立。[定理](GCT/Causality/BinaryWordIdentification.lean) · [正例](Examples/BinaryWordIdentification.lean) · [反例](Examples/BinaryWordIdentificationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-WORD-IDENTIFICATION.md)
+
+### GCT-T088 重合偏置的类质量识别
+
+`binary_word_return_eq_bias_class_return` 证明高层混合读数经偏置类分布分解。`binary_word_return_identifies_bias_prior_iff` 利用任意类分布均可提升到高层先验，给出类数对应的精确读取阈值。[偏置类](GCT/Causality/BinaryBiasClasses.lean) · [定理](GCT/Causality/BinaryBiasIdentification.lean) · [正例](Examples/BinaryBiasIdentification.lean) · [反例](Examples/BinaryBiasIdentificationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-IDENTIFICATION.md)
 
 ## 登记及升级规则
 

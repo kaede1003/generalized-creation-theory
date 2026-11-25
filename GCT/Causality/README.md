@@ -17,3 +17,5 @@
 [BinaryWordLaw.lean](BinaryWordLaw.lean) 构造任意有限次条件独立二值读取的联合分布。[BinaryWordReturn.lean](BinaryWordReturn.lean) 证明完整分布与读取次数以内的条件真值概率矩等价。[多次回传断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-RETURN.md)
 
 [BinaryWordIdentification.lean](BinaryWordIdentification.lean) 给出从固定通道的联合读数分布识别整个先验的充要条件及最少读取次数。[识别次数断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-WORD-IDENTIFICATION.md)
+
+[BinaryBiasClasses.lean](BinaryBiasClasses.lean) 将状态分布沿实际出现的偏置聚合。[BinaryBiasIdentification.lean](BinaryBiasIdentification.lean) 给出识别偏置类总质量的精确阈值。[类质量识别断点](../../ResearchLogs/2026-11-25-WP-08-BINARY-BIAS-IDENTIFICATION.md)
