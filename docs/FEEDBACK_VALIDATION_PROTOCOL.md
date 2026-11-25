@@ -21,6 +21,17 @@ bash scripts/replay_feedback_round.sh HEAD
 
 第二个命令从指定 Git 版本的源码建立独立工作目录，用本地固定依赖重新构建所有 Lean 模块，运行日志内有摘要的 31 个断言和全库基础依赖审计，并重跑有理数对照。需要 Lean 4.19.0 和已按 `lake-manifest.json` 检出的 `.lake/packages`。[工具链和审计要求](../LEAN_POLICY.md) · [循环计划](superpowers/specs/2026-11-26-rolling-verification-design.md)
 
+## 论文与可核对的方法参照
+
+| 文献 | 与本协议的关系 | 本次核对的公开材料 |
+| --- | --- | --- |
+| Rogan 与 Gladen（1978），*Estimating Prevalence from the Results of a Screening Test* | T129 的单臂校正对应由表观阳性率、灵敏度与特异度恢复真实阳性率。迁移到反馈实验时，两个输入臂都要核对适用的校准通道。 | 核对了 `epiR` 固定提交的校正式及输入率的可行范围。论文 DOI 作为原出处，现有材料可核对方法实现。[DOI](https://doi.org/10.1093/oxfordjournals.aje.a112510) · [校正实现](https://github.com/cran/epiR/blob/0458e11091a6e6d4dd8091b074a8d6086ea4d5a9/R/epi.prev.R#L16-L35) · [读数越界检查](https://github.com/cran/epiR/blob/0458e11091a6e6d4dd8091b074a8d6086ea4d5a9/R/epi.prev.R#L108-L126) |
+| Imai、Tingley 与 Yamamoto（2013），*Experimental Designs for Identifying Causal Mechanisms* | 为 T129 提供普通实验设计对照。直接设置中介与鼓励参与者改变中介所需的识别条件不同。若只设置练习或请求输入，应另记实际中介怎样变化。 | 核对了作者维护的 `mediation` 包的正式书目、完全操纵中介的并行实验和鼓励设计的文档。其识别结论针对相应的设计与效应量。[DOI](https://doi.org/10.1111/j.1467-985X.2012.01032.x) · [并行设计](https://github.com/kosukeimai/mediation/blob/44e1146cc75f94a8df68a6c8417fd076e736d488/man/mediate.pd.Rd#L59-L76) · [鼓励设计](https://github.com/kosukeimai/mediation/blob/44e1146cc75f94a8df68a6c8417fd076e736d488/man/mediate.ped.Rd#L37-L54) |
+| Keller、Bonhoeffer 与 Hübener（2012），*Sensorimotor Mismatch Signals in Primary Visual Cortex of the Behaving Mouse* | 视觉运动研究提供 T130 的普通生理参照。可用实时耦合与预录刺激比较，具体实验仍须确认实时输入和回放输入的匹配及联合读出。 | 已登记原论文书目。另查到 Znamenskiy 实验室的固定代码按 `Playback` 标记回放，并分别分析闭环和开环的运动记录。这是另一个公开的实现参照。两份资料均未在本轮用于复算 T130 的联合事件。[DOI](https://doi.org/10.1016/j.neuron.2012.03.040) · [实验室回放分类](https://github.com/znamlab/cottage_analysis/blob/cdbb2e15c16e4975d7b43cc2fea3ad72b4b56cc6/cottage_analysis/summary_analysis/get_session_list.py#L73-L84) · [分条件读出](https://github.com/znamlab/cottage_analysis/blob/cdbb2e15c16e4975d7b43cc2fea3ad72b4b56cc6/cottage_analysis/summary_analysis/rs_stats.py#L159-L183) |
+| Lopes 等（2021），*Creating and Controlling Visual Environments Using BonVision* | 用光电二极管检测屏幕实际变化，并以同一硬件时钟记录触发和送达。该方法可用于比较两臂实际延时和漏发，而输入生效应由读出确认。 | 核对了 eLife 正式版本的结果、图 4 和方法。作者在 60 Hz 装置上测得闭环延时 `35.26 ± 13.07 ms`，另比较预载和流式回放的丢帧。这些数字只约束论文的装置。[DOI](https://doi.org/10.7554/eLife.65541) · [出版方固定全文 XML](https://github.com/elifesciences/elife-article-xml/blob/fd1dc838111d3af28d71e6f13c0caffc8af6e366/articles/elife-65541-v3.xml) |
+
+前三篇的期刊或作者全文入口未能下载。BonVision 全文 XML 的 SHA-256 为 `b47c5328a07683724fe875c80034b6cc9c5afc96e39232da6975c8c33538b1d4`。
+
 ## 跨周期证据
 
 | 资料 | 可复核结果 | 经验归因界限与重启条件 |
