@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 103（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 104（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -118,6 +118,7 @@
 | GCT-T112 | 低层初态相同且指令逐步匹配时，任意高层设值历史保持所有低层轨迹同分布，恰当返回律在每个实际设值时等于自然写入时 | WP-S4 同快照的高低层反馈，组合 T042 和 T111 | 高层可独立设值，返回规律固定。设值请求可直达返回端时，旁路能复现全部干预联合转移 | 已验收（本地） |
 | GCT-T113 | 两个有限分布存在保持各自边缘且只支持共同读数一致状态对的联合分布，当且仅当两层对每个共同读数赋予相同概率 | WP-U1 共同源态分布的反向构造 | 共同读数须可判等。概率支持相同仍可能不相容。零质量纤维可处理，合法联合分布可能不唯一 | 已验收（本地） |
 | GCT-T114 | 两个有限局部内核在合法共同状态上具有保留各自完整后继边缘的共同转移，当且仅当每个共同指令和合法起点的下一共同读数同分布。逐步边缘精确投影保持有限轨迹概率 | WP-U2 共同受控转移 | 运行实例另需合法初态。轨迹使用固定指令记录。三组局部成对律在各重叠同分布仍可无法共同实现 | 已验收（本地） |
+| GCT-T115 | 将合法域上的确定性动作转为点质量转移后，从给定初态出发的每条有限指令与读数记录的概率，等于它与同指令词确定记录相符的指示值 | WP-I1 共用确定性与概率轨迹 | 逐步记录动作完成后的读数。终点读数相同仍可有不同前缀。可见的随机后继能产生介于零与一之间的概率 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -534,6 +535,10 @@
 ### GCT-T114 受控共同转移与边缘轨迹
 
 `exists_controlled_observation_coupling_iff` 把 T113 逐行应用到合法共同状态。`trace_probability_eq_of_transition_projection` 处理有限状态间的精确转移投影，适用于目标状态上任意指定的读出。实例从共同初态取得概率 `1/16` 的两步路径。更换右侧转移后，同一指令给出不同的共同读数概率，阻止共同转移。另有三个公平成对律在所有单坐标重叠相容，却没有共同三元律。[定理](GCT/Branching/ControlledObservationCoupling.lean) · [受控正反例](Examples/ControlledObservationCoupling.lean) · [三层反例](Examples/TripleObservationCoupling.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md)
+
+### GCT-T115 确定运行的点质量轨迹概率
+
+`deterministic_trace_map_fst` 验证记录的指令投影。`trace_probability_deterministic_transition` 证明概率轨迹与同一指令词的逐步确定记录精确一致，匹配概率为 `1`，不匹配为 `0`。两条记录的指令和末项相同而前缀读数不同，仍能分辨。公平随机位的一步和指定两步记录分别有概率 `1/2` 和 `1/4`。[定理](GCT/Branching/DeterministicTrace.lean) · [正反例](Examples/DeterministicTrace.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md)
 
 ## 登记及升级规则
 

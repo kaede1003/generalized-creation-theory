@@ -73,6 +73,7 @@ import Examples.HierarchicalFeedback
 import Examples.ObservationCoupling
 import Examples.ControlledObservationCoupling
 import Examples.TripleObservationCoupling
+import Examples.DeterministicTrace
 import Examples.StoppedFluxProjection
 import Examples.FluxProbabilityRefinement
 import Examples.FluxProbabilityDecision

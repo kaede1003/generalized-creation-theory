@@ -70,6 +70,7 @@ import GCT.Causality.BinaryBiasMassEstimation
 import GCT.Causality.BinaryBiasMassRepair
 import GCT.Branching.Projected
 import GCT.Branching.ProbabilisticProjection
+import GCT.Branching.DeterministicTrace
 import GCT.Branching.StoppedFluxProjection
 import GCT.Branching.FluxProbabilityRefinement
 import GCT.Branching.FluxProbabilityDecision

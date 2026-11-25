@@ -26,7 +26,7 @@
 
 ### 阶段接续
 
-第一阶段已验证两个有限层级的共同分布和受控共同转移。相同的重叠边缘允许两层逐行构造，三个成对规律仍可整体冲突。第二阶段以 WP-I1 验收确定性运行与概率轨迹的对应，作为共同模型的接口。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
+第一阶段已验证两个有限层级的共同分布和受控共同转移。相同的重叠边缘允许两层逐行构造，三个成对规律仍可整体冲突。第二阶段的 T115 已验证确定性运行与概率轨迹的对应。WP-I2 用同一个共享记忆模型来连接两种生成过程、共同读出和一个守恒量。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
 
 ## 完成与停止条件
 

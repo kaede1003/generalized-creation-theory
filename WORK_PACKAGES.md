@@ -184,7 +184,7 @@
 
 ## 当前接续顺序
 
-广义创世理论数学首版的十个模块验收范围已锁定。第一阶段的 WP-U1 和 WP-U2 已完成，第二阶段从 WP-I1 接续。[验收范围](docs/MATHEMATICAL_CORE.md) · [整体研究路线](ROADMAP.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md)
+广义创世理论数学首版的十个模块验收范围已锁定。第一阶段的 WP-U1、WP-U2 及第二阶段的 WP-I1 已完成。当前接续 WP-I2。[验收范围](docs/MATHEMATICAL_CORE.md) · [整体研究路线](ROADMAP.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md)
 
 ### WP-U1 有限层级的共同源态分布
 
@@ -202,6 +202,12 @@
 
 ### WP-I1 共用确定性与概率轨迹接口
 
-- **状态**　待启动。作为统一生成阶段的首包，复用 `SourceModel`、`pointDistribution` 及 `traceProbability`。
+- **状态**　已验收为 GCT-T115。复用 `SourceModel`、`pointDistribution` 及 `traceProbability`，给出了全有限记录的精确对应。[定理与复验](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md)
 - **对象与问题**　把有限合法域上的确定更新表示为集中在其后继状态的概率转移。核对对任意有限指令和逐步读数，记录的概率是否恰等于它与确定性实际运行相符的指示值。
 - **验收**　先排查既有同义结论，再给出两种语义的精确对应、非恒等多步见证和有非退化随机性时不能采用零一判据的反例。用于下一包将确定性与随机过程放入同一个包含观察与约束的见证。[合法状态及确定动作](GCT/SourceState/Basic.lean) · [点质量分布](GCT/Causality/ProbabilisticFeedback.lean) · [轨迹定义](GCT/Branching/ProbabilisticProjection.lean)
+
+### WP-I2 同一合法域上的两种生成过程
+
+- **状态**　待启动。复用 T114 的共同转移、T115 的确定性轨迹与已有八状态集成模型。
+- **对象与问题**　同一状态含可见位 `x`、记忆位 `m` 和标签 `t`。局部状态分别为 `(x,m)` 与 `(m,t)`，共享记忆位。确定模式每步将记忆写为指令。随机模式用 `3/4` 的概率按指令写入，用 `1/4` 的概率写入反值，同时沿用 `x′=m` 和标签保持条件。
+- **验收**　在同一初态和指令词上计算两种模式的轨迹概率，证明共享记忆、精确边缘轨迹与标签守恒可同时成立。给出一个两层单独可达但因共享记忆冲突无法联合实现的读数组合。仅修改一侧的记忆更新分布时，以 T114 核对共同转移何时失效。[集成模型](Examples/Integrated.lean) · [共同转移](GCT/Branching/ControlledObservationCoupling.lean) · [确定性轨迹](GCT/Branching/DeterministicTrace.lean)
