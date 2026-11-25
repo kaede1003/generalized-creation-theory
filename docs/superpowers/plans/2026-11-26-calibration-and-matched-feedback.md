@@ -13,7 +13,7 @@
 
 ## WP-F3 and final replay
 
-- [ ] Formalize two-round self-feedback and an independent prerecorded input with the same marginal. Check matching one-round marginals, the joint-event difference and exact degeneracies. Compare passive common-state and same-layer alternatives.
-- [ ] Freeze the exact trial ledger, admissibility checks, preset joint endpoint and predictive controls in the replay. Include the steps needed to transfer the protocol to measurement.
-- [ ] Screen a distinct public record for both rounds, input source, calibration and comparison controls. Report reproducible evidence or specific reopening conditions.
-- [ ] Rebuild all three packages from one frozen source revision. Run the full declaration audit and independent examples, publish the final package on `main` and synchronize the evidence record.
+- [x] Formalize two-round self-feedback and an independent prerecorded input with the same marginal. Check matching one-round marginals, the joint-event difference and exact degeneracies. Compare passive common-state and same-layer alternatives.
+- [x] Freeze the exact trial ledger, admissibility checks, preset joint endpoint and predictive controls in the replay. Include the steps needed to transfer the protocol to measurement.
+- [x] Screen a distinct public record for both rounds, input source, calibration and comparison controls. Report reproducible evidence or specific reopening conditions.
+- [x] Rebuild all three packages from one frozen source revision. Run the full declaration audit and independent examples, publish the final package on `main` and synchronize the evidence record.
