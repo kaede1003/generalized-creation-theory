@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 68（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
+**研究主命题的「已验收」数为 69（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [历史声明及来源](docs/LEGACY_IMPORT.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -82,6 +82,7 @@
 | GCT-T076 | 每个公开转移格上的加权零至二阶残差矩相同，当且仅当所有按格选系数的单步二次测试期望相同。该条件足以重放公开有界停止下累计残差的二次函数期望 | WP-07 残差矩重放，新证明 | 二次函数的系数可依终点读数。单步残差的整个边际与各格二阶矩均相同，仍可能在公开停止后得到不同的二阶矩 | 已验收（本地） |
 | GCT-T077 | 固定二值回传通道能由低层分布唯一确定高层分布，当且仅当两种高层状态的返回概率不同 | WP-08 二值概率回传，新证明 | 逆公式依赖通道概率。各干预若改变通道，高层分布差异可以被掩盖，也可以在高层分布相同时产生低层差异 | 已验收（本地） |
 | GCT-T078 | 固定有限回传通道能从低层分布唯一确定任意高层分布，当且仅当唯一映为零的零和有符号扰动是零向量 | WP-08 有限概率回传，新证明 | 对整个高层概率单纯形量化。通道行两两不同仍可能把不同高层混合映成相同低层分布 | 已验收（本地） |
+| GCT-T079 | 指定高层量的期望能在所有实际低层分布上唯一解码，当且仅当该量与每个被通道消去的零和扰动的加权和为零 | WP-08 高层期望识别，新证明 | 固定有限通道。完整高层分布不可识别时，某个状态或状态集合的概率仍可识别 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -358,6 +359,10 @@
 ### GCT-T078 有限概率回传的分布识别
 
 `finite_return_eq_iff_effect_zero` 刻画两组高层分布何时有相同的低层返回。`finite_return_injective_iff` 给出固定通道的单射判据，逆向构造用到了非零零和扰动的正负部分归一化。[定理](GCT/Causality/FiniteReturn.lean) · [归一化](GCT/Entropy/SignedDifference.lean) · [正例](Examples/FiniteReturn.lean) · [反例](Examples/FiniteReturnBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-FINITE-RETURN.md)
+
+### GCT-T079 固定回传下的高层期望识别
+
+`finite_return_expectation_eq_iff` 刻画同一低层分布下目标期望相等的条件。`finite_return_expectation_decode_iff` 将其表述为实际低层分布上的唯一解码。同一个三状态通道能恢复第三个状态的概率，且会合并前两个状态。[定理](GCT/Causality/ReturnExpectation.lean) · [正例](Examples/ReturnExpectation.lean) · [反例](Examples/ReturnExpectationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-RETURN-EXPECTATION.md)
 
 ## 登记及升级规则
 

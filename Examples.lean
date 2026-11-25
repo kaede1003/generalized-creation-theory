@@ -16,6 +16,8 @@ import Examples.BinaryReturn
 import Examples.BinaryReturnBoundary
 import Examples.FiniteReturn
 import Examples.FiniteReturnBoundary
+import Examples.ReturnExpectation
+import Examples.ReturnExpectationBoundary
 import Examples.ProjectedBranches
 import Examples.ProbabilisticProjection
 import Examples.StoppedFluxProjection

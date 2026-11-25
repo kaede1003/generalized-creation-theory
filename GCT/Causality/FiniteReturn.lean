@@ -40,6 +40,26 @@ theorem finite_return_eq_iff_effect_zero (channel : High → Distribution (Finse
     funext outcome
     exact sub_eq_zero.mp ((finite_channel_effect_mass_difference channel first second outcome).symm.trans (vanishes outcome))
 
+theorem exists_same_return_difference_of_effect_zero
+    (channel : High → Distribution (Finset.univ : Finset Low)) (variation : High → ℝ)
+    (zeroTotal : ∑ state, variation state = 0) (nonzero : ∃ state, variation state ≠ 0)
+    (vanishes : ∀ outcome, finiteChannelEffect channel variation outcome = 0) :
+    ∃ (first second : Distribution (Finset.univ : Finset High)) (scale : ℝ),
+      0 < scale ∧ mixture first channel = mixture second channel ∧
+        ∀ state, variation state = scale * (first.mass state - second.mass state) := by
+  obtain ⟨first, second, scale, positive, difference⟩ :=
+    exists_distributions_difference_of_sum_eq_zero variation zeroTotal nonzero
+  refine ⟨first, second, scale, positive, (finite_return_eq_iff_effect_zero channel first second).mpr ?_, difference⟩
+  intro outcome
+  have scaled : finiteChannelEffect channel variation outcome =
+      scale * finiteChannelEffect channel (fun state => first.mass state - second.mass state) outcome := by
+    unfold finiteChannelEffect
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro state _
+    rw [difference state, mul_assoc]
+  exact (mul_eq_zero.mp (scaled.symm.trans (vanishes outcome))).resolve_left (ne_of_gt positive)
+
 theorem finite_return_injective_iff (channel : High → Distribution (Finset.univ : Finset Low)) :
     Function.Injective (fun prior : Distribution (Finset.univ : Finset High) => mixture prior channel) ↔
       ∀ variation : High → ℝ, (∑ state, variation state) = 0 →
@@ -47,19 +67,8 @@ theorem finite_return_injective_iff (channel : High → Distribution (Finset.uni
   constructor
   · intro identifies variation zeroTotal vanishes
     by_contra! nonzero
-    obtain ⟨first, second, scale, positive, difference⟩ :=
-      exists_distributions_difference_of_sum_eq_zero variation zeroTotal nonzero
-    have sameReturn : mixture first channel = mixture second channel := by
-      apply (finite_return_eq_iff_effect_zero channel first second).mpr
-      intro outcome
-      have scaled : finiteChannelEffect channel variation outcome =
-          scale * finiteChannelEffect channel (fun state => first.mass state - second.mass state) outcome := by
-        unfold finiteChannelEffect
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro state _
-        rw [difference state, mul_assoc]
-      exact (mul_eq_zero.mp (scaled.symm.trans (vanishes outcome))).resolve_left (ne_of_gt positive)
+    obtain ⟨first, second, scale, _, sameReturn, difference⟩ :=
+      exists_same_return_difference_of_effect_zero channel variation zeroTotal nonzero vanishes
     have samePrior := identifies sameReturn
     obtain ⟨state, differs⟩ := nonzero
     rw [difference state, samePrior, sub_self, mul_zero] at differs

@@ -58,6 +58,8 @@
 
 推广到一般有限回传时，同一个固定通道可以识别任意高层分布，恰当它无法消去任何非零零和扰动。三输入、三输出的带噪正例把零和概率差逐项减半，仍能完整恢复。三输入、二输出的反例中，每种高层状态单独产生的低层分布都不同，但中间状态和两个端点的等概率混合给出同一低层分布。[定理](../GCT/Causality/FiniteReturn.lean) · [正例](../Examples/FiniteReturn.lean) · [反例](../Examples/FiniteReturnBoundary.lean)
 
+只恢复指定高层量的期望时，恰需该量在所有被通道消去的概率差方向上给出零期望差。这个条件保证实际低层分布上存在唯一解码。三状态通道的返回真值概率为 `1/4, 1/4, 3/4` 时，可从低层真值概率恢复第三个状态的概率。前两个状态的点分布有相同的低层分布，第一个状态的概率仍可分别为 `1` 和 `0`。[定理](../GCT/Causality/ReturnExpectation.lean) · [正例](../Examples/ReturnExpectation.lean) · [反例](../Examples/ReturnExpectationBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
