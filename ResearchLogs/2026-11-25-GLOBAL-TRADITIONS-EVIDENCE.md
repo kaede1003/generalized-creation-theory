@@ -14,6 +14,14 @@
 
 西非 UNESCO 条目、若干原始从业者著作、博物馆对象全页及南亚 Narlikar 等人的统计试验出版方全文在当前环境返回 `403`。馆藏与可读编码实现分开登记。南亚实测研究保留为书目线索。这一批新增结果的支持范围是历史规则和可复算的数学结构。[南亚实测研究线索](https://www.currentscience.ac.in/Volumes/96/05/0641.pdf)
 
+## 埃及墨镜占验的判分约定案例
+
+Edward William Lane 在《现代埃及人的风俗习惯》第十二章第 252 页记录一次墨镜占验。Lane 点名纳尔逊后，读者先说来人失去左臂，随即改称左臂贴在胸前。Lane 在听到答复后才问所见是否如镜中倒影，并在术者确认后将描述判为无误。Southey 转述的纳尔逊呈文也记载他失去的是右臂。Lane 另记首次三名读者中一名部分成功、两名完全失败，并称术者通常会让初答有误的读者退出。这些记载可用于核对判分约定和停试规则，无法据此估计命中率或判定因果效应。[Lane 第 252 页](https://github.com/GITenberg/An-account-of-the-manners-and-customs-of-the-modern-Egyptians_70796/blob/6604d2235fae4d35af9e9a400ac8b0f0b7d097ee/70796-0.txt#L11807-L11825) · [首次三名读者](https://github.com/GITenberg/An-account-of-the-manners-and-customs-of-the-modern-Egyptians_70796/blob/6604d2235fae4d35af9e9a400ac8b0f0b7d097ee/70796-0.txt#L11663-L11682) · [停试记载](https://github.com/GITenberg/An-account-of-the-manners-and-customs-of-the-modern-Egyptians_70796/blob/6604d2235fae4d35af9e9a400ac8b0f0b7d097ee/70796-0.txt#L11876-L11892) · [Southey 第四章](https://github.com/GITenberg/The-Life-of-Horatio-Lord-Nelson_947/blob/a41940edd8a2487e2b6bb6f7f004d66f937fec8d/947.txt#L3077-L3094)
+
+取两次独立试验，每次目标和作答都是相互独立的公平二元位。若看到答案后才在「照录」和「左右互换」中选一条规则统一判分，两次原始作答全对或全错各有 `1/4` 的概率，选后得分均为 `1`。一对一错有 `1/2` 的概率，选后得分为 `1/2`。因此这两次试验的期望得分为 `1/4 + 1/4 + (1/2)(1/2) = 3/4`。将选出的规则用于独立留出试验，期望得分仍为 `1/2`。
+
+若做前瞻比较，先固定方向约定和评分规则，并向读者及现场主持者隐去目标答案。对每次尝试记录首答、改答及无读出，按预定规则将无读出计为未命中。以全部尝试为分母，与按同一规则判分的随机对照比较，并单列有读出的比例。这样可以检验表面命中是否来自判分选择、停试或普通线索。
+
 ## 与数学工作包的交接
 
 - WP-C1 可将上述材料写成测量记录或读出通道。以现场符号和固定历法图式为对照，比较良好记录的背景下还能获得多少预测增益。若观察到增益，进一步检验是背景遗漏、普通天文周期、判读者访问额外线索，还是候选的新信息通道。[首包精确对照](2026-11-25-DIVINATION-OBSERVATION-INQUIRY.md#从符号准确率转向背景之外的预测信息)
