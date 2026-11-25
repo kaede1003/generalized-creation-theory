@@ -81,3 +81,7 @@ T127 已验收不同隐藏模式下的个体完整路径、同步配对和跨时
 WP-F2 验收了真实中介率与代理率的校准关系、零辨识边界及有界差异下的精确区间。按用户对第 4 条的新定义，将请求输入、实际生效输入和输出配对逐项记录。公开冥想试点独立重算了区块与对照的安排，独立中介读出仍缺。[WP-F2 证明及复算](ResearchLogs/2026-11-26-WP-F2-PROXY-AND-ROBUST-INTERVAL.md) · [第 4 条的输入与输出](docs/GCT_FINAL_CLAIMS.md#第-4-条的输入与输出)
 
 WP-F3 核对了边缘匹配时的联合差异与共同原因、同层实现。三包结论、跨周期证据和合成复算已汇入协议。经验上的跨层因果线按协议缺失的记录条件重启。[WP-F3 定理及资料](ResearchLogs/2026-11-26-WP-F3-MATCHED-FEEDBACK.md) · [验证协议](docs/FEEDBACK_VALIDATION_PROTOCOL.md)
+
+## 七项目标的可执行收敛
+
+从 `9101ed8` 接续。三个结构包检验有限自治、实际输入的可辨识性与共同合流。公开数据线已固定作者归档并复算 BonVision 的原始光电记录。144 Hz 组可计算，60 Hz 发布阈值未产生读出事件。实验重启需要可确认的实际输入、对照和对应输出。[收敛设计](docs/superpowers/specs/2026-11-26-gct-operational-convergence-design.md) · [光电时序复算](ResearchLogs/2026-11-26-WP-GE-BONVISION-OPTICAL-REPLAY.md)
