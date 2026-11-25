@@ -1,6 +1,6 @@
 # Codex 启动入口
 
-额度恢复后，使用 [Codex 长期任务手册](CODEX_LONG_TASK_GUIDE.md) 中的恢复提示词。根据 [工作包接续顺序](../WORK_PACKAGES.md#当前接续顺序) 和最新研究断点选择一个工作包。
+先查阅数学首版的总报告和冻结复验。续研以用户选定的新问题为起点，依据工作包的适用条件和证据要求推进。[数学首版总报告](RESEARCH_DELIVERY.md) · [冻结复验](../ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [工作包接续顺序](../WORK_PACKAGES.md#当前接续顺序)
 
 ## 当前状态
 - 基础模块、反例与复现步骤见 [形式化基础报告](FOUNDATION_REPORT.md)。
@@ -120,5 +120,5 @@
 1. 检查最新 main SHA、工作区、工具链和 CI。
 2. 阅读研究章程与架构总则。
 3. 阅读历史材料清单并核对来源哈希。
-4. 从 [工作包当前接续顺序](../WORK_PACKAGES.md#当前接续顺序) 领取下一项。
+4. 对照 [核心问题与假说](MATHEMATICAL_CORE.md) 及 [工作包](../WORK_PACKAGES.md#当前接续顺序) 核对续研的数学增量或测量条件。
 5. 只在有 Lean 编译与审计结果后更新定理状态。

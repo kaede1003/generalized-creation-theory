@@ -1,6 +1,6 @@
 # 历史材料与隔离复现
 
-从用户附件恢复的三个原包均已通过固定 Lean 工具链的隔离编译和基础依赖审计。新审计与历史索引中的 314 个定理依赖集合逐项一致。当前项目独立登记其已验收的 88 项主命题。[隔离复现与源码映射](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [原包恢复取证](../ResearchLogs/2026-11-25-WP-00-ARCHIVE-RECOVERY.md)
+从用户附件恢复的三个原包均已通过固定 Lean 工具链的隔离编译和基础依赖审计。审计与历史索引中的 314 个定理依赖集合逐项一致。WP-00 的 T098 复验基准独立登记了 88 项项目主命题，数学首版当前数量见定理台账。[隔离复现与源码映射](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [原包恢复取证](../ResearchLogs/2026-11-25-WP-00-ARCHIVE-RECOVERY.md) · [当前定理台账](../THEOREM_REGISTER.md)
 
 下表中的 ZIP 曾从 ChatGPT Library 读取。SHA-256 记录的是当时对各完整 ZIP 的计算值。当前附件恢复了登记的前三层，后续使用该附件时可依次取出内嵌版本并按登记值核验。[原始材料来源](https://chatgpt.com/c/6b02fea5-3000-83ea-a5b8-ffb2e843e7b8)
 

@@ -4,7 +4,7 @@
 
 ## 续研基准
 
-以 `648cd073082360a63cfa07565e549eedb2afe862` 为起点。T107 基准验收了基础模块、可计算判据及历史材料复验。T109 至 T112 补齐了确定性原线独立性、多尺度快照与后续、随机分支读出和独立高层干预。现有 101 项主命题的定义、量词及证据范围见台账。[形式化基础交付](docs/RESEARCH_DELIVERY.md) · [定理登记册](THEOREM_REGISTER.md) · [快照和分叉](docs/SNAPSHOT_BRANCHING.md) · [层级反馈](ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
+以 `648cd073082360a63cfa07565e549eedb2afe862` 为起点。T107 基准验收了基础模块、可计算判据及历史材料复验。T109 至 T112 补齐了确定性原线独立性、多尺度快照与后续、随机分支读出和独立高层干预。起点已有的 101 项主命题的定义、量词及证据范围见台账。[形式化基础交付](docs/RESEARCH_DELIVERY.md) · [定理登记册](THEOREM_REGISTER.md) · [快照和分叉](docs/SNAPSHOT_BRANCHING.md) · [层级反馈](ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
 
 ## 阶段和验收
 
@@ -26,11 +26,11 @@
 
 ### 阶段接续
 
-第一阶段已验证有限共同分布、受控共同转移与多层相容边界。第二阶段已在同一个共享记忆模型中连接两种生成、共同读出、守恒、内部钟、信息、反馈和快照分叉。第三阶段已核对自然低层等价、独立设值的差异预测与排除规则。第四阶段 WP-R1 综合十个核心模块，冻结源码并完成全库独立复验。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [当前工作包规格](WORK_PACKAGES.md#当前接续顺序)
+第一阶段已验证有限共同分布、受控共同转移与多层相容边界。第二阶段已在同一个共享记忆模型中连接两种生成、共同读出、守恒、内部钟、信息、反馈和快照分叉。第三阶段已核对自然低层等价、独立设值的差异预测与排除规则。第四阶段 WP-R1 综合十个核心模块，冻结源码并完成全库独立复验。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [工作包结论](WORK_PACKAGES.md#当前接续顺序) · [首版冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md)
 
 ## 完成与停止条件
 
-四阶段达到各自验收标准后，结束本轮总体目标。关键问题应有明确条件下的证明、反例或不可识别结果，并能定位复验。靠已知定义重新描述同一观测、找不到可核验的数学增量，或没有能区分竞争解释的观测接口时，记录原因并停止该研究线，向用户报告。经验问题若得到新的可测变量、可行干预或独立数据，可据此重启。[假说登记](HYPOTHESES.md) · [Lean 规范](LEAN_POLICY.md)
+四个阶段均已验收，本轮广义创世理论数学首版目标完成。关键问题应有明确条件下的证明、反例或不可识别结果，并能定位复验。靠已知定义重新描述同一观测、找不到可核验的数学增量，或没有能区分竞争解释的观测接口时，记录原因并停止该研究线，向用户报告。经验问题若得到新的可测变量、可行干预或独立数据，可据此重启。[假说登记](HYPOTHESES.md) · [Lean 规范](LEAN_POLICY.md)
 
 应用目录作为基础交付后的压力测试来源。循环创世继续暂存。现实分叉、主体跨历史延续、仪式或祸福的跨层解释遵循各自的测量和证据要求。[应用目录](docs/APPLICATION_CATALOG.md) · [快照与现实证据](docs/SNAPSHOT_BRANCHING.md#验收和现实证据)
 
