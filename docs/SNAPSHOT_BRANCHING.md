@@ -20,6 +20,10 @@
 
 从共享公平位改为各自独立抽取公平位，两侧的单项真值概率都保持 `1/2`，整个原线轨迹律也保持。若同时读取两条线，两位相等的概率分别为 `1` 和 `1/2`。延迟回传模型的第一步原线读数都为公平位，两步均为真的概率仍可分别为 `1/4` 和 `1/2`。判别误差要按指定联合抽样方案计算。同一试次的两条线有依赖，与完整试次之间是否独立是各自要核对的条件。[联合观测正例](../Examples/ProbabilisticForkObservation.lean) · [延迟回传反例](../Examples/ProbabilisticForkBoundary.lean) · [独立抽样与复制反例](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-DISCRIMINATION.md)
 
+## 延伸 高低层反馈
+
+从同一快照恢复后，固定低层指令，独立指定实际高层状态。若所有高层设值均可执行，且返回规律保持固定，匹配的有限低层轨迹保持同分布，恰当每个高层设值的低层返回律都与自然写入时相同。正例中，两种机制的自然联合转移相同。只干预第一轮高层，低层两次都为真的概率分别变为 `9/16` 与 `3/16`。请求串扰能复现全部干预数据。公开证据和可判别条件随模型归档。[独立设值定理](../GCT/Causality/HierarchicalFeedback.lean) · [正反例](../Examples/HierarchicalFeedback.lean) · [研究记录与公开证据](../ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
+
 ## 验收和现实证据
 
 三个阶段的合法见证、精确判据和失败边界都用固定工具链从空项目构建目录复验。若两个候选在全部允许干预下给出相同的完整观测律，比较止于该接口下的可观测等价。[隔离复验命令](../ResearchLogs/2026-11-25-WP-S3-PROBABILISTIC-FORK.md) · [Lean 规范](../LEAN_POLICY.md) · [有限样本判别](../ResearchLogs/2026-11-25-WP-A9-OBSERVATION-DISCRIMINATION.md)

@@ -42,6 +42,7 @@ import GCT.Branching.ObservationChannelContraction
 import GCT.Realization.Relation
 import GCT.Hierarchy.Dynamics
 import GCT.Causality.Coupling
+import GCT.Causality.HierarchicalFeedback
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn

@@ -111,6 +111,7 @@
 - WP-S1 已验证从快照启动新分支时保持原线的条件，含同原线输入逐步一致和延迟干扰反例。[快照与分叉计划](SNAPSHOT_BRANCHING.md) · [T109 复现](../ResearchLogs/2026-11-25-WP-S1-SNAPSHOT-FORK.md)
 - WP-S2 已验证带日期快照的相容性、后续响应的有限长度判据，以及 1750 年档案、3100 年候选和创建顺序的对照。[T110 替代快照验收](../ResearchLogs/2026-11-25-WP-S2-DATED-SNAPSHOT.md)
 - WP-S3 已验证随机分叉的原线轨迹同分布判据、可区分的成对读数和第二步才显现的回传。快照与分叉三阶段已汇总并隔离复验。[三阶段交付](SNAPSHOT_BRANCHING.md) · [T111 复现](../ResearchLogs/2026-11-25-WP-S3-PROBABILISTIC-FORK.md)
+- WP-S4 已验证从同一快照干预高层状态的低层轨迹判据，以及自然运行等价、独立设值可区分和请求旁路的正反例。公开资料与测量缺口随复验记录归档。[T112 验收](../ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
 - 不得从对话摘要重建或声称复现旧证明。
 - 当前基础设施 smoke test 不计为研究成果。
 - 长期研究以工作包为单位逐项推进。

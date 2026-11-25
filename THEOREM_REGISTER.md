@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 100（本地验收）。** 基础设施冒烟用例单独记录。[快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T111 隔离复现](ResearchLogs/2026-11-25-WP-S3-PROBABILISTIC-FORK.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 101（本地验收）。** 基础设施冒烟用例单独记录。[快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T112 层级反馈](ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md) · [T111 隔离复现](ResearchLogs/2026-11-25-WP-S3-PROBABILISTIC-FORK.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -115,6 +115,7 @@
 | GCT-T109 | 共享原线输入史时，任意相同原线起点的分支比较保持所有前缀的原线投影，当且仅当每个合法状态对满足单步独立性 | WP-S1 快照与分叉，固定原线输入的独立性 | 可对完整原线状态或指定投影应用。仅在初始状态检查单步一致可能遗漏延迟反馈。改变原线输入也可改变原线 | 已验收（本地） |
 | GCT-T110 | 带日期的多尺度快照须有共同合法见证。若一个尺度确定日期和其他读数，可用该尺度的可达性与投影值核对相容性。有限模型中，合法快照的后续响应唯一，当且仅当所有完成对长度至多 `n−2` 的动作词给出相同响应 | WP-S2 多尺度快照、后续与分支日期 | 单项可达仍可能联合不相容。粗快照的合法完成可在同一动作下分歧。`n` 为合法状态数，动作种类有限才保证待检查词的集合有限 | 已验收（本地） |
 | GCT-T111 | 固定原线指令序列时，所有同原线读数起点的有限原线轨迹同分布，当且仅当每个同原线指令、同原线读数的合法状态对给出相同的下一原线读数律 | WP-S3 随机分叉与联合观测，推广固定全指令的概率投影 | 规定联合转移核与预先给定的输入史。只看原线不可区分，两线联合读数仍可不同。单一快照第一步的边缘相同可能遗漏下一步反馈 | 已验收（本地） |
+| GCT-T112 | 低层初态相同且指令逐步匹配时，任意高层设值历史保持所有低层轨迹同分布，恰当返回律在每个实际设值时等于自然写入时 | WP-S4 同快照的高低层反馈，组合 T042 和 T111 | 高层可独立设值，返回规律固定。设值请求可直达返回端时，旁路能复现全部干预联合转移 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -519,6 +520,10 @@
 ### GCT-T111 随机分叉的原线轨迹和联合观测
 
 `same_next_reading_probabilities_iff_projected_trace_probabilities` 允许改变完整指令中被投影掉的分支部分，并给出保持全部有限原线轨迹概率的精确单步判据。共享公平随机位与独立位的原线轨迹同分布，同一试次两线读数相等的概率分别为 `1` 与 `1/2`。延迟回传模型中，第一步原线边缘相同，两步都为真的概率分别为 `1/4` 与 `1/2`。[定理](GCT/Branching/ProbabilisticProjection.lean) · [正例](Examples/ProbabilisticForkObservation.lean) · [反例](Examples/ProbabilisticForkBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-S3-PROBABILISTIC-FORK.md)
+
+### GCT-T112 独立高层设值与低层反馈轨迹
+
+`controlled_feedback_traces_agree_iff_return_ignores_high` 将全部有限低层轨迹的干预不变性归约为返回律与实际高层设值无关。布尔反馈模型自然运行时的联合轨迹律等于直通机制。仅第一步设为高层真值，两步低层均为真的概率在两模型中分别为 `9/16` 与 `3/16`。读取设值请求的旁路可以复现中介模型的全部联合转移。[定理](GCT/Causality/HierarchicalFeedback.lean) · [正反例](Examples/HierarchicalFeedback.lean) · [复现与证据](ResearchLogs/2026-11-25-WP-S4-HIERARCHICAL-FEEDBACK.md)
 
 ## 登记及升级规则
 
