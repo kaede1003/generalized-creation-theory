@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `9a97d78f01aadd6941231265b0d130a4d47e2fab`，覆盖 91 项本地验收主命题（GCT-T011 至 GCT-T101）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md)
+核验基准为 `main` 上的 `1bef00bad68be80dbb1a2ca0a1ed17dfbd79a28a`，覆盖 97 项本地验收主命题（GCT-T011 至 GCT-T107）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[形式化交付](RESEARCH_DELIVERY.md) · [定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-107.md)
 
 ## 何时能够统一描述
 
@@ -195,7 +195,7 @@
 
 ## 隔离复现与证据
 
-固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从含本报告及本轮研究记录、且已配置工具链与依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并复现四种判定器、附加守卫和九项独立 Lean 验收。
+固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从含本报告和两个基准日志、且已配置工具链与依赖缓存的云工作区仓库根运行。命令复制依赖缓存，在临时目录重新生成全部项目模块，并复现四种判定器、附加守卫及独立 Lean 验收。默认使用 T107 基准，设置 `GCT_REPLAY_BASELINE=101` 可重放此前 T101 基准。[T107 日志](../ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [T101 日志](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md)
 
 ```bash
 (
@@ -204,7 +204,18 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=9a97d78f01aadd6941231265b0d130a4d47e2fab
+  baseline=${GCT_REPLAY_BASELINE:-107}
+  case "$baseline" in
+    107)
+      revision=1bef00bad68be80dbb1a2ca0a1ed17dfbd79a28a
+      modules=265
+      ;;
+    101)
+      revision=9a97d78f01aadd6941231265b0d130a4d47e2fab
+      modules=242
+      ;;
+    *) printf 'Unknown replay baseline %s\n' "$baseline" >&2; exit 2 ;;
+  esac
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -232,17 +243,19 @@ print(f"Verified {len(manifest['packages'])} dependency revisions and tracked so
 PY
   test ! -e "$checkout/.lake/build"
   cd "$checkout"
-  python3 - <<'PYREGISTER'
+  python3 - "$baseline" "$modules" <<'PYREGISTER'
 from pathlib import Path
+import sys
 
+last_theorem, module_count = map(int, sys.argv[1:])
 rows = [int(row.split('|')[1].strip().removeprefix('GCT-T'))
         for row in Path('THEOREM_REGISTER.md').read_text().splitlines()
         if row.startswith('| GCT-T') and '| 已验收（本地' in row]
-assert rows == list(range(11, 102)), rows
-print(f"Verified {len(rows)} registered principal results from T011 to T101")
+assert rows == list(range(11, last_theorem + 1)), rows
+print(f"Verified {len(rows)} registered principal results from T011 to T{last_theorem:03d}")
 source_files = sorted(path for directory in ['GCT', 'Examples'] for path in Path(directory).rglob('*.lean'))
 source_files.extend([Path('GCT.lean'), Path('Examples.lean')])
-assert len(source_files) == 242, len(source_files)
+assert len(source_files) == module_count, len(source_files)
 Path('../project-sources.txt').write_text(''.join(f'{path}\n' for path in source_files))
 PYREGISTER
   xargs -r sha256sum < "$scratch/project-sources.txt" > "$scratch/project-before.sha256"
@@ -366,10 +379,42 @@ for fixture, (name, digest) in zip(fixtures, expected, strict=True):
 PYFIXTURE
   lake env lean --root="$scratch" -DwarningAsError=true "$scratch/WP11Acceptance.lean"
   lake env lean --root="$scratch" -DwarningAsError=true "$scratch/WP11CheckerEdges.lean"
+  if [[ "$baseline" == 107 ]]; then
+    python3 - "$repo/ResearchLogs/2026-11-25-WP-11-BASELINE-107.md" "$scratch" <<'PYACCEPTANCE'
+from hashlib import sha256
+from pathlib import Path
+import re
+import runpy
+import sys
+
+log = Path(sys.argv[1]).read_bytes()
+scratch = Path(sys.argv[2])
+expected = {
+    'WP11AcceptanceA': 'e89124e39efe60256c70b86d9d2b344c5b4b75615095115ef36fca13531b67fe',
+    'WP11AcceptanceB': '17b9916e1f315f42cfdcd871faf9ff3d21193b65ce525b0ac1b7c78903d0f723',
+    'WP11AcceptanceC': '8dbb6514d833c8f73986b01c016ccfe39d6895c659135771dac44aa5ab863f50',
+}
+fixtures = re.findall(rb'^```lean\n(.*?)^```\n', log, re.M | re.S)
+for fixture, (module, digest) in zip(fixtures, expected.items(), strict=True):
+    assert sha256(fixture).hexdigest() == digest, module
+    (scratch / f'{module}.lean').write_bytes(fixture)
+audit = runpy.run_path('scripts/check_lean_policy.py')['AUDIT']
+scope = '(`GCT).isPrefixOf mod || (`Examples).isPrefixOf mod'
+assert audit.count(scope) == 1
+fixture_scope = ' || '.join(f'mod == `{module}' for module in expected)
+imports = ''.join(f'import {module}\n' for module in expected)
+(scratch / 'WP11Audit107.lean').write_text(imports + audit.replace(scope, fixture_scope))
+PYACCEPTANCE
+    for module in WP11AcceptanceA WP11AcceptanceB WP11AcceptanceC; do
+      lake env lean --root="$scratch" -DwarningAsError=true -o "$scratch/$module.olean" "$scratch/$module.lean"
+    done
+    lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"
+      lean --root="$1" -DwarningAsError=true "$1/WP11Audit107.lean"' _ "$scratch"
+  fi
 )
 ```
 
-隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 243 个 Lean 文件，从空项目构建目录生成 242 个模块。3,889 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照共 24 个结果，六条附加守卫和九项独立 Lean 验收也通过。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[91 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [83 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [73 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md)
+T107 隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 266 个 Lean 文件，从空项目构建目录生成 265 个模块。4,155 项库内声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组对照共 24 个运行结果。此前的六条附加守卫和九项独立 Lean 验收重跑通过。T102 至 T107 的 14 项新验收也通过，其独立模块的 73 项声明符合相同依赖限制。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[T107 验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [T101 验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [更早基准](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md)
 
 用户上传的 LEG-03 与内嵌 LEG-02、LEG-01 已在本基准再次按原始摘要和工具链隔离编译。22 个证明模块的 598 项安全内核声明通过审计，314 条历史索引的依赖逐项吻合，代表性的正例和边界均通过。[原始材料清单](LEGACY_IMPORT.md) · [隔离复验及源码映射](../ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 

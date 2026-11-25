@@ -2,14 +2,14 @@
 
 研究一个数学问题：能否用不局限于空间维数或频率、振幅与相位的统一源态，描述一族层级实现、内部时间、因果反馈与分支？“原初能量”是待澄清的物理解释，不是预设存在的已知物理量。
 
-**WP-11 已隔离复验至 GCT-T101，覆盖 91 项研究主命题。** 共享有限模型覆盖联合读出、生成相容性、延迟控制、守恒和分支合流。三个历史原包已复编译，保留了历史命题到现有定理的映射。后续验收进度见定理登记册。[形式化基础报告](docs/FOUNDATION_REPORT.md) · [历史证明复验](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [定理登记册](THEOREM_REGISTER.md)
+**WP-11 的形式化基准覆盖 GCT-T011 至 GCT-T107 的 97 项研究主命题。** 交付说明汇总联合实现、生成相容性、源态恢复、跨层反馈和分支继承的条件及失败见证。三个历史原包已复编译，并保留了历史命题到现有定理的映射。[形式化交付](docs/RESEARCH_DELIVERY.md) · [T107 隔离复验](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史证明复验](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [定理登记册](THEOREM_REGISTER.md)
 
 ## 从这里开始
 
-1. 阅读 [研究架构总则](docs/RESEARCH_ARCHITECTURE.md)：广义理论优先，应用特例后置。
-2. 阅读 [长期工作包](WORK_PACKAGES.md) 中的当前接续顺序。
-3. 额度恢复后按 [Codex 长期任务手册](docs/CODEX_LONG_TASK_GUIDE.md) 启动或接续，不要一次领取全部工作。
-4. 阅读 [Codex 启动入口](docs/START_HERE_FOR_CODEX.md) 和最新 ResearchLogs。
+1. 阅读交付说明，了解可实现条件、正反例与证据范围。[形式化交付](docs/RESEARCH_DELIVERY.md)
+2. 查看基础报告和定理登记，定位模型与 Lean 源码。[形式化基础报告](docs/FOUNDATION_REPORT.md) · [定理登记](THEOREM_REGISTER.md)
+3. 按固定版本重跑构建、依赖审计和独立验收。[复现命令](docs/FOUNDATION_REPORT.md#隔离复现与证据)
+4. 展开各研究线的历史与接续范围。[长期工作包](WORK_PACKAGES.md) · [Codex 接续入口](docs/START_HERE_FOR_CODEX.md)
 
 ## 核心文件
 

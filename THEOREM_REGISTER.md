@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 97（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 97（本地验收）。** 基础设施冒烟用例单独记录。[T107 隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [形式化交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
