@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 102（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 103（本地验收）。** 基础设施冒烟用例单独记录。[数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -117,6 +117,7 @@
 | GCT-T111 | 固定原线指令序列时，所有同原线读数起点的有限原线轨迹同分布，当且仅当每个同原线指令、同原线读数的合法状态对给出相同的下一原线读数律 | WP-S3 随机分叉与联合观测，推广固定全指令的概率投影 | 规定联合转移核与预先给定的输入史。只看原线不可区分，两线联合读数仍可不同。单一快照第一步的边缘相同可能遗漏下一步反馈 | 已验收（本地） |
 | GCT-T112 | 低层初态相同且指令逐步匹配时，任意高层设值历史保持所有低层轨迹同分布，恰当返回律在每个实际设值时等于自然写入时 | WP-S4 同快照的高低层反馈，组合 T042 和 T111 | 高层可独立设值，返回规律固定。设值请求可直达返回端时，旁路能复现全部干预联合转移 | 已验收（本地） |
 | GCT-T113 | 两个有限分布存在保持各自边缘且只支持共同读数一致状态对的联合分布，当且仅当两层对每个共同读数赋予相同概率 | WP-U1 共同源态分布的反向构造 | 共同读数须可判等。概率支持相同仍可能不相容。零质量纤维可处理，合法联合分布可能不唯一 | 已验收（本地） |
+| GCT-T114 | 两个有限局部内核在合法共同状态上具有保留各自完整后继边缘的共同转移，当且仅当每个共同指令和合法起点的下一共同读数同分布。逐步边缘精确投影保持有限轨迹概率 | WP-U2 共同受控转移 | 运行实例另需合法初态。轨迹使用固定指令记录。三组局部成对律在各重叠同分布仍可无法共同实现 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -529,6 +530,10 @@
 ### GCT-T113 共同读数上的有限分布相容
 
 `exists_observation_coupling_iff_reading_probabilities_agree` 给出两个边缘律具有匹配共同读数的联合分布的充要条件。充分方向在每个正质量纤维内按边缘乘积除以共同质量构造，零质量纤维的边缘原子均为零。共同读出类型有限时可直接比较 `pushforwardDistribution`。共享公平位的两个合法联合律能使私有位相等的概率为 `1` 或 `1/2`。两个布尔边缘均具有全支持时，共同读数的真值概率 `1/4` 和 `3/4` 仍排除合法联合分布。[定理](GCT/Branching/ObservationCoupling.lean) · [正反例](Examples/ObservationCoupling.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md)
+
+### GCT-T114 受控共同转移与边缘轨迹
+
+`exists_controlled_observation_coupling_iff` 把 T113 逐行应用到合法共同状态。`trace_probability_eq_of_transition_projection` 处理有限状态间的精确转移投影，适用于目标状态上任意指定的读出。实例从共同初态取得概率 `1/16` 的两步路径。更换右侧转移后，同一指令给出不同的共同读数概率，阻止共同转移。另有三个公平成对律在所有单坐标重叠相容，却没有共同三元律。[定理](GCT/Branching/ControlledObservationCoupling.lean) · [受控正反例](Examples/ControlledObservationCoupling.lean) · [三层反例](Examples/TripleObservationCoupling.lean) · [隔离复验](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md)
 
 ## 登记及升级规则
 

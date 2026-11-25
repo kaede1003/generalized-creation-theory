@@ -184,7 +184,7 @@
 
 ## 当前接续顺序
 
-广义创世理论数学首版的十个模块验收范围已锁定。WP-U1 已完成，下一包为 WP-U2。后续阶段与停止标准见总路线。[验收范围](docs/MATHEMATICAL_CORE.md) · [整体研究路线](ROADMAP.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md)
+广义创世理论数学首版的十个模块验收范围已锁定。第一阶段的 WP-U1 和 WP-U2 已完成，第二阶段从 WP-I1 接续。[验收范围](docs/MATHEMATICAL_CORE.md) · [整体研究路线](ROADMAP.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md)
 
 ### WP-U1 有限层级的共同源态分布
 
@@ -196,6 +196,12 @@
 
 ### WP-U2 有限受控规律的共同转移
 
-- **状态**　待启动。可复用 T113 的两个边缘律相容判据。
+- **状态**　已验收为 GCT-T114。共同转移的逐行充要条件、两侧边缘轨迹及三层冲突边界已复验。[定理与复验](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md)
 - **对象与问题**　给定两个有限状态内核和共同指令。联合状态域取共同读数一致的状态对。判断它们能否共享逐行归一、在该域内闭合且保留双方指定边缘的转移。非空初态或相容初始分布须给出独立见证。
 - **验收**　构造逐行共同转移的判据，核对该域内与局部模型的边缘轨迹比较。给出初始相容但下一步共同读数冲突的例子。多层边界可用三组公平二值分布分别要求 `X=Y`、`Y=Z`、`X≠Z`，核对单项重叠一致时仍无联合实现。[T113 共同分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [轨迹投影](GCT/Branching/ProbabilisticProjection.lean)
+
+### WP-I1 共用确定性与概率轨迹接口
+
+- **状态**　待启动。作为统一生成阶段的首包，复用 `SourceModel`、`pointDistribution` 及 `traceProbability`。
+- **对象与问题**　把有限合法域上的确定更新表示为集中在其后继状态的概率转移。核对对任意有限指令和逐步读数，记录的概率是否恰等于它与确定性实际运行相符的指示值。
+- **验收**　先排查既有同义结论，再给出两种语义的精确对应、非恒等多步见证和有非退化随机性时不能采用零一判据的反例。用于下一包将确定性与随机过程放入同一个包含观察与约束的见证。[合法状态及确定动作](GCT/SourceState/Basic.lean) · [点质量分布](GCT/Causality/ProbabilisticFeedback.lean) · [轨迹定义](GCT/Branching/ProbabilisticProjection.lean)

@@ -71,6 +71,8 @@ import Examples.ProbabilisticForkObservation
 import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback
 import Examples.ObservationCoupling
+import Examples.ControlledObservationCoupling
+import Examples.TripleObservationCoupling
 import Examples.StoppedFluxProjection
 import Examples.FluxProbabilityRefinement
 import Examples.FluxProbabilityDecision

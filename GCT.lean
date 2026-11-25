@@ -38,6 +38,7 @@ import GCT.Branching.ObservationBayesRiskCoarsening
 import GCT.Branching.ObservationBayesRiskLoss
 import GCT.Branching.JointObservationLaw
 import GCT.Branching.ObservationCoupling
+import GCT.Branching.ControlledObservationCoupling
 import GCT.Branching.ObservationBayesRiskChannel
 import GCT.Branching.ObservationChannelContraction
 import GCT.Realization.Relation
