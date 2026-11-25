@@ -1,6 +1,6 @@
 # Codex 启动入口
 
-先查阅数学首版的总报告和冻结复验。当前续研依次核对可数状态的原线轨迹、无限时间的可测路径律和无限尺度快照的共同源态。[数学首版总报告](RESEARCH_DELIVERY.md) · [冻结复验](../ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [续研工作包](../WORK_PACKAGES.md#有限到无限)
+先查阅数学首版及有限到无限续研的总交付记录。T119–T121 分别处理可数状态的原线轨迹、无限时间的可测路径律和无限尺度快照的共同源态。[数学首版总报告](RESEARCH_DELIVERY.md) · [首版冻结复验](../ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [续研总报告](../ResearchLogs/2026-11-25-FINITE-TO-INFINITE-REPLAY.md) · [续研工作包](../WORK_PACKAGES.md#有限到无限)
 
 ## 当前状态
 - 基础模块、反例与复现步骤见 [形式化基础报告](FOUNDATION_REPORT.md)。
