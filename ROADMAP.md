@@ -87,3 +87,7 @@ WP-F3 核对了边缘匹配时的联合差异与共同原因、同层实现。�
 从 `9101ed8` 接续。三个结构包检验有限自治、实际输入的可辨识性与共同合流。公开数据线已固定作者归档并复算 BonVision 的原始光电记录。144 Hz 组可计算，60 Hz 发布阈值未产生读出事件。实验重启需要可确认的实际输入、对照和对应输出。[收敛设计](docs/superpowers/specs/2026-11-26-gct-operational-convergence-design.md) · [光电时序复算](ResearchLogs/2026-11-26-WP-GE-BONVISION-OPTICAL-REPLAY.md)
 
 本轮 T131–T133 及独立算例通过冻结构建和依赖审计。有限记录检查器可输出精确最少状态数及一个达到下界的时钟。七条结论的适用范围、反例、公开数据和重启条件已汇入交付。[可执行收敛报告](docs/GCT_OPERATIONAL_CONVERGENCE.md)
+
+## 实际输入记录与带误差的因果表
+
+从 `641cbff` 接续。先核对公开闭环任务的时序与冥想探针应答窗口，再计划校验实际输入送达和自报告测量。数学包拟将 T132 推广到带区间误差的单调概率表。IBL 单会话与 OpenNeuro 的固定事件数据已初筛，下一轮按各数据可支持的检验推进。[数据初筛](ResearchLogs/2026-11-26-CONTROLLED-TRACE-DATA-RECON.md) · [新一轮工作包](docs/superpowers/plans/2026-11-26-controlled-traces-and-noisy-inputs.md)
