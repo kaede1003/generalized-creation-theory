@@ -56,4 +56,6 @@ T119–T121 已通过冻结版本的全库构建、依赖审计和独立验收�
 
 条件预测增益已完成 T122 的独立验收。共同初态的下一项工作是从各层相容初始概率律构造共同概率，并核对闭合法域上的支持。[条件风险证明及复验](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [共同初态工作包](WORK_PACKAGES.md#wp-c2-多尺度共同初态)
 
-多尺度共同初态已验收为 T123。各层初态的精确投影相容可确定共同概率，闭合法域的集中条件也已证明。WP-C3 接续检查局部转移的逐行相容性及其完整时间轨迹。[共同初态证明及复验](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [共同转移工作包](WORK_PACKAGES.md#wp-c3-共同可测转移与完整轨迹)
+多尺度共同初态已验收为 T123。各层初态的精确投影相容可确定共同概率，闭合法域的集中条件也已证明。WP-C3 随后检验局部转移的逐行相容性及其完整时间轨迹。[共同初态证明及复验](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [共同转移工作包](WORK_PACKAGES.md#wp-c3-共同可测转移与完整轨迹)
+
+共同可测转移和完整路径已验收为 T124。合成正例与失败对照覆盖按尺度实现、初态相容下的动态冲突和隐藏状态不可辨识。全轮结果与公开证据范围见综合交付。[研究报告](docs/CONDITIONAL_COMMON_GENERATION.md) · [T124 定理与复验](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md)

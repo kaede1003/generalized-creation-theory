@@ -74,6 +74,7 @@ import GCT.Branching.ProbabilisticProjection
 import GCT.Branching.CountableTrace
 import GCT.Branching.InfiniteTrace
 import GCT.Branching.ProjectiveInitialLaw
+import GCT.Branching.ProjectiveTrajectory
 import GCT.Branching.DeterministicTrace
 import GCT.Branching.StoppedFluxProjection
 import GCT.Branching.FluxProbabilityRefinement

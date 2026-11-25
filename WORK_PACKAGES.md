@@ -307,7 +307,7 @@
 
 ## 条件观测与多尺度共同生成
 
-WP-C1、WP-C2 已分别验收为 T122、T123。数学续研接续 WP-C3。WP-E1 独立补充公开资料、可复算规则和经验对照。[研究设计与验收范围](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md)
+WP-C1 至 WP-C3 已分别验收为 T122 至 T124。WP-E1 提交了公开资料和可复算经验对照。[综合研究报告](docs/CONDITIONAL_COMMON_GENERATION.md)[研究设计与验收范围](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md)
 
 ### WP-C1 给定背景的条件预测增益
 
@@ -321,10 +321,10 @@ WP-C1、WP-C2 已分别验收为 T122、T123。数学续研接续 WP-C3。WP-E1 
 
 ### WP-C3 共同可测转移与完整轨迹
 
-- **研究结论**　有限层共同转移与给定可测核的无限时间轨迹已分别验收。由嵌套的局部规则反推同一个无限状态转移是本包命题。[有限层判据](GCT/Branching/ControlledObservationCoupling.lean) · [无限轨迹定理](GCT/Branching/InfiniteTrace.lean)
+- **研究结论**　各层局部核逐行投影相容时，可构造唯一共同可测转移。固定或混合初态的完整路径从时刻零起逐层复现局部律。正例同时实现日期、共同初态和随机转移。单步概率冲突和两个公开联合路径同律的隐藏初态各有精确见证。[T124 证明及对照](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md)
 - **验收**　构造可重复运行的可测全局转移，逐层复现初态和完整路径。核对静态相容而动态冲突、部分读出始终等价和新增读出可区分。冻结源码重跑本轮关键验收。
 
 ### WP-E1 全球传统知识与经验对照资料
 
-- **研究结论**　索引覆盖中国术数、西方占星、南亚占星、西非 Ifá 和玛雅历算。法国运动员占星档案的固定区段计数已复算，选样条件限制了冠军概率的辨识。Carlson 人格匹配与 Transparent Psi 的测量接口分别登记。固定分组的独立合成对照给出了样本内拟合增益的精确边界。[全球资料索引](ResearchLogs/2026-11-25-GLOBAL-TRADITIONS-EVIDENCE.md) · [实测资料复算及适用范围](ResearchLogs/2026-11-25-WP-E1-EMPIRICAL-SCORING-READINESS.md)
+- **研究结论**　索引覆盖中国术数、西方占星、南亚占星、西非 Ifá 和玛雅历算。法国运动员占星档案的固定区段计数已复算，选样条件限制了冠军概率的辨识。Carlson 人格匹配与 Transparent Psi 的测量接口分别登记。固定分组的独立合成对照给出了样本内拟合增益。埃及墨镜史料提供了事后更改判分约定的实例，精确对照给出样本内 `3/4` 和独立留出 `1/2` 的期望得分。[全球资料索引](ResearchLogs/2026-11-25-GLOBAL-TRADITIONS-EVIDENCE.md) · [实测资料复算及适用范围](ResearchLogs/2026-11-25-WP-E1-EMPIRICAL-SCORING-READINESS.md)
 - **验收**　一个子代理持续维护有源链接、版本和定位的资料索引。汇总多地区代表性实例，列出读出、可测问题、普通对照、支持范围及反例。只在有可区分预测和可复核数据时验收经验命题。

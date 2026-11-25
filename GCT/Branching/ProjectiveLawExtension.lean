@@ -61,40 +61,42 @@ section Tower
 universe u
 variable {Level : ℕ → Type u} [∀ n, MeasurableSpace (Level n)]
 
-private abbrev Prefix (Level : ℕ → Type u) (n : ℕ) :=
+abbrev ScalePrefix (Level : ℕ → Type u) (n : ℕ) :=
   (i : Iic n) → Level i
 
-private noncomputable def last (n : ℕ) (x : Prefix Level n) : Level n :=
+private noncomputable def last (n : ℕ) (x : ScalePrefix Level n) : Level n :=
   x ⟨n, mem_Iic.2 le_rfl⟩
 
 private theorem measurable_last (n : ℕ) : Measurable (last (Level := Level) n) :=
   measurable_pi_apply _
 
-private noncomputable def firstPrefix (x : Level 0) : Prefix Level 0 :=
+private noncomputable def firstPrefix (x : Level 0) : ScalePrefix Level 0 :=
   fun i ↦ (Nat.eq_zero_of_le_zero (mem_Iic.1 i.2)).symm ▸ x
 
 omit [∀ n, MeasurableSpace (Level n)] in
 private theorem last_firstPrefix (x : Level 0) : last 0 (firstPrefix x) = x := rfl
 
-private noncomputable def extendPrefix (n : ℕ) (x : Prefix Level n) (y : Level (n + 1)) :
-    Prefix Level (n + 1) :=
+/-- Append a new coordinate to a finite dependent prefix. -/
+noncomputable def extendPrefix (n : ℕ) (x : ScalePrefix Level n) (y : Level (n + 1)) :
+    ScalePrefix Level (n + 1) :=
   IicProdIoc n (n + 1) (x, MeasurableEquiv.piSingleton n y)
 
-private theorem measurable_extendPrefix (n : ℕ) (x : Prefix Level n) :
+theorem measurable_extendPrefix (n : ℕ) (x : ScalePrefix Level n) :
     Measurable (extendPrefix n x) :=
   measurable_IicProdIoc.comp (measurable_const.prodMk (MeasurableEquiv.piSingleton n).measurable)
 
-private theorem last_extendPrefix (n : ℕ) (x : Prefix Level n) (y : Level (n + 1)) :
+private theorem last_extendPrefix (n : ℕ) (x : ScalePrefix Level n) (y : Level (n + 1)) :
     last (n + 1) (extendPrefix n x y) = y := by
   simp [last, extendPrefix, IicProdIoc, MeasurableEquiv.piSingleton]
 
-private theorem prev_extendPrefix (n : ℕ) (x : Prefix Level n) (y : Level (n + 1)) :
+private theorem prev_extendPrefix (n : ℕ) (x : ScalePrefix Level n) (y : Level (n + 1)) :
     extendPrefix n x y ⟨n, mem_Iic.2 n.le_succ⟩ = last n x := by
   simp [last, extendPrefix, IicProdIoc]
 
-private theorem partialTraj_succ_apply
-    (step : (n : ℕ) → Kernel (Prefix Level n) (Level (n + 1)))
-    [∀ n, IsMarkovKernel (step n)] (n : ℕ) (x : Prefix Level n) :
+/-- One trajectory step appends the sampled coordinate to the fixed prefix. -/
+theorem partialTraj_succ_apply
+    (step : (n : ℕ) → Kernel (ScalePrefix Level n) (Level (n + 1)))
+    [∀ n, IsMarkovKernel (step n)] (n : ℕ) (x : ScalePrefix Level n) :
     Kernel.partialTraj step n (n + 1) x = (step n x).map (extendPrefix n x) := by
   have measurableSingleton := (MeasurableEquiv.piSingleton (X := Level) n).measurable
   letI := Kernel.IsMarkovKernel.map (step n) measurableSingleton
@@ -107,7 +109,7 @@ private theorem partialTraj_succ_apply
 variable [∀ n, DiscreteMeasurableSpace (Level n)] [∀ n, Fintype (Level n)]
 
 private theorem measurableSet_link (n : ℕ) (project : Level (n + 1) → Level n) :
-    MeasurableSet {x : Prefix Level (n + 1) |
+    MeasurableSet {x : ScalePrefix Level (n + 1) |
       project (last (n + 1) x) = x ⟨n, mem_Iic.2 n.le_succ⟩} :=
   measurableSet_eq_fun_of_countable (Measurable.of_discrete.comp (measurable_last _))
     (measurable_pi_apply _)

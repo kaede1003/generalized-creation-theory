@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 112（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T123。基础设施冒烟用例单独记录。[T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 113（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T124。基础设施冒烟用例单独记录。[T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -127,6 +127,7 @@
 | GCT-T121 | 紧致合法域中，日期和各层匹配纤维闭合时，带日期的无限尺度快照有共同合法见证，当且仅当任意有限尺度组都有同日期的共同合法见证 | WP-L3 T110 的有限交扩展 | 空尺度组仍需合法日期。离散自然数域中的递增阈值说明非紧致时可逐有限满足、整体无解 | 已验收（本地） |
 | GCT-T122 | 在有限二元结果联合律中，增加指定读出的最佳 Brier 风险下降量等于正质量格后验概率变化的加权平方和，当且仅当这些后验均不变时，增益为零 | WP-C1 条件预测增益 | 确定读出和给定背景条件独立的随机编码均为零增益。边缘独立不能代替条件独立。概率得分改善也可发生在分类最优误判率相同的情形 | 已验收（本地） |
 | GCT-T123 | 可数个非空有限离散尺度由满射逐级投影时，各层概率律相邻相容当且仅当在相容序列空间上可唯一实现。闭合法域有全质量当且仅当每层投影有全质量 | WP-C2 多尺度共同初态，推广 T121 的点态快照 | 零质量纤维用合法 Dirac 行；指定非闭域可逐层满足但无全局概率实现。唯一性相对于固定相容空间和全部坐标 | 已验收（本地） |
+| GCT-T124 | 可数有限相容尺度上，局部核对每个指令和细当前状态逐行投影相容时，存在唯一共同可测转移核。固定及混合初态在同一预定指令下的完整轨迹逐层投影到指定局部路径律，并保留时刻零 | WP-C3 多尺度共同转移与完整轨迹，连接 T120、T123 | 初态相容可与单步冲突并存。公开全轨迹可无法辨识隐藏初态，新增读出可在时刻零区分 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -579,6 +580,10 @@
 ### GCT-T123 多尺度共同初态
 
 `exists_ambientLaw` 用归一纤维概率和可数路径核构造共同初态。零质量的行仍在规定纤维内。`exists_unique_initial_law_iff` 确认相邻投影相容的充要性，`closed_support_iff` 核对附加闭合法域上的全质量条件。正例采用禁止相邻真值的布尔前缀，非闭域反例采用最终恒假的路径和每层全真 Dirac 边缘。[内核构造](GCT/Branching/ProjectiveLawExtension.lean) · [存在、唯一与支持](GCT/Branching/ProjectiveInitialLaw.lean) · [正反例](Examples/ProjectiveInitialLaw.lean) · [独立复验](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md)
+
+### GCT-T124 共同可测转移与完整轨迹
+
+`globalTransition` 由 T123 逐行构造，借有限柱集证明可测性，在相容序列上实现规定边缘。`globalTransition_unique` 核对全坐标唯一性。`scheduledTrajectoryKernel_map` 把单步相容扩展到包括时刻零的完整时间轨迹。`exists_common_trajectory` 结合初态和转移。统一模型验证日期、随机动作、动态冲突和公开读出不可辨识。[共同转移](GCT/Branching/ProjectiveTransition.lean) · [轨迹投影](GCT/Branching/ProjectiveTrajectory.lean) · [精确见证](Examples/ProjectiveTrajectory.lean) · [综合复验](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md)
 
 ## 登记及升级规则
 

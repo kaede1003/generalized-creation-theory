@@ -71,6 +71,7 @@ import Examples.ProbabilisticProjection
 import Examples.CountableTrace
 import Examples.InfiniteTraceFeedback
 import Examples.ProjectiveInitialLaw
+import Examples.ProjectiveTrajectory
 import Examples.ProbabilisticForkObservation
 import Examples.ProbabilisticForkBoundary
 import Examples.HierarchicalFeedback
