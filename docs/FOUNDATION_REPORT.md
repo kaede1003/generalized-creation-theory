@@ -1,6 +1,6 @@
 # 广义源态与生成规律的形式化基础
 
-核验基准为 `main` 上的 `5258c99b66f1cdca41930db3583670d96ff520a1`，覆盖 73 项本地验收主命题（GCT-T011 至 GCT-T083）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md)
+核验基准为 `main` 上的 `f926612f6b903b57b9384aeb3156a7bb541ed2b2`，覆盖 83 项本地验收主命题（GCT-T011 至 GCT-T093）。通用接口允许任意状态类型、多种输出形态和有限动作词，无需预设层数、空间维数或频谱表示。[定理台账](../THEOREM_REGISTER.md) · [综合验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md)
 
 ## 何时能够统一描述
 
@@ -165,7 +165,7 @@
 
 ## 隔离复现与证据
 
-固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从已配置工具链及依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并运行四种判定器的对照。
+固定 Lean `4.19.0`，发行版提交 `6caaee842e94`。Mathlib 固定为 `c44e0c8ee63ca166450922a373c7409c5d26b00b`，其余依赖见锁文件。从含本报告及本轮研究记录、且已配置工具链与依赖缓存的云工作区仓库根运行以下命令。命令复制依赖缓存，在临时目录重新生成全部项目模块，并复现四种判定器和十项补充 Lean 验收。
 
 ```bash
 (
@@ -174,7 +174,7 @@
   export PATH="$ELAN_HOME/bin:$PATH"
   unset LEAN_PATH LEAN_SRC_PATH
   repo=$(git rev-parse --show-toplevel)
-  revision=5258c99b66f1cdca41930db3583670d96ff520a1
+  revision=f926612f6b903b57b9384aeb3156a7bb541ed2b2
   scratch=$(mktemp -d /tmp/gct-wp11.XXXXXXXX)
   trap 'rm -rf "$scratch"' EXIT
   checkout="$scratch/source"
@@ -208,9 +208,14 @@ from pathlib import Path
 rows = [int(row.split('|')[1].strip().removeprefix('GCT-T'))
         for row in Path('THEOREM_REGISTER.md').read_text().splitlines()
         if row.startswith('| GCT-T') and '| 已验收（本地' in row]
-assert rows == list(range(11, 84)), rows
-print(f"Verified {len(rows)} registered principal results from T011 to T083")
+assert rows == list(range(11, 94)), rows
+print(f"Verified {len(rows)} registered principal results from T011 to T093")
+source_files = sorted(path for directory in ['GCT', 'Examples'] for path in Path(directory).rglob('*.lean'))
+source_files.extend([Path('GCT.lean'), Path('Examples.lean')])
+assert len(source_files) == 209, len(source_files)
+Path('../project-sources.txt').write_text(''.join(f'{path}\n' for path in source_files))
 PYREGISTER
+  xargs -r sha256sum < "$scratch/project-sources.txt" > "$scratch/project-before.sha256"
   lean --version
   python3 scripts/check_lean_policy.py --emit-audit "$scratch/Audit.lean"
   lake --no-cache build
@@ -219,10 +224,21 @@ PYREGISTER
     exit 1
   fi
   rg 'Checked foundations' "$scratch/audit.log"
-  for file in lean-toolchain lake-manifest.json lakefile.lean scripts/check_lean_policy.py .github/workflows/lean-ci.yml; do
+  for file in lean-toolchain lake-manifest.json lakefile.lean LEAN_POLICY.md \
+    scripts/check_lean_policy.py .github/workflows/lean-ci.yml; do
     git -C "$repo" show "$revision:$file" | cmp - "$file"
   done
-  find .lake/build/lib/lean -type f -name '*.olean' | wc -l
+  sha256sum --check --quiet "$scratch/project-before.sha256"
+  find .lake/build/lib/lean -type f -name '*.olean' | sort > "$scratch/project-oleans.txt"
+  python3 - <<'PYMODULES'
+from pathlib import Path
+
+sources = sorted(path.removesuffix('.lean') for path in Path('../project-sources.txt').read_text().splitlines())
+artifacts = sorted(path.removeprefix('.lake/build/lib/lean/').removesuffix('.olean')
+                   for path in Path('../project-oleans.txt').read_text().splitlines())
+assert sources == artifacts
+print(f"Regenerated {len(artifacts)} project modules")
+PYMODULES
   lake env lean --stdin -DwarningAsError=true <<'LEAN'
 import Examples.FiniteDistinguisher
 import Examples.RelationalDecision
@@ -302,10 +318,21 @@ def fluxResults : List Bool :=
 #guard fluxCountdown == [true, true, false]
 #guard fluxResults == [true, false, true]
 LEAN
+  python3 - "$repo/ResearchLogs/2026-11-25-WP-11-BASELINE-93.md" "$scratch/WP11NewResults.lean" <<'PYFIXTURE'
+from hashlib import sha256
+from pathlib import Path
+import sys
+
+log = Path(sys.argv[1]).read_bytes()
+fixture = log.split(b'```lean\n', 1)[1].split(b'\n```', 1)[0] + b'\n'
+assert sha256(fixture).hexdigest() == '002dfaf6adf96099e2ab10e97879d21eb56cc331c90a0a91181f9233cb063385'
+Path(sys.argv[2]).write_bytes(fixture)
+PYFIXTURE
+  lake env lean --root="$scratch" -DwarningAsError=true "$scratch/WP11NewResults.lean"
 )
 ```
 
-隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 161 个 Lean 文件，从空项目构建目录生成 160 个模块。3,019 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照均通过，合计 24 个判定结果。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[73 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
+隔离复建核对九个依赖的锁定提交与已跟踪源码，检查 210 个 Lean 文件，从空项目构建目录生成 209 个模块。3,462 项声明通过依赖审计，允许的逻辑依赖为 `propext`、`Classical.choice` 与 `Quot.sound`。四种判定器的八组运行对照共 24 个结果，与十项补充 Lean 验收均通过。工具链和依赖编译产物取自云环境，GitHub Actions 查询受限，远端 CI 尚未核实。[83 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-93.md) · [73 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-83.md) · [66 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-76.md) · [59 项验收](../ResearchLogs/2026-11-25-WP-11-BASELINE-69.md) · [首次 34 项验收](../ResearchLogs/2026-11-25-WP-11.md)
 
 ## 仍缺的证据
 
