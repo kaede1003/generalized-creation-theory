@@ -76,6 +76,8 @@
 
 若两侧模型各至多有 `d≥1` 个偏置，`2d−1` 次读取是所有模型对的统一最小保证。对每个 `d`，可将 `2d` 个等距偏置按奇偶位置分给两组模型，再用二项式系数归一化各自的先验。两组的偏置集合不相交，长度小于 `2d−1` 的完整读数分布仍完全相同。达到 `2d−1` 次时才能区分这组模型。[定理](../GCT/Causality/UniformBinaryIdentification.lean) · [实例](../Examples/UniformBinaryIdentification.lean)
 
+固定已知的 `d` 个不同偏置时，用 `ε` 统一控制零阶至第 `d−1` 阶的矩误差，可将每个偏置类的质量误差控制在 `ε` 乘以对应拉格朗日多项式绝对系数和以内。偏置为 `0` 和 `1/2` 的例子在该界上取等。仅知道两个偏置不同而允许其距离任意小时，各阶矩误差都可以任意小，而类质量误差仍为一。[定理](../GCT/Causality/BinaryMomentStability.lean) · [正例](../Examples/BinaryMomentStability.lean) · [反例](../Examples/BinaryMomentStabilityBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
