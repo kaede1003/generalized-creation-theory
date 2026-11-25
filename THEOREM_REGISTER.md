@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 92（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 93（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -106,6 +106,7 @@
 | GCT-T100 | 总和为一的有符号权重截零并归一化后得到合法分布。相对任意真实分布的总绝对误差至多为原误差除以保留的正权重总和 `S`。T099 的事件同时给出修正分布的总变差界 | WP-08 有限样本分布修正，新证明 | `1/S` 可取等。原权重未归一时误差可增加。修正可使原本无偏的类质量估计有偏 | 已验收（本地） |
 | GCT-T101 | 固定联合读出的可达像和全部逐点规律在重参数化下保持，当且仅当每种原有读数组合仍有代表。相对于给定先后关系，所有原先后对有效的二点规律可传到新先后对，当且仅当映射保序 | WP-04 接续 LEG-03，固定读出精确条件与方向判据 | 两个边缘值域相同仍可丢失联合读数。双射可反转次序，保序可遗漏读数。严格先后下若新参数两两可比较，保序映射不能合并不同参数 | 已验收（本地） |
 | GCT-T102 | 在同一个独立重复抽样方案下，两个已知有限观测律不同时，存在事件使中点判别的两类误差都可任意小。观测律一致时，任意随机判别的两类错误率之和为一 | WP-A9 有限样本模型判别，新证明 | 事件和阈值由候选观测律给定，独立性要求作用于整条观测。复制同一观测可保持每条边缘分布并让误判固定在 `1/2` | 已验收（本地） |
+| GCT-T103 | 两个已知有限观测律等权时，任意共享随机规则的平均误判率至少为 `(1−TV)/2`。逐条记录选质量较大的候选达到下界，严格比较上的错误选择概率须为零 | WP-A9 固定样本的最优平均误判率，新证明 | 比较完整观测律。平局上的随机化任意。同分布时风险 `1/2`，正支持相离恰对应零最优风险。指定事件的中点规则可有更高风险 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -478,6 +479,10 @@
 ### GCT-T102 有限观测的重复判别
 
 `event_midpoint_error_bounds` 给出分模型的误判界，`exists_midpoint_errors_le` 证明有限观测律不同即有一个选定事件和足够样本，使两类误判同时满足任意正容差。`randomized_errors_sum_one_of_equal_observed_laws` 给出观测同分布时的失败判据。[定理](GCT/Branching/ObservationDiscrimination.lean) · [可区分性](GCT/Branching/ObservationDistinguishability.lean) · [成对实例](Examples/ObservationDiscrimination.lean) · [依赖反例](Examples/ObservationDiscriminationBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-DISCRIMINATION.md)
+
+### GCT-T103 固定样本的最优平均误判率
+
+`average_decision_error_ge_total_variation` 给出等权平均误判率的精确下界，`average_decision_error_eq_optimal_iff` 刻画所有达到下界的随机规则。`optimal_likelihood_decision_error_eq` 给出确定规则见证。独立成对读数对照的最优平均误判率为 `2^{−(N+1)}`，三值单次观测的反例中指定事件的中点规则误判率为 `1/4`，完整似然规则为 `1/8`。[定理](GCT/Branching/ObservationBayesRisk.lean) · [任意样本量实例](Examples/ObservationBayesRisk.lean) · [边界](Examples/ObservationBayesRiskBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-BAYES-RISK.md)
 
 ## 登记及升级规则
 
