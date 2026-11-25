@@ -68,6 +68,8 @@
 
 把这类读取推广到 `m` 次，完整读数分布等价于潜在状态条件真值概率的第 `0` 至第 `m` 阶矩。四个偏置为 `1/8`、`3/8`、`5/8`、`7/8` 时，两组先验可以给出完全相同的两次分布，但三次都为真的概率分别为 `47/256` 与 `53/256`。即使每次读取的条件边缘分布符合通道，条件依赖也可使成对分布无法识别二阶矩。[定理](../GCT/Causality/BinaryWordReturn.lean) · [正例](../Examples/BinaryWordReturn.lean) · [反例](../Examples/BinaryWordReturnBoundary.lean)
 
+在上述模型中，若高层状态数 `n` 为正且各状态的条件真值概率两两不同，`n−1` 次读取就足以从完整联合分布唯一恢复整个先验，且任何更少次数都存在完整读取分布相同的不同先验。如果两个状态共享一个真值概率，集中在其中任一状态的先验在每个有限读取长度上都给出同一分布。这里的读取次数指单个联合分布内部的序列长度。[定理](../GCT/Causality/BinaryWordIdentification.lean) · [正例](../Examples/BinaryWordIdentification.lean) · [反例](../Examples/BinaryWordIdentificationBoundary.lean)
+
 ### 同一个模型中的对照
 
 八个布尔状态采用 `(x,m,t)`，分别表示可见位、记忆位和标签。输入 `u` 更新为 `(m,u,t)`。低层读取 `x`，联合读取 `(x,w(x)+w(m))`，其中 `w(false)=0`、`w(true)=1`。联合读数恰有四个可达值 `(false,0)`、`(false,1)`、`(true,1)`、`(true,2)`，均可从指定原点在两步达到。联合读数承载原有更新，第一坐标单独读出时缺少下一步所需的信息。[共享有限模型](../Examples/Integrated.lean)
