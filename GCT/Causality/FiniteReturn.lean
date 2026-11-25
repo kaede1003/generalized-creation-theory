@@ -1,5 +1,7 @@
 import GCT.Branching.ObservationLaw
 import GCT.Entropy.SignedDifference
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.Module.Submodule.Ker
 
 namespace GCT.Causality
 
@@ -12,6 +14,21 @@ variable {High : Type u} {Low : Type v} [Fintype High] [Fintype Low]
 noncomputable def finiteChannelEffect (channel : High → Distribution (Finset.univ : Finset Low))
     (variation : High → ℝ) (outcome : Low) : ℝ :=
   ∑ state, variation state * (channel state).mass outcome
+
+/-- The linear map that propagates signed weights through the return channel. -/
+noncomputable def finiteChannelLinearMap (channel : High → Distribution (Finset.univ : Finset Low)) :
+    (High → ℝ) →ₗ[ℝ] (Low → ℝ) where
+  toFun := finiteChannelEffect channel
+  map_add' first second := by
+    funext outcome
+    change (∑ state, (first state + second state) * (channel state).mass outcome) =
+      (∑ state, first state * (channel state).mass outcome) + ∑ state, second state * (channel state).mass outcome
+    simp only [add_mul, Finset.sum_add_distrib]
+  map_smul' scale variation := by
+    funext outcome
+    change (∑ state, (scale * variation state) * (channel state).mass outcome) =
+      scale * ∑ state, variation state * (channel state).mass outcome
+    simp only [mul_assoc, Finset.mul_sum]
 
 theorem finite_channel_effect_total (channel : High → Distribution (Finset.univ : Finset Low))
     (variation : High → ℝ) :
@@ -79,5 +96,20 @@ theorem finite_return_injective_iff (channel : High → Distribution (Finset.uni
     apply distribution_eq_of_mass
     funext state
     exact sub_eq_zero.mp (separates _ zeroTotal ((finite_return_eq_iff_effect_zero channel first second).mp sameReturn) state)
+
+/-- Identifying all priors is equivalent to separating every signed input variation. -/
+theorem finite_channel_linear_map_ker_eq_bot_iff (channel : High → Distribution (Finset.univ : Finset Low)) :
+    LinearMap.ker (finiteChannelLinearMap channel) = ⊥ ↔
+      Function.Injective (fun prior : Distribution (Finset.univ : Finset High) => mixture prior channel) := by
+  rw [LinearMap.ker_eq_bot', finite_return_injective_iff]
+  constructor
+  · intro separates variation _ vanishes state
+    exact congrFun (separates variation (funext vanishes)) state
+  · intro separates variation vanishes
+    have zeroEffect (outcome : Low) : finiteChannelEffect channel variation outcome = 0 := congrFun vanishes outcome
+    have zeroTotal : (∑ state, variation state) = 0 := by
+      rw [← finite_channel_effect_total channel variation]
+      simp only [zeroEffect, Finset.sum_const_zero]
+    exact funext (separates variation zeroTotal zeroEffect)
 
 end GCT.Causality

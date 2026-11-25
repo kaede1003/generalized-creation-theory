@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 96（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 97（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -110,6 +110,7 @@
 | GCT-T104 | 确定性读出粗化保持等权最优平均误判率，当且仅当同一粗读数内没有严格偏向相反模型的两条记录。风险增加量等于各粗读数组中可抵消概率差之和的一半 | WP-A9 最优风险与观测粗化，新证明 | 平局和空组不贡献损失。保留的是给定模型对的最优风险，具体的平局处理仍可能无法经粗读出表达 | 已验收（本地） |
 | GCT-T105 | 两个有限观测律经共享随机通道后，保持等权最优平均误判率，当且仅当没有一个输出能以正概率收到严格偏向相反模型的输入。误判率增加量等于按通道权重计算的逐输出可抵消概率差之和的一半 | WP-A9 最优风险与随机读出，由 T104 推广 | 按声明的有限载体求和。共用通道是关键前提，两模型各用一个通道时风险可能下降 | 已验收（本地） |
 | GCT-T106 | 共享有限随机通道的最小非负总变差收缩系数是所有行对的总变差最大值。系数为正时由一对点分布达到。系数严格小于一，当且仅当每对通道行都有共同的正概率输出 | WP-A9 通道的统一判别界，Dobrushin 收缩系数 | 输入载体非空。重叠图连通时仍可能有两行完全不重叠，各对可以在不同输出上重叠 | 已验收（本地） |
+| GCT-T107 | 固定的有限概率通道能唯一识别所有先验，当且仅当输出总变差对输入总变差有统一的正比例下界。线性左逆的列绝对值和给出误差放大界 | WP-08 与 WP-A9，连接 T078 与 T106 | 比较完整有限分布。所有通道行均为正且彼此不同，仍可能使两个总变差为一的先验输出完全相同 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -498,6 +499,10 @@
 ### GCT-T106 共享随机读出的最紧统一收缩界
 
 `total_variation_mixture_le_contraction` 给出任意两个输入律的总变差上界，`channel_contraction_coefficient_isLeast` 证明最小性，`channel_contraction_coefficient_lt_one_iff` 刻画严格收缩。对称二值翻转的系数为 `1−2ε`，由相反点输入达到。三个通道行的重叠图即使连通，系数仍可为一。[定理](GCT/Branching/ObservationChannelContraction.lean) · [取等实例](Examples/ObservationChannelContraction.lean) · [重叠边界](Examples/ObservationChannelContractionBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-CONTRACTION.md)
+
+### GCT-T107 固定有限通道的稳定恢复
+
+`finite_return_total_variation_le_of_left_inverse` 用左逆的逐列绝对值和给出可核验的逆向误差界。`finite_return_total_variation_positive_lower_bound_iff` 将统一正下界与单射等价。`exists_finite_return_total_variation_one_of_effect_zero` 把任意不可见的非零零和扰动化为两组总变差为一且输出完全相同的合法先验。[定理](GCT/Causality/FiniteReturnStability.lean) · [严格收缩与稳定恢复](Examples/FiniteReturnStability.lean) · [失败见证](Examples/FiniteReturnStabilityBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-08-FINITE-RETURN-STABILITY.md)
 
 ## 登记及升级规则
 

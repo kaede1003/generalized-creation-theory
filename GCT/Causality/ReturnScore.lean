@@ -8,20 +8,6 @@ open scoped BigOperators
 
 variable {High : Type u} {Low : Type v} [Fintype High] [Fintype Low]
 
-private noncomputable def channelLinearMap (channel : High → Distribution (Finset.univ : Finset Low)) :
-    (High → ℝ) →ₗ[ℝ] (Low → ℝ) where
-  toFun := finiteChannelEffect channel
-  map_add' first second := by
-    funext outcome
-    change (∑ state, (first state + second state) * (channel state).mass outcome) =
-      (∑ state, first state * (channel state).mass outcome) + ∑ state, second state * (channel state).mass outcome
-    simp only [add_mul, Finset.sum_add_distrib]
-  map_smul' scale variation := by
-    funext outcome
-    change (∑ state, (scale * variation state) * (channel state).mass outcome) =
-      scale * ∑ state, variation state * (channel state).mass outcome
-    simp only [mul_assoc, Finset.mul_sum]
-
 private noncomputable def quantityLinearMap (quantity : High → ℝ) : (High → ℝ) →ₗ[ℝ] ℝ where
   toFun variation := ∑ state, variation state * quantity state
   map_add' first second := by
@@ -47,7 +33,7 @@ theorem finite_return_expectation_eq_iff_score
     ∃ score : Low → ℝ, ∀ state, expectation (channel state) score = quantity state := by
   constructor
   · intro agrees
-    let observe := channelLinearMap channel
+    let observe := finiteChannelLinearMap channel
     let target := quantityLinearMap quantity
     have compatible : LinearMap.ker observe ≤ LinearMap.ker target := by
       intro variation invisible

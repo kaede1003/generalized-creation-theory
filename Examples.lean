@@ -24,6 +24,8 @@ import Examples.BinaryReturn
 import Examples.BinaryReturnBoundary
 import Examples.FiniteReturn
 import Examples.FiniteReturnBoundary
+import Examples.FiniteReturnStability
+import Examples.FiniteReturnStabilityBoundary
 import Examples.ReturnExpectation
 import Examples.ReturnExpectationBoundary
 import Examples.ReturnScore
