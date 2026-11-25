@@ -4,7 +4,7 @@
 
 **WP-11 的形式化基准覆盖 GCT-T011 至 GCT-T107 的 97 项研究主命题。** 交付说明汇总联合实现、生成相容性、源态恢复、跨层反馈和分支继承的条件及失败见证。三个历史原包已复编译，并保留了历史命题到现有定理的映射。[形式化交付](docs/RESEARCH_DELIVERY.md) · [T107 隔离复验](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史证明复验](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [定理登记册](THEOREM_REGISTER.md)
 
-**当前研究快照与分叉。** 首轮已验证固定原线输入时的独立性条件，以及分支改动延迟影响原线的反例。[三阶段研究设计](docs/SNAPSHOT_BRANCHING.md) · [T109 首轮验收](ResearchLogs/2026-11-25-WP-S1-SNAPSHOT-FORK.md)
+**当前研究快照与分叉。** 已验证固定原线输入时的独立性条件、多尺度快照的合法性与后续响应，以及内在日期与创建顺序的区别。[三阶段研究设计](docs/SNAPSHOT_BRANCHING.md) · [原线独立性](ResearchLogs/2026-11-25-WP-S1-SNAPSHOT-FORK.md) · [带日期的快照](ResearchLogs/2026-11-25-WP-S2-DATED-SNAPSHOT.md)
 
 ## 从这里开始
 

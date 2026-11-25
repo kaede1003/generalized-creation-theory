@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 98（本地验收）。** 基础设施冒烟用例单独记录。[快照与分叉研究](docs/SNAPSHOT_BRANCHING.md) · [T107 隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [形式化交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 99（本地验收）。** 基础设施冒烟用例单独记录。[快照与分叉研究](docs/SNAPSHOT_BRANCHING.md) · [T107 隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [形式化交付](docs/RESEARCH_DELIVERY.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -113,6 +113,7 @@
 | GCT-T107 | 固定的有限概率通道能唯一识别所有先验，当且仅当输出总变差对输入总变差有统一的正比例下界。线性左逆的列绝对值和给出误差放大界 | WP-08 与 WP-A9，连接 T078 与 T106 | 比较完整有限分布。所有通道行均为正且彼此不同，仍可能使两个总变差为一的先验输出完全相同 | 已验收（本地） |
 | GCT-T108 | 循环方向的预留编号 | 循环研究 | 草稿本地暂存 | 暂存 |
 | GCT-T109 | 共享原线输入史时，任意相同原线起点的分支比较保持所有前缀的原线投影，当且仅当每个合法状态对满足单步独立性 | WP-S1 快照与分叉，固定原线输入的独立性 | 可对完整原线状态或指定投影应用。仅在初始状态检查单步一致可能遗漏延迟反馈。改变原线输入也可改变原线 | 已验收（本地） |
+| GCT-T110 | 带日期的多尺度快照须有共同合法见证。若一个尺度确定日期和其他读数，可用该尺度的可达性与投影值核对相容性。有限模型中，合法快照的后续响应唯一，当且仅当所有完成对长度至多 `n−2` 的动作词给出相同响应 | WP-S2 多尺度快照、后续与分支日期 | 单项可达仍可能联合不相容。粗快照的合法完成可在同一动作下分歧。`n` 为合法状态数，动作种类有限才保证待检查词的集合有限 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -509,6 +510,10 @@
 ### GCT-T109 快照分叉后的原线独立性
 
 `original_run_noninterference_iff` 在相同原线输入史的比较中，将单步独立性与任意有限时域上的原线结果一致等价。`original_prefix_states_agree` 给出每个前缀的一致性。`original_step_independent_iff_update` 刻画实际原线读数上只依赖原线输入的更新。模型验证从已保存快照启动分支并改变其输入的正例，以及分支先写入状态、到第二步才影响原线的反例。[定理](GCT/Branching/ForkIndependence.lean) · [正例](Examples/SnapshotBranching.lean) · [反馈反例](Examples/SnapshotBranchingBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-S1-SNAPSHOT-FORK.md)
+
+### GCT-T110 带日期快照的合法性与后续响应
+
+`dated_snapshot_attainable_iff_of_anchor` 在指定尺度能确定日期和其他读数时，给出检验快照合法性的精确条件。`unique_response_iff_attainable_and_agreement_through_bound` 将后续唯一性归约为快照可达和有限长度的响应比较。示例中 1750 年档案和依规则生成的 3100 年候选都能用于合法初始化，两个相继的创建事件可以选择递减的分支内日期。[定理](GCT/Branching/SnapshotInitialization.lean) · [日期实例](Examples/DatedSnapshotFork.lean) · [联合可达与粗快照反例](Examples/DatedSnapshotBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-S2-DATED-SNAPSHOT.md)
 
 ## 登记及升级规则
 
