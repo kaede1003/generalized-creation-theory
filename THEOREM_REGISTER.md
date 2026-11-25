@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 114（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T125。基础设施冒烟用例单独记录。[T125 个体记录与有限联合律](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 115（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T126。基础设施冒烟用例单独记录。[T126 联合记录森林判据](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md) · [T125 个体记录与有限联合律](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -129,6 +129,7 @@
 | GCT-T123 | 可数个非空有限离散尺度由满射逐级投影时，各层概率律相邻相容当且仅当在相容序列空间上可唯一实现。闭合法域有全质量当且仅当每层投影有全质量 | WP-C2 多尺度共同初态，推广 T121 的点态快照 | 零质量纤维用合法 Dirac 行；指定非闭域可逐层满足但无全局概率实现。唯一性相对于固定相容空间和全部坐标 | 已验收（本地） |
 | GCT-T124 | 可数有限相容尺度上，局部核对每个指令和细当前状态逐行投影相容时，存在唯一共同可测转移核。固定及混合初态在同一预定指令下的完整轨迹逐层投影到指定局部路径律，并保留时刻零 | WP-C3 多尺度共同转移与完整轨迹，连接 T120、T123 | 初态相容可与单步冲突并存。公开全轨迹可无法辨识隐藏初态，新增读出可在时刻零区分 | 已验收（本地） |
 | GCT-T125 | 若一个有限允许配对支撑能逐边消去度为一的端点，两侧边缘和相同的实权重在每条允许边上相同 | WP-O1 个体记录与联合律，承接 T113、T120 | 仅确定允许边上的权重。四边布尔支撑上可有两侧边缘均相同、联合总变差为一的概率律 | 已验收（本地） |
+| GCT-T126 | 两侧边缘加已测允许配对的原子质量，普遍识别联合律当且仅当未测边的二部图是森林。一条幸存的环给出全已测数据相同、联合总变差为一的两份律 | WP-O2 同步补测与森林判据，推广 T125 | 量化有限允许边上的全部概率律，对固定生成器须另证反例可实现 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -589,6 +590,10 @@
 ### GCT-T125 个体记录对有限联合律的辨识
 
 `eq_weights_of_leafPeelable` 逐次从只出现一次的左或右记录确定对应边的权重，并从两边边缘和消去。概率推论只判断允许边。三边正例和四边对角、非对角概率律证明了具体边界，后者在两人各自公平时同步相等事件分别有概率 1 和 0。[Lean 源码](GCT/Branching/JointRecordIdentifiability.lean) · [算例](Examples/JointRecordIdentifiability.lean) · [独立复验](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md)
+
+### GCT-T126 联合记录的森林判据与必要补测
+
+`leafPeelable_iff_isAcyclic` 以有限边上的最长路径证明森林可逐叶消去。`disjoint_laws_of_cycle` 沿任意简单环归一正、负两组权重。`identifiesJoint_iff_isAcyclic` 给出补测后的精确充要条件。六边环的算例核对只测无关原子仍不充分，补测环上的原子后可恢复。[充要条件](GCT/Branching/JointRecordForest.lean) · [正反例](Examples/JointRecordForest.lean) · [冻结复验](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md)
 
 ## 登记及升级规则
 

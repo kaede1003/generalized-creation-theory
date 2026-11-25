@@ -67,3 +67,5 @@ T119–T121 已通过冻结版本的全库构建、依赖审计和独立验收�
 ## 合一、个体记录与共同生成的辨识
 
 从 `46167df` 启动。数学首包将问题落实到已知允许配对及两侧个体记录。T125 已验收叶消去的充分条件，以及相同个体律下联合总变差为一的布尔反例。接续核对一般森林条件、同步补测及跨时联合轨迹。三部作品的段落与版本记录随研究并行。[研究设计](docs/superpowers/specs/2026-11-25-unity-joint-records-design.md) · [首包证明](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [文本核查](ResearchLogs/2026-11-25-UNITY-SOURCE-REVIEW.md)
+
+T126 已验收未测支持的森林充要条件。仍有环时可构造完全相同的个体与已测配对记录，同时联合律达到最大差异。接续验收指定动作下的跨时轨迹。[森林判据与正反例](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md)
