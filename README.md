@@ -2,7 +2,7 @@
 
 研究一个数学问题：能否用不局限于空间维数或频率、振幅与相位的统一源态，描述一族层级实现、内部时间、因果反馈与分支？“原初能量”是待澄清的物理解释，不是预设存在的已知物理量。
 
-**WP-11 综合核验了 73 项研究主命题。** 共享有限模型覆盖联合读出、生成相容性、延迟控制、守恒和分支合流。最新基准纳入有限回传的分布与期望识别，以及严格钟、逐边加一钟和逐点最小钟的存在条件。历史证明复核仍等待原包。[形式化基础报告](docs/FOUNDATION_REPORT.md) · [定理台账](THEOREM_REGISTER.md)
+**WP-11 已隔离复验至 GCT-T101，覆盖 91 项研究主命题。** 共享有限模型覆盖联合读出、生成相容性、延迟控制、守恒和分支合流。三个历史原包已复编译，保留了历史命题到现有定理的映射。后续验收进度见定理登记册。[形式化基础报告](docs/FOUNDATION_REPORT.md) · [历史证明复验](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md) · [定理登记册](THEOREM_REGISTER.md)
 
 ## 从这里开始
 
@@ -15,7 +15,7 @@
 
 - [研究章程](RESEARCH_CHARTER.md) · [研究路线](ROADMAP.md) · [假说登记](HYPOTHESES.md)
 - [定理台账](THEOREM_REGISTER.md) · [Lean 规范](LEAN_POLICY.md) · [模型使用策略](MODEL_USAGE_POLICY.md)
-- [应用现象目录](docs/APPLICATION_CATALOG.md) · [历史材料待导入清单](docs/LEGACY_IMPORT.md)
+- [应用现象目录](docs/APPLICATION_CATALOG.md) · [历史材料清单](docs/LEGACY_IMPORT.md)
 
 ## 研究结构
 
@@ -27,7 +27,7 @@
 
 ## 仓库结构
 
-- `docs/`：研究规格、长期架构、Codex 接续手册与历史材料待导入清单。
+- `docs/`：研究规格、长期架构、Codex 接续手册与历史材料清单。
 - `GCT/`：正式定义与证明；子目录 README 仅说明研究范围，不代表已有证明。
 - `Examples/`：有明确边界的实例与反例。
 - `ResearchLogs/`：研究断点、审查和交接记录。

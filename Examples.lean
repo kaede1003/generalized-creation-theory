@@ -108,6 +108,8 @@ import Examples.ObservationBayesRisk
 import Examples.ObservationBayesRiskBoundary
 import Examples.ObservationBayesRiskCoarsening
 import Examples.PairedObservationBayesRiskCoarsening
+import Examples.ObservationBayesRiskChannelBoundary
+import Examples.PairedObservationBayesRiskChannel
 import Examples.ObservationOrder
 import Examples.ContinuousFactorization
 import Examples.CommonObservation

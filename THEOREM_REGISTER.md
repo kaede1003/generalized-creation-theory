@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 94（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 95（本地验收）。** 基础设施冒烟用例单独记录。[最近一次隔离复现](ResearchLogs/2026-11-25-WP-11-BASELINE-101.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -108,6 +108,7 @@
 | GCT-T102 | 在同一个独立重复抽样方案下，两个已知有限观测律不同时，存在事件使中点判别的两类误差都可任意小。观测律一致时，任意随机判别的两类错误率之和为一 | WP-A9 有限样本模型判别，新证明 | 事件和阈值由候选观测律给定，独立性要求作用于整条观测。复制同一观测可保持每条边缘分布并让误判固定在 `1/2` | 已验收（本地） |
 | GCT-T103 | 两个已知有限观测律等权时，任意共享随机规则的平均误判率至少为 `(1−TV)/2`。逐条记录选质量较大的候选达到下界，严格比较上的错误选择概率须为零 | WP-A9 固定样本的最优平均误判率，新证明 | 比较完整观测律。平局上的随机化任意。同分布时风险 `1/2`，正支持相离恰对应零最优风险。指定事件的中点规则可有更高风险 | 已验收（本地） |
 | GCT-T104 | 确定性读出粗化保持等权最优平均误判率，当且仅当同一粗读数内没有严格偏向相反模型的两条记录。风险增加量等于各粗读数组中可抵消概率差之和的一半 | WP-A9 最优风险与观测粗化，新证明 | 平局和空组不贡献损失。保留的是给定模型对的最优风险，具体的平局处理仍可能无法经粗读出表达 | 已验收（本地） |
+| GCT-T105 | 两个有限观测律经共享随机通道后，保持等权最优平均误判率，当且仅当没有一个输出能以正概率收到严格偏向相反模型的输入。误判率增加量等于按通道权重计算的逐输出可抵消概率差之和的一半 | WP-A9 最优风险与随机读出，由 T104 推广 | 按声明的有限载体求和。共用通道是关键前提，两模型各用一个通道时风险可能下降 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -488,6 +489,10 @@
 ### GCT-T104 读出粗化何时保持最优判别
 
 `average_decision_error_pushforward` 保证细域计算的粗读出规则和粗域中同一规则的风险一致。`optimal_likelihood_decision_error_pushforward_eq_iff_no_opposite_likelihood` 给出精确等号条件，`optimal_likelihood_decision_error_pushforward_sub_eq_fiber_excess` 算出增加量。[等号条件](GCT/Branching/ObservationBayesRiskCoarsening.lean) · [损失公式](GCT/Branching/ObservationBayesRiskLoss.lean) · [三值正反例](Examples/ObservationBayesRiskCoarsening.lean) · [成对模型](Examples/PairedObservationBayesRiskCoarsening.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-COARSENING.md)
+
+### GCT-T105 共享随机读出何时保持最优判别
+
+`total_variation_mixture_eq_iff_no_opposite_likelihood` 和 `optimal_likelihood_decision_error_mixture_eq_iff_no_opposite_likelihood` 分别给出总变差与最优风险的等号条件。`optimal_likelihood_decision_error_mixture_sub_eq_channel_excess` 给出精确风险增加量。成对读数保留相等标志并添加公平噪声，风险仍为 `1/4`。共同的二值翻转通道把相反点分布的风险从零升到翻转概率。删去共用通道的前提后，相同输入律的风险可从 `1/2` 降到零。[定理](GCT/Branching/ObservationBayesRiskChannel.lean) · [联合律](GCT/Branching/JointObservationLaw.lean) · [成对模型](Examples/PairedObservationBayesRiskChannel.lean) · [反例](Examples/ObservationBayesRiskChannelBoundary.lean) · [复现与范围](ResearchLogs/2026-11-25-WP-A9-OBSERVATION-CHANNEL.md)
 
 ## 登记及升级规则
 

@@ -34,6 +34,8 @@ import GCT.Branching.ObservationDistinguishability
 import GCT.Branching.ObservationBayesRisk
 import GCT.Branching.ObservationBayesRiskCoarsening
 import GCT.Branching.ObservationBayesRiskLoss
+import GCT.Branching.JointObservationLaw
+import GCT.Branching.ObservationBayesRiskChannel
 import GCT.Realization.Relation
 import GCT.Hierarchy.Dynamics
 import GCT.Causality.Coupling
