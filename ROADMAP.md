@@ -53,3 +53,5 @@ T119–T121 已通过冻结版本的全库构建、依赖审计和独立验收�
 ## 条件观测与多尺度共同生成
 
 新一轮从 `7e2165e` 接续。先建立给定背景的条件预测增益判据，再由各尺度的局部概率与规则构造共同初态、可测转移和整条轨迹。全球传统知识调查由专责子代理并行推进，为数学构造提供可复算的见证，也为经验比较登记支持材料、对照和失败边界。[研究设计](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md) · [新一轮工作包](WORK_PACKAGES.md#条件观测与多尺度共同生成) · [全球资料首批记录](ResearchLogs/2026-11-25-GLOBAL-TRADITIONS-EVIDENCE.md)
+
+条件预测增益已完成 T122 的独立验收。共同初态的下一项工作是从各层相容初始概率律构造共同概率，并核对闭合法域上的支持。[条件风险证明及复验](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [共同初态工作包](WORK_PACKAGES.md#wp-c2-多尺度共同初态)

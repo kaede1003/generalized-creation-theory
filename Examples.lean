@@ -104,6 +104,7 @@ import Examples.HiddenRewardIncompatibility
 import Examples.StoppedRewardMomentReplay
 import Examples.StoppedRewardMomentBoundary
 import Examples.Prediction
+import Examples.ConditionalBrier
 import Examples.Ledger
 import Examples.ExpectedInvariant
 import Examples.SecondMomentInvariant

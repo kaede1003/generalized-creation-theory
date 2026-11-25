@@ -307,11 +307,11 @@
 
 ## 条件观测与多尺度共同生成
 
-当前数学首包为 WP-C1，随后依次进入 WP-C2、WP-C3。WP-E1 独立补充公开资料、可复算规则和经验对照。[研究设计与验收范围](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md)
+WP-C1 已验收为 T122。数学续研接续 WP-C2，再进入 WP-C3。WP-E1 独立补充公开资料、可复算规则和经验对照。[研究设计与验收范围](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md)
 
 ### WP-C1 给定背景的条件预测增益
 
-- **研究结论**　有限合成对照已精确复算。遗漏背景可以产生虚假增益，单项读出没有增益也可和正的联合增益并存。一般平方风险等式及零增益判据待 Lean 验收。[既有推导和算例](ResearchLogs/2026-11-25-DIVINATION-OBSERVATION-INQUIRY.md#从符号准确率转向背景之外的预测信息)
+- **研究结论**　有限二元目标的最佳平方概率损失下降量等于后验变动的加权平方和，当且仅当所有正质量格的后验均不变时，增益为零。若读出由背景确定，或其随机输入在给定背景后与目标独立，编码的条件增益均为零。带噪异或的边缘独立仍容许 `1/16` 的联合增益。[T122 证明和复验](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md)
 - **验收**　有限二元目标上证明最优风险下降等于后验平方变化的加权平均。验证零质量格、条件独立和边缘独立的区别，以及预测标签相同而概率评分改善的对照。
 
 ### WP-C2 多尺度共同初态

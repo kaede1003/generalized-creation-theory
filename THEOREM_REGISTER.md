@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 110（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T121。基础设施冒烟用例单独记录。[T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 111（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T122。基础设施冒烟用例单独记录。[T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -125,6 +125,7 @@
 | GCT-T119 | 可数支撑的离散概率转移中，对所有同原线读数起点及匹配原线指令的有限词，完整原线记录同分布，当且仅当对应一步原线读出律相同。可借逐行精确的原线转移复现有限记录 | WP-L1 从 T111 移除有限状态枚举 | 比较预先指定的指令词。仅核对单一快照首步可能遗漏延迟反馈 | 已验收（本地） |
 | GCT-T120 | 固定初态与归一可测历史转移核在自然数时刻构成唯一的完整原线概率测度，投影到任一有限前缀等于该前缀的联合读出律。可测原线完整律相等恰等价于全部有限前缀联合律相等 | WP-L2 无限时间及观测投影 | 使用序列的积可测结构，有限前缀含时间零。逐时刻边缘可能相同而联合律不同。任意正率的几何等待反馈可使一个无限路径事件可完全区分 | 已验收（本地） |
 | GCT-T121 | 紧致合法域中，日期和各层匹配纤维闭合时，带日期的无限尺度快照有共同合法见证，当且仅当任意有限尺度组都有同日期的共同合法见证 | WP-L3 T110 的有限交扩展 | 空尺度组仍需合法日期。离散自然数域中的递增阈值说明非紧致时可逐有限满足、整体无解 | 已验收（本地） |
+| GCT-T122 | 在有限二元结果联合律中，增加指定读出的最佳 Brier 风险下降量等于正质量格后验概率变化的加权平方和，当且仅当这些后验均不变时，增益为零 | WP-C1 条件预测增益 | 确定读出和给定背景条件独立的随机编码均为零增益。边缘独立不能代替条件独立。概率得分改善也可发生在分类最优误判率相同的情形 | 已验收（本地） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -569,6 +570,10 @@
 ### GCT-T121 紧致合法域中的无限尺度快照实现
 
 `dated_snapshot_attainable_iff_finite_on_compact` 把日期纤维与各尺度纤维同时限制到既定紧致合法域。每有限尺度组有共同合法见证，恰等价于完整快照可实现。`dated_snapshot_attainable_iff_finite_on_compact_of_continuous` 在 Hausdorff 值域中由读出的连续性提供闭性。正例用不同长度的布尔前缀，非紧致反例用自然数阈值。[Lean 定理](GCT/Branching/SnapshotCompactness.lean) · [正反例](Examples/SnapshotCompactness.lean) · [独立复验](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md)
+
+### GCT-T122 给定背景的条件预测增益
+
+`gain_eq_sum` 将两种读出下的最佳 Brier 风险之差写成后验变动的加权平方和。`gain_eq_zero_iff` 刻画正质量格上的等号条件。`gain_eq_zero_of_deterministic` 与 `gain_eq_zero_of_conditional_independence` 给出确定读出和随机输入编码的零增益结论。三个有限算例分别核对背景代理、边缘独立的带噪异或及不改变最优分类误判率的置信度改善。零质量格和多对一编码有独立验收。[Lean 定理](GCT/Entropy/ConditionalBrier.lean) · [精确正反例](Examples/ConditionalBrier.lean) · [复验记录](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md)
 
 ## 登记及升级规则
 

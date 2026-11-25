@@ -85,6 +85,7 @@ import GCT.Branching.ProbabilityDecision
 import GCT.Time.BranchClock
 import GCT.Time.BoundedStopping
 import GCT.Entropy.Prediction
+import GCT.Entropy.ConditionalBrier
 import GCT.Energy.Ledger
 import GCT.Energy.BoundedFlux
 import GCT.Energy.BoundedResidual
