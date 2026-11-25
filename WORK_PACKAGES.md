@@ -307,7 +307,7 @@
 
 ## 条件观测与多尺度共同生成
 
-WP-C1 已验收为 T122。数学续研接续 WP-C2，再进入 WP-C3。WP-E1 独立补充公开资料、可复算规则和经验对照。[研究设计与验收范围](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md)
+WP-C1、WP-C2 已分别验收为 T122、T123。数学续研接续 WP-C3。WP-E1 独立补充公开资料、可复算规则和经验对照。[研究设计与验收范围](docs/superpowers/specs/2026-11-25-conditional-observation-and-common-generation-design.md)
 
 ### WP-C1 给定背景的条件预测增益
 
@@ -316,7 +316,7 @@ WP-C1 已验收为 T122。数学续研接续 WP-C2，再进入 WP-C3。WP-E1 独
 
 ### WP-C2 多尺度共同初态
 
-- **研究结论**　T121 已给出紧致合法域的点态快照边界。相容有限尺度概率律能否共同定义合法初始分布，仍待构造和复验。[既有快照结果](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md)
+- **研究结论**　在可数个逐级满射的有限尺度上，初态律的相邻投影相容恰好保证一个唯一的共同初态概率。附加闭合法集的全质量由其逐层投影判定。最终恒假的非闭域可逐层赋予全真前缀质量一，任何该域上的共同概率都无法复现这些边缘。[T123 证明与反例](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md)
 - **验收**　从逐级细化的有限层分布构造精确的全局概率律，核对边缘、合法支持和相容序列空间上的唯一性。以闭合法域正例和指定非闭域失败对照施压。
 
 ### WP-C3 共同可测转移与完整轨迹
