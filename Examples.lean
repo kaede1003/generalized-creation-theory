@@ -79,6 +79,7 @@ import Examples.TwoStageFeedback
 import Examples.MatchedFeedback
 import Examples.AutonomousTrace
 import Examples.MonotoneInputIdentification
+import Examples.IntervalInputIdentification
 import Examples.SharedReunion
 import Examples.ObservationCoupling
 import Examples.JointRecordIdentifiability

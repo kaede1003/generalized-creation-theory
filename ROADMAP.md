@@ -91,3 +91,5 @@ WP-F3 核对了边缘匹配时的联合差异与共同原因、同层实现。�
 ## 实际输入记录与带误差的因果表
 
 从 `641cbff` 接续。先核对公开闭环任务的时序与冥想探针应答窗口，再计划校验实际输入送达和自报告测量。数学包拟将 T132 推广到带区间误差的单调概率表。IBL 单会话与 OpenNeuro 的固定事件数据已初筛，下一轮按各数据可支持的检验推进。[数据初筛](ResearchLogs/2026-11-26-CONTROLLED-TRACE-DATA-RECON.md) · [新一轮工作包](docs/superpowers/plans/2026-11-26-controlled-traces-and-noisy-inputs.md)
+
+本轮验收了逐试次闭环时序、逐会话自报告覆盖和 T134 的单调概率区间。两组可执行复算固定原始档案和证据边界。余下的匹配回放、题目级对应与风洞实测按各自重启条件处理。[闭环时序](ResearchLogs/2026-11-26-WP-N1-IBL-TIMELINE.md) · [自报告](ResearchLogs/2026-11-26-WP-N2-MEDITATION-PROBES.md) · [区间结论](ResearchLogs/2026-11-26-WP-N3-INTERVAL-INPUT-IDENTIFICATION.md)
