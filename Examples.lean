@@ -80,6 +80,7 @@ import Examples.MatchedFeedback
 import Examples.AutonomousTrace
 import Examples.MonotoneInputIdentification
 import Examples.IntervalInputIdentification
+import Examples.JointExclusionBounds
 import Examples.SharedReunion
 import Examples.ObservationCoupling
 import Examples.JointRecordIdentifiability

@@ -56,6 +56,7 @@ import GCT.Causality.MatchedFeedback
 import GCT.Causality.AutonomousTrace
 import GCT.Causality.MonotoneInputIdentification
 import GCT.Causality.IntervalInputIdentification
+import GCT.Causality.JointExclusionBounds
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn

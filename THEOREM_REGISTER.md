@@ -1,6 +1,6 @@
 # 定理登记册
 
-**研究主命题的「已验收」数为 123（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T134。基础设施冒烟用例单独记录。[T134 区间输入表](ResearchLogs/2026-11-26-WP-N3-INTERVAL-INPUT-IDENTIFICATION.md)[T131–T133 收敛报告](docs/GCT_OPERATIONAL_CONVERGENCE.md)[T130 自身回传与独立回放](ResearchLogs/2026-11-26-WP-F3-MATCHED-FEEDBACK.md)[T129 代理与稳健区间](ResearchLogs/2026-11-26-WP-F2-PROXY-AND-ROBUST-INTERVAL.md)[T128 两段反馈锐界](ResearchLogs/2026-11-26-WP-F1-TWO-STAGE-FEEDBACK.md)[T127 跨时联合轨迹](ResearchLogs/2026-11-26-WP-O3-SYNCHRONIZED-TRAJECTORY.md) · [T126 联合记录森林判据](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md) · [T125 个体记录与有限联合律](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
+**研究主命题的「已验收」数为 124（本地验收）。** 数学首版冻结于 107 项，续研加入 T119–T135。基础设施冒烟用例单独记录。[T135 联合排除界](ResearchLogs/2026-11-26-WP-T3-JOINT-EXCLUSION.md) · [T134 区间输入表](ResearchLogs/2026-11-26-WP-N3-INTERVAL-INPUT-IDENTIFICATION.md)[T131–T133 收敛报告](docs/GCT_OPERATIONAL_CONVERGENCE.md)[T130 自身回传与独立回放](ResearchLogs/2026-11-26-WP-F3-MATCHED-FEEDBACK.md)[T129 代理与稳健区间](ResearchLogs/2026-11-26-WP-F2-PROXY-AND-ROBUST-INTERVAL.md)[T128 两段反馈锐界](ResearchLogs/2026-11-26-WP-F1-TWO-STAGE-FEEDBACK.md)[T127 跨时联合轨迹](ResearchLogs/2026-11-26-WP-O3-SYNCHRONIZED-TRAJECTORY.md) · [T126 联合记录森林判据](ResearchLogs/2026-11-26-WP-O2-JOINT-RECORD-FOREST.md) · [T125 个体记录与有限联合律](ResearchLogs/2026-11-25-WP-O1-JOINT-RECORD-IDENTIFIABILITY.md) · [T124 共同转移与完整轨迹](ResearchLogs/2026-11-25-WP-C3-PROJECTIVE-TRAJECTORY.md) · [T123 多尺度共同初态](ResearchLogs/2026-11-25-WP-C2-PROJECTIVE-INITIAL-LAW.md) · [T122 条件预测增益](ResearchLogs/2026-11-25-WP-C1-CONDITIONAL-BRIER.md) · [T121 无限尺度快照](ResearchLogs/2026-11-25-WP-L3-SNAPSHOT-COMPACTNESS.md) · [T120 无限时间轨迹](ResearchLogs/2026-11-25-WP-L2-INFINITE-TRACE.md) · [T119 可数状态轨迹](ResearchLogs/2026-11-25-WP-L1-COUNTABLE-TRACE.md) · [数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [数学首版验收范围](docs/MATHEMATICAL_CORE.md) · [T118 机制对照](ResearchLogs/2026-11-25-WP-P1-MECHANISM-COMPARISON.md) · [T117 共同历史](ResearchLogs/2026-11-25-WP-I3-INTEGRATED-HISTORY.md) · [T116 共同生成](ResearchLogs/2026-11-25-WP-I2-INTEGRATED-GENERATION.md) · [T115 确定性轨迹](ResearchLogs/2026-11-25-WP-I1-DETERMINISTIC-TRACE.md) · [T114 共同转移](ResearchLogs/2026-11-25-WP-U2-CONTROLLED-COUPLING.md) · [T113 共同源态分布](ResearchLogs/2026-11-25-WP-U1-OBSERVATION-COUPLING.md) · [快照与分叉交付](docs/SNAPSHOT_BRANCHING.md) · [T107 基础验收](ResearchLogs/2026-11-25-WP-11-BASELINE-107.md) · [历史声明源码映射](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
 
 | 编号 | 候选命题与数学范围 | 来源线索 | 需要审查的边界 | 当前状态 |
 |---|---|---|---|---|
@@ -138,6 +138,7 @@
 | GCT-T132 | 预序上实测布尔标签单调一致，当且仅当存在相容的单调完整表。逐点上下界以及未测输入的歧义充要条件 | WP-G2，接续 T118、T129 | 方向约束依赖同背景与真实输入排序。空集、矛盾和不可比情形分别验收 | 已验收（本地及冻结复验） |
 | GCT-T133 | 有限合法域中，每对完整状态能被某个共同动作串合流，当且仅当存在一条共同动作串让全体合流 | WP-G3，补足 T023、T035 | 存在合流输入与任意日程必然合流有不同量词。无限域有明确反例 | 已验收（本地及冻结复验） |
 | GCT-T134 | 有限测量的单调概率表相容，当且仅当所有可比较测量的前驱下界不超过后继上界。两个包络可同时达到，单点间隔逐点可达 | WP-N3，推广 T132 | 区间应同时适用，多查询约束须共同核对，描述区间的因果解释另需独立识别 | 已验收（本地及冻结复验） |
+| GCT-T135 | 同一有限试次概率律上的两个请求臂中，互为禁配的中介与输出四格之和至多为一加纯中介例外率。例外以外若输出相同，两臂输出率差的绝对值至多为整个例外率 | 目标 3 的返回环节，连接 T129、T130 | 形式化两条必要不等式和同边缘反例。给定四格的精确最少例外率另由有限匹配证明 | 已验收（本轮局部复验） |
 
 ### GCT-T011 响应商上的恢复判据
 
@@ -634,6 +635,10 @@
 ### GCT-T134 区间误差下单调概率表的相容性
 
 `compatibleIntervalInputTable_exists_iff` 给出前驱下界与后继上界的充要判据。`intervalInputLower_compatible` 和 `intervalInputUpper_compatible` 达到统一包络，`intervalInput_value_exists_iff` 以凸组合实现单点区间内任意值。空观测、不可比较、矛盾测量及数据锚点均有实例。[Lean 源码](GCT/Causality/IntervalInputIdentification.lean) · [输入与复验](ResearchLogs/2026-11-26-WP-N3-INTERVAL-INPUT-IDENTIFICATION.md)
+
+### GCT-T135 联合记录的排除界
+
+`joint_arm_cells_le_one_add_exclusion_violation` 对任意有限试次律核对禁配四格的例外下界。`abs_outlet_gap_le_exceptional` 只要求例外外的输出相同。具名算例的中介及输出边缘相同，必要纯中介例外率分别为零和四分之一。最紧值的匹配证明、独立输入及证据条件记在研究日志。[Lean 界限](GCT/Causality/JointExclusionBounds.lean) · [算例](Examples/JointExclusionBounds.lean) · [复验](ResearchLogs/2026-11-26-WP-T3-JOINT-EXCLUSION.md#数学复验)
 
 ## 登记及升级规则
 
