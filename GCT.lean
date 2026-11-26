@@ -66,6 +66,7 @@ import GCT.Causality.CrossoverCarryover
 import GCT.Causality.TranscriptOverlapBudget
 import GCT.Causality.BinaryHorizonRoot
 import GCT.Causality.BinaryHorizonReadout
+import GCT.Causality.FiniteHistoryRank
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn
