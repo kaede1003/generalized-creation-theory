@@ -17,4 +17,21 @@ theorem first_contrast_sq_eq_detector_mul_second_contrast (x y hideZero hideOne 
   dsimp [readoutAfterTick]
   ring
 
+/-- With a fixed decay, both reported means are affine in the detector intercept,
+the scaled zero-to-one flip and the scaled initial state probability. -/
+theorem mixed_preparation_two_horizon_forms (x y intercept contrast initialOne : ℝ) :
+    let hiddenZero := intercept
+    let hiddenOne := intercept + contrast
+    let firstZero := readoutAfterTick x hiddenZero hiddenOne
+    let firstOne := readoutAfterTick y hiddenOne hiddenZero
+    let secondZero := readoutAfterTick x firstZero firstOne
+    let secondOne := readoutAfterTick y firstOne firstZero
+    let decay := 1 - x - y
+    readoutAfterTick initialOne firstZero firstOne =
+        intercept + contrast * x + decay * (contrast * initialOne) ∧
+      readoutAfterTick initialOne secondZero secondOne =
+        intercept + (1 + decay) * (contrast * x) + decay ^ 2 * (contrast * initialOne) := by
+  dsimp [readoutAfterTick]
+  constructor <;> ring
+
 end GCT.Causality.BinaryHorizonReadout
