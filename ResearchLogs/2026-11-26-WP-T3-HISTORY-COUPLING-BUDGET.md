@@ -20,7 +20,7 @@ B_e=\max_{g,b\ge0}
 
 进一步，若已知两臂输出率 \(\mu_0,\mu_1\)，唯一额外限制是 \(|\mu_1-\mu_0|\le B_e\)。令差 \(\Delta\ge0\)，给每类成本 \(c\) 按比例取差 \(v=\Delta c/B_e\)，例外类型的成本取 1。可用基线 \(\mu_0(1-v)/(1-\Delta)\) 及其加 \(v\) 构造两条件概率。若 \(B_e=0\)，取同一常值响应即可。若 \(\Delta=1\)，用 \(0,1\) 两端。干净类型的两点概率差满足 Lipschitz 条件，可用两条上延伸的最小值并截到 1 来扩展。按联结加权后得到指定两率。
 
-当 \(e=0\)，上式是成本的**最大**运输值。最小运输值只找到了历史边缘允许的最接近配对。若干净响应完全相同，或可核验每臂历史与响应类型独立，则可用单个响应的边缘积分差，进而用最小运输值上界。随机分配本身只平衡分配前潜在总体，实际写入成效可随类型变动。Callaway 的潜在结果论文说明为何随机实验可识别边缘而未识别个体联结。Peyré 与 Cuturi 的运输定义明确最小值选取一个可行联结。这里的最大值来自对未知真实联结给上界。[Callaway 论文，第 10 页式 (2.1)](https://raw.githubusercontent.com/bcallaway11/bcallaway11.github.io/d8ec37b4c48016ce99ca5f4109903e2f74cc55d6/files/DTE/dte1.pdf#page=10) · [Peyré 与 Cuturi，§2.3](https://raw.githubusercontent.com/optimaltransport/optimaltransport.github.io/2fa6db6e6a48ab9bd6676088db00bd7c5c8b4203/pdf/ComputationalOT.pdf#page=16)
+当 \(e=0\)，上式是成本的**最大**运输值。最小运输值只找到了历史边缘允许的最接近配对。若干净响应完全相同，或可核验每臂历史与响应类型独立，则可用单个响应的边缘积分差，进而用最小运输值上界。随机分配本身只平衡分配前潜在总体，实际写入成效可随类型变动。Callaway 的潜在结果论文说明为何随机实验可识别边缘而未识别个体联结。Peyré 与 Cuturi 的运输定义明确最小值选取一个可行联结。这里的最大值来自对未知真实联结给上界。[Callaway 论文，第 10 页式 (2.1)](https://raw.githubusercontent.com/bcallaway11/bcallaway11.github.io/d8ec37b4c48016ce99ca5f4109903e2f74cc55d6/files/DTE/dte1.pdf#page=10) · [Peyré 与 Cuturi，§2.3](https://raw.githubusercontent.com/optimaltransport/optimaltransport.github.io/2fa6db6e6a48ab9bd6676088db00bd7c5c8b4203/pdf/ComputationalOT.pdf#page=19)
 
 ## 两个反例
 
