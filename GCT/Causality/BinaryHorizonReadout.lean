@@ -1,0 +1,20 @@
+import GCT.Causality.BinaryHorizonRoot
+
+namespace GCT.Causality.BinaryHorizonReadout
+
+/-- Expected readout after a binary transition, from the indicated starting state. -/
+noncomputable def readoutAfterTick (flip stayReadout otherReadout : ℝ) : ℝ :=
+  (1 - flip) * stayReadout + flip * otherReadout
+
+/-- Both horizons retain the same calibrated detector, so their signed contrasts
+satisfy a polynomial compatibility condition without division by noisy data. -/
+theorem first_contrast_sq_eq_detector_mul_second_contrast (x y hideZero hideOne : ℝ) :
+    let firstZero := readoutAfterTick x hideZero hideOne
+    let firstOne := readoutAfterTick y hideOne hideZero
+    let secondZero := readoutAfterTick x firstZero firstOne
+    let secondOne := readoutAfterTick y firstOne firstZero
+    (firstOne - firstZero)^2 = (hideOne - hideZero) * (secondOne - secondZero) := by
+  dsimp [readoutAfterTick]
+  ring
+
+end GCT.Causality.BinaryHorizonReadout
