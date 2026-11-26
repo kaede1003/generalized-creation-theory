@@ -68,6 +68,7 @@ import GCT.Causality.CleanTranscriptResponse
 import GCT.Causality.BinaryHorizonRoot
 import GCT.Causality.BinaryHorizonReadout
 import GCT.Causality.FiniteHistoryRank
+import GCT.Causality.AuditedResetOverlap
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn
