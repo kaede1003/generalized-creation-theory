@@ -63,6 +63,7 @@ import GCT.Causality.HistoryCouplingBudget
 import GCT.Causality.HistoryRecordingBudget
 import GCT.Causality.PairedOutcomeNoise
 import GCT.Causality.CrossoverCarryover
+import GCT.Causality.TranscriptOverlapBudget
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn
