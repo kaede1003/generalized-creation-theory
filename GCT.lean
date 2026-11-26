@@ -58,6 +58,7 @@ import GCT.Causality.MonotoneInputIdentification
 import GCT.Causality.IntervalInputIdentification
 import GCT.Causality.JointExclusionBounds
 import GCT.Causality.ThreeArmExclusion
+import GCT.Causality.RefinedMediator
 import GCT.Causality.ProbabilisticFeedback
 import GCT.Causality.BinaryReturn
 import GCT.Causality.FiniteReturn
