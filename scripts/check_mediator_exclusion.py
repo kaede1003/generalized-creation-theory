@@ -22,11 +22,11 @@ def sharp_exception(arms):
     return sharp_exception_intervals((arm, arm) for arm in arms)
 
 
-def probability_row(row):
-    if not isinstance(row, (list, tuple)) or len(row) != 4 or any(
+def probability_row(row, width=4):
+    if not isinstance(row, (list, tuple)) or len(row) != width or any(
         isinstance(mass, bool) for mass in row
     ):
-        raise ValueError("Expected a row of four probabilities.")
+        raise ValueError(f"Expected a row of {width} probabilities.")
     return tuple(Fraction(mass) for mass in row)
 
 
@@ -43,6 +43,37 @@ def sharp_exception_intervals(arms):
     ):
         raise ValueError("Each arm must admit a normalized probability row within its bounds.")
 
+    def capacity(neighborhood):
+        columns = [index for index, cell in enumerate(CELLS) if cell in neighborhood]
+        outside = [index for index, cell in enumerate(CELLS) if cell not in neighborhood]
+        return min(
+            min(sum(hi[index] for index in columns), 1 - sum(lo[index] for index in outside))
+            for lo, hi in bounds
+        )
+
+    return optimize_clean_weights(capacity)
+
+
+def sharp_ambiguous_exception(arms):
+    """Keep known outcomes and each reading's admissible set of mediator labels.
+
+    Supply rows in order 00, 01, 10, 11, ?0, ?1. A question mark allows either
+    mediator label. Every arm entry is a probability, including ambiguous cells.
+    """
+    observations = [probability_row(arm, width=6) for arm in arms]
+    if not observations or any(min(arm) < 0 or sum(arm) != 1 for arm in observations):
+        raise ValueError("Provide normalized nonnegative observation rows for at least one arm.")
+
+    def capacity(neighborhood):
+        columns = [index for index, cell in enumerate(CELLS) if cell in neighborhood]
+        outcomes = {outlet for _, outlet in neighborhood}
+        return min(sum(arm[index] for index in columns) + sum(arm[4 + y] for y in outcomes)
+                   for arm in observations)
+
+    return optimize_clean_weights(capacity)
+
+
+def optimize_clean_weights(capacity):
     # Represent every upper constraint by a coefficient row and its capacity.
     constraints = [((1, 1, 1, 1), Fraction(1))]
     for size in range(1, 4):
@@ -50,13 +81,8 @@ def sharp_exception_intervals(arms):
             neighborhood = frozenset.union(*(RESPONSE_GRAPHS[index] for index in types))
             if len(neighborhood) == len(CELLS):
                 continue  # Already implied by nonnegativity and total mass at most one.
-            columns = [index for index, cell in enumerate(CELLS) if cell in neighborhood]
-            outside = [index for index, cell in enumerate(CELLS) if cell not in neighborhood]
-            capacity = min(
-                min(sum(hi[index] for index in columns), 1 - sum(lo[index] for index in outside))
-                for lo, hi in bounds
-            )
-            constraints.append((tuple(int(index in types) for index in range(4)), capacity))
+            constraints.append((tuple(int(index in types) for index in range(4)),
+                                capacity(neighborhood)))
     for column in range(4):
         constraints.append((tuple(-int(index == column) for index in range(4)), Fraction(0)))
 
@@ -99,8 +125,12 @@ def reject_nonfinite(token):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--intervals", action="store_true",
-                        help="read a pair of lower and upper rows per arm")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--intervals", dest="compute", action="store_const",
+                       const=sharp_exception_intervals, help="read lower and upper rows per arm")
+    modes.add_argument("--ambiguous", dest="compute", action="store_const",
+                       const=sharp_ambiguous_exception, help="read six cells, with ?0 and ?1 last")
+    parser.set_defaults(compute=sharp_exception)
     parser.add_argument("tables", type=argparse.FileType("r"), nargs="?", default=sys.stdin,
                         help="JSON array of four-cell probability rows, or stdin")
     args = parser.parse_args()
@@ -108,8 +138,7 @@ def main():
         arms = json.load(args.tables, parse_float=Fraction, parse_constant=reject_nonfinite)
         if not isinstance(arms, list):
             raise ValueError("Expected a JSON array of arms.")
-        compute = sharp_exception_intervals if args.intervals else sharp_exception
-        error, weights = compute(arms)
+        error, weights = args.compute(arms)
     except (TypeError, ValueError, ZeroDivisionError) as failure:
         parser.error(str(failure))
     print(json.dumps({
