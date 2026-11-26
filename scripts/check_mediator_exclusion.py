@@ -19,11 +19,29 @@ def sharp_exception(arms):
     Supply one normalized row per arm, in (M,Y) order 00, 01, 10, 11.
     The four returned weights index the response functions 00, 01, 10, 11.
     """
-    arms = [tuple(Fraction(mass) for mass in arm) for arm in arms]
-    if not arms or any(
-        len(arm) != 4 or min(arm) < 0 or sum(arm) != 1 for arm in arms
+    return sharp_exception_intervals((arm, arm) for arm in arms)
+
+
+def probability_row(row):
+    if not isinstance(row, (list, tuple)) or len(row) != 4 or any(
+        isinstance(mass, bool) for mass in row
     ):
-        raise ValueError("Provide normalized nonnegative four-cell rows for at least one arm.")
+        raise ValueError("Expected a row of four probabilities.")
+    return tuple(Fraction(mass) for mass in row)
+
+
+def sharp_exception_intervals(arms):
+    """Return the sharp best case over normalized tables within each arm's bounds.
+
+    Each arm supplies a lower and upper row in (M,Y) order 00, 01, 10, 11.
+    """
+    bounds = [(probability_row(lo), probability_row(hi)) for lo, hi in arms]
+    if not bounds or any(
+        not sum(lo) <= 1 <= sum(hi) or
+        any(not 0 <= left <= right <= 1 for left, right in zip(lo, hi))
+        for lo, hi in bounds
+    ):
+        raise ValueError("Each arm must admit a normalized probability row within its bounds.")
 
     # Represent every upper constraint by a coefficient row and its capacity.
     constraints = [((1, 1, 1, 1), Fraction(1))]
@@ -33,7 +51,11 @@ def sharp_exception(arms):
             if len(neighborhood) == len(CELLS):
                 continue  # Already implied by nonnegativity and total mass at most one.
             columns = [index for index, cell in enumerate(CELLS) if cell in neighborhood]
-            capacity = min(sum(arm[index] for index in columns) for arm in arms)
+            outside = [index for index, cell in enumerate(CELLS) if cell not in neighborhood]
+            capacity = min(
+                min(sum(hi[index] for index in columns), 1 - sum(lo[index] for index in outside))
+                for lo, hi in bounds
+            )
             constraints.append((tuple(int(index in types) for index in range(4)), capacity))
     for column in range(4):
         constraints.append((tuple(-int(index == column) for index in range(4)), Fraction(0)))
@@ -77,17 +99,17 @@ def reject_nonfinite(token):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--intervals", action="store_true",
+                        help="read a pair of lower and upper rows per arm")
     parser.add_argument("tables", type=argparse.FileType("r"), nargs="?", default=sys.stdin,
                         help="JSON array of four-cell probability rows, or stdin")
     args = parser.parse_args()
     try:
         arms = json.load(args.tables, parse_float=Fraction, parse_constant=reject_nonfinite)
-        if not isinstance(arms, list) or any(
-            not isinstance(arm, list) or any(isinstance(mass, bool) for mass in arm)
-            for arm in arms
-        ):
-            raise ValueError("Expected a JSON array of arrays of probabilities.")
-        error, weights = sharp_exception(arms)
+        if not isinstance(arms, list):
+            raise ValueError("Expected a JSON array of arms.")
+        compute = sharp_exception_intervals if args.intervals else sharp_exception
+        error, weights = compute(arms)
     except (TypeError, ValueError, ZeroDivisionError) as failure:
         parser.error(str(failure))
     print(json.dumps({
