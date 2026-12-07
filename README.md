@@ -63,3 +63,8 @@ lake env lean --root=/tmp -DwarningAsError=true /tmp/VerifiedIdentAudit.lean
 ## Provenance & Archive
 
 `main` holds the de-shelled mathematical library `VerifiedIdent`, extracted mechanically from the archived GCT v1.0 research phase without domain-specific narrative or private logs. The complete historical archive—all 340 original Lean modules, 189 research logs, the formal closeout report (`docs/FINAL_CLOSEOUT.md`), and the extraction blueprint (`docs/LEAN_SPINOFF_BLUEPRINT.md`)—is permanently preserved on branch **`archive/gct-v1`** and tag **`v1.0-gct-archive`**.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE) (matching Lean 4 and Mathlib 4).
+
