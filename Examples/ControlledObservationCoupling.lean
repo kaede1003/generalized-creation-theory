@@ -1,9 +1,9 @@
-import GCT.Branching.ControlledObservationCoupling
-import GCT.Causality.BinaryReturn
+import VerifiedIdent.Branching.ControlledObservationCoupling
+import VerifiedIdent.Causality.BinaryReturn
 
-namespace GCT.Examples.ControlledObservationCoupling
+namespace VerifiedIdent.Examples.ControlledObservationCoupling
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev LeftState := Bool × Bool
@@ -76,4 +76,4 @@ theorem no_controlled_coupling_for_conflicting_next_rows :
   rw [incompatible_next_laws_from_shared_start.1, incompatible_next_laws_from_shared_start.2] at same
   norm_num at same
 
-end GCT.Examples.ControlledObservationCoupling
+end VerifiedIdent.Examples.ControlledObservationCoupling

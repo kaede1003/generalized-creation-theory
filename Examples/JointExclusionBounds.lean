@@ -1,10 +1,10 @@
-import GCT.Causality.JointExclusionBounds
+import VerifiedIdent.Causality.JointExclusionBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
-namespace GCT.Examples.JointExclusionBounds
+namespace VerifiedIdent.Examples.JointExclusionBounds
 
-open GCT.Entropy GCT.Causality.JointExclusionBounds
+open VerifiedIdent.Entropy VerifiedIdent.Causality.JointExclusionBounds
 open scoped BigOperators
 
 abbrev Trial := Bool × Bool
@@ -56,4 +56,4 @@ theorem quarter_necessary {T : Type*} {trials : Finset T}
   rw [cell₀, cell₁] at bound
   linarith
 
-end GCT.Examples.JointExclusionBounds
+end VerifiedIdent.Examples.JointExclusionBounds

@@ -1,6 +1,6 @@
-import GCT.Hierarchy.FiniteHorizon
+import VerifiedIdent.Hierarchy.FiniteHorizon
 
-namespace GCT.Examples.FiniteHorizon
+namespace VerifiedIdent.Examples.FiniteHorizon
 
 noncomputable def chain (delay : Nat) : SourceModel (Fin (delay + 2)) Unit Bool where
   admissible := fun _ => True
@@ -45,4 +45,4 @@ theorem state_bound_is_sharp (delay : Nat) :
   · have reachesOne : delay + 1 - delay = 1 := by omega
     simp [chain_response, dead, waiting, reachesOne]
 
-end GCT.Examples.FiniteHorizon
+end VerifiedIdent.Examples.FiniteHorizon

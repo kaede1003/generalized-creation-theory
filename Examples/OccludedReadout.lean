@@ -1,4 +1,4 @@
-namespace GCT.Examples.OccludedReadout
+namespace VerifiedIdent.Examples.OccludedReadout
 
 abbrev Scene := Bool × Bool
 
@@ -56,4 +56,4 @@ theorem flipped_reference_reverses_target (bias : Bool) (scene : Scene) :
   rcases scene with ⟨visible, hidden⟩
   cases bias <;> cases visible <;> cases hidden <;> rfl
 
-end GCT.Examples.OccludedReadout
+end VerifiedIdent.Examples.OccludedReadout

@@ -1,8 +1,8 @@
-import GCT.Branching.SnapshotCompactness
+import VerifiedIdent.Branching.SnapshotCompactness
 
-namespace GCT.Examples.SnapshotCompactness
+namespace VerifiedIdent.Examples.SnapshotCompactness
 
-open GCT.Branching
+open VerifiedIdent.Branching
 
 abbrev BitSource := Bool × (ℕ → Bool)
 
@@ -64,4 +64,4 @@ theorem natural_threshold_snapshot_finite_boundary :
     have next := readings (state + 1)
     simp [thresholdView, thresholdSnapshot, Nat.not_succ_le_self] at next
 
-end GCT.Examples.SnapshotCompactness
+end VerifiedIdent.Examples.SnapshotCompactness

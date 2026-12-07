@@ -1,8 +1,8 @@
-import GCT.Hierarchy.RelationalDecision
+import VerifiedIdent.Hierarchy.RelationalDecision
 
-namespace GCT.Examples.RelationalDecision
+namespace VerifiedIdent.Examples.RelationalDecision
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 abbrev State := Bool × Bool
 
@@ -56,4 +56,4 @@ theorem missing_live_destinations_hide_deadlock :
 theorem missing_action_hides_deadlock :
     checkBranchingEquivalence [] states edge observe (false, false) (true, false) = true := rfl
 
-end GCT.Examples.RelationalDecision
+end VerifiedIdent.Examples.RelationalDecision

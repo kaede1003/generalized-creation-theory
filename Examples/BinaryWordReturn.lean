@@ -1,8 +1,8 @@
-import GCT.Causality.BinaryWordReturn
+import VerifiedIdent.Causality.BinaryWordReturn
 
-namespace GCT.Examples.BinaryWordReturn
+namespace VerifiedIdent.Examples.BinaryWordReturn
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Fin 4
@@ -59,4 +59,4 @@ theorem three_read_laws_differ :
   rw [third_moments_differ.1, third_moments_differ.2] at third
   norm_num at third
 
-end GCT.Examples.BinaryWordReturn
+end VerifiedIdent.Examples.BinaryWordReturn

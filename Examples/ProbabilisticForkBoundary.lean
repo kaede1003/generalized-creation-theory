@@ -1,8 +1,8 @@
-import GCT.Branching.ProbabilisticProjection
+import VerifiedIdent.Branching.ProbabilisticProjection
 
-namespace GCT.Examples.ProbabilisticForkBoundary
+namespace VerifiedIdent.Examples.ProbabilisticForkBoundary
 
-open GCT.Branching GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Entropy
 
 abbrev State := Bool × Bool
 abbrev Command := Unit × Bool
@@ -66,4 +66,4 @@ theorem reachable_equal_original_states_have_different_next_probabilities :
   rw [next_original_probability, next_original_probability]
   norm_num [feedbackTransition, originalTrueWeight, originalReadout]
 
-end GCT.Examples.ProbabilisticForkBoundary
+end VerifiedIdent.Examples.ProbabilisticForkBoundary

@@ -1,8 +1,8 @@
-import GCT.Causality.MatchedFeedback
+import VerifiedIdent.Causality.MatchedFeedback
 
-namespace GCT.Examples.MatchedFeedback
+namespace VerifiedIdent.Examples.MatchedFeedback
 
-open GCT.Branching GCT.Causality GCT.Causality.MatchedFeedback GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Causality.MatchedFeedback VerifiedIdent.Entropy
 open MeasureTheory
 open scoped BigOperators
 
@@ -81,4 +81,4 @@ theorem fair_same_layer_comparison :
   · rw [same_layer_joint_eq_controlled]
     rfl
 
-end GCT.Examples.MatchedFeedback
+end VerifiedIdent.Examples.MatchedFeedback

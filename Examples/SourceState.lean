@@ -1,6 +1,6 @@
-import GCT.SourceState.Basic
+import VerifiedIdent.SourceState.Basic
 
-namespace GCT.Examples.SourceState
+namespace VerifiedIdent.Examples.SourceState
 
 noncomputable def model : SourceModel (Bool × Bool) Bool Bool where
   admissible := fun state => state.2 = true
@@ -41,4 +41,4 @@ theorem blind_has_no_observable_transition :
   intro ⟨_, _, _, different⟩
   exact different rfl
 
-end GCT.Examples.SourceState
+end VerifiedIdent.Examples.SourceState

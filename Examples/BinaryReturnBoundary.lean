@@ -1,8 +1,8 @@
-import GCT.Causality.BinaryReturn
+import VerifiedIdent.Causality.BinaryReturn
 
-namespace GCT.Examples.BinaryReturnBoundary
+namespace VerifiedIdent.Examples.BinaryReturnBoundary
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 noncomputable def quarterLaw : BinaryLaw := binaryDistribution (1 / 4) (by norm_num) (by norm_num)
@@ -67,4 +67,4 @@ theorem same_prior_returns_differ_under_changed_channel :
   rw [first, second] at equal
   norm_num at equal
 
-end GCT.Examples.BinaryReturnBoundary
+end VerifiedIdent.Examples.BinaryReturnBoundary

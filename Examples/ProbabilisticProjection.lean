@@ -1,8 +1,8 @@
-import GCT.Branching.ProbabilisticProjection
+import VerifiedIdent.Branching.ProbabilisticProjection
 
-namespace GCT.Examples.ProbabilisticProjection
+namespace VerifiedIdent.Examples.ProbabilisticProjection
 
-open GCT.Branching GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Bool × Bool
@@ -127,4 +127,4 @@ theorem one_step_agreement_for_one_pair_can_fail_later :
     norm_num [traceProbability, delayedStep, retainHidden, delayedTrueWeight, observe, all_states,
       Finset.filter_insert, Finset.filter_singleton, Finset.sum_insert]
 
-end GCT.Examples.ProbabilisticProjection
+end VerifiedIdent.Examples.ProbabilisticProjection

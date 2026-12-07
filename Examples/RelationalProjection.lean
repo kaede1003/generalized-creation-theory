@@ -1,9 +1,9 @@
-import GCT.Hierarchy.Relational
+import VerifiedIdent.Hierarchy.Relational
 
-namespace GCT.Examples.RelationalProjection
+namespace VerifiedIdent.Examples.RelationalProjection
 
-open GCT.Hierarchy
-open GCT.Generator.Relational
+open VerifiedIdent.Hierarchy
+open VerifiedIdent.Generator.Relational
 
 def disjointEdges (label : Bool) (start finish : Fin 4) : Prop :=
   if label then start = 2 ∧ finish = 3 else start = 0 ∧ finish = 1
@@ -38,4 +38,4 @@ example (actions : List Unit) (start : Bool × Bool) (reading : Bool) :
       ∃ finish, Reaches flipVisible actions start finish ∧ finish.1 = reading :=
   projected_reaches_iff flipVisible Prod.fst flip_has_stable_successor_readings actions start reading
 
-end GCT.Examples.RelationalProjection
+end VerifiedIdent.Examples.RelationalProjection

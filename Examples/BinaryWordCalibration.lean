@@ -1,10 +1,10 @@
-import GCT.Causality.BinaryWordLaw
-import GCT.Causality.ProbabilisticFeedback
-import GCT.Entropy.TotalVariationOverlap
+import VerifiedIdent.Causality.BinaryWordLaw
+import VerifiedIdent.Causality.ProbabilisticFeedback
+import VerifiedIdent.Entropy.TotalVariationOverlap
 
-namespace GCT.Examples.BinaryWordCalibration
+namespace VerifiedIdent.Examples.BinaryWordCalibration
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 noncomputable def oneStatePrior : Distribution (Finset.univ : Finset Unit) := pointDistribution ()
@@ -59,4 +59,4 @@ theorem quarter_error_two_read_tv :
   rw [quiet_to_noisy_word_tv]
   norm_num
 
-end GCT.Examples.BinaryWordCalibration
+end VerifiedIdent.Examples.BinaryWordCalibration

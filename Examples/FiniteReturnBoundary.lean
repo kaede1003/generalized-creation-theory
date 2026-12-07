@@ -1,10 +1,10 @@
-import GCT.Causality.BinaryReturn
-import GCT.Causality.FiniteReturn
-import GCT.Causality.ProbabilisticFeedback
+import VerifiedIdent.Causality.BinaryReturn
+import VerifiedIdent.Causality.FiniteReturn
+import VerifiedIdent.Causality.ProbabilisticFeedback
 
-namespace GCT.Examples.FiniteReturnBoundary
+namespace VerifiedIdent.Examples.FiniteReturnBoundary
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 private theorem state_value_le_two (state : Fin 3) : (state.val : ℝ) ≤ 2 := by
@@ -69,4 +69,4 @@ theorem signed_variation_annihilated (outcome : Bool) :
   cases outcome <;>
     norm_num [finiteChannelEffect, signedVariation, channel, binaryDistribution, Fin.sum_univ_three, Fin.coe_ofNat_eq_mod]
 
-end GCT.Examples.FiniteReturnBoundary
+end VerifiedIdent.Examples.FiniteReturnBoundary

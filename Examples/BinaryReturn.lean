@@ -1,8 +1,8 @@
-import GCT.Causality.BinaryReturn
+import VerifiedIdent.Causality.BinaryReturn
 
-namespace GCT.Examples.BinaryReturn
+namespace VerifiedIdent.Examples.BinaryReturn
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 
 noncomputable def quarterLaw : BinaryLaw := binaryDistribution (1 / 4) (by norm_num) (by norm_num)
 
@@ -47,4 +47,4 @@ theorem noisy_return_halves_probability_gap (first second : BinaryLaw) :
     (1 / 4 + (3 / 4 - 1 / 4) * first.mass true) = (1 / 2) * (second.mass true - first.mass true)
   ring
 
-end GCT.Examples.BinaryReturn
+end VerifiedIdent.Examples.BinaryReturn

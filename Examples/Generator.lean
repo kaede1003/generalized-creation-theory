@@ -1,7 +1,7 @@
 import Examples.SourceState
-import GCT.Generator.Basic
+import VerifiedIdent.Generator.Basic
 
-namespace GCT.Examples.Generator
+namespace VerifiedIdent.Examples.Generator
 
 noncomputable def model : SourceModel (Bool × Bool) Bool Bool :=
   { SourceState.model with
@@ -39,4 +39,4 @@ theorem reset_collision :
   have impossible : false = true := congrArg model.observe equal
   cases impossible
 
-end GCT.Examples.Generator
+end VerifiedIdent.Examples.Generator

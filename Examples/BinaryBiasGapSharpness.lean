@@ -1,12 +1,12 @@
-import GCT.Causality.BinaryBiasClasses
-import GCT.Entropy.Expectation
-import GCT.Entropy.TotalVariation
+import VerifiedIdent.Causality.BinaryBiasClasses
+import VerifiedIdent.Entropy.Expectation
+import VerifiedIdent.Entropy.TotalVariation
 import Examples.FiniteReturnBoundary
 
-namespace GCT.Examples.BinaryBiasGapSharpness
+namespace VerifiedIdent.Examples.BinaryBiasGapSharpness
 
-open GCT.Causality GCT.Entropy
-open GCT.Examples.FiniteReturnBoundary (endpointPrior middlePrior)
+open VerifiedIdent.Causality VerifiedIdent.Entropy
+open VerifiedIdent.Examples.FiniteReturnBoundary (endpointPrior middlePrior)
 open scoped BigOperators
 
 noncomputable def channel (gap : ℝ) (positive : 0 < gap) (inside : gap ≤ 1 / 2) (state : Fin 3) : BinaryLaw :=
@@ -108,4 +108,4 @@ theorem quarter_gap_ratio :
   rw [quarter_gap_total_variation, quarterChannel, endpoint_class_error_eq_half]
   norm_num
 
-end GCT.Examples.BinaryBiasGapSharpness
+end VerifiedIdent.Examples.BinaryBiasGapSharpness

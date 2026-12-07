@@ -1,11 +1,11 @@
-import GCT.Entropy.ConditionalBrier
-import GCT.Branching.ObservationLaw
+import VerifiedIdent.Entropy.ConditionalBrier
+import VerifiedIdent.Branching.ObservationLaw
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace GCT.Examples.ConditionalBrier
+namespace VerifiedIdent.Examples.ConditionalBrier
 
-open GCT.Branching GCT.Entropy.ConditionalBrier
+open VerifiedIdent.Branching VerifiedIdent.Entropy.ConditionalBrier
 open scoped BigOperators
 
 private noncomputable def targetMass (probability : ℝ) (target : Bool) : ℝ :=
@@ -162,4 +162,4 @@ theorem independent_input_can_be_recoded_without_gain :
     norm_num [contextPositiveMass, contextMass, positiveMass, cellMass, proxyLaw, withPosterior,
       proxyWeight, proxyProbability, targetMass, Fintype.sum_bool]
 
-end GCT.Examples.ConditionalBrier
+end VerifiedIdent.Examples.ConditionalBrier

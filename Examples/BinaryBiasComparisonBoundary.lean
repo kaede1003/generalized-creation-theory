@@ -1,8 +1,8 @@
-import GCT.Causality.CommonBinaryBias
+import VerifiedIdent.Causality.CommonBinaryBias
 
-namespace GCT.Examples.BinaryBiasComparisonBoundary
+namespace VerifiedIdent.Examples.BinaryBiasComparisonBoundary
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 
 noncomputable def leftChannel (state : Bool) : BinaryLaw :=
   if state then binaryDistribution (5 / 8) (by norm_num) (by norm_num)
@@ -87,4 +87,4 @@ theorem common_bias_priors_differ : leftCommonPrior ≠ rightCommonPrior := by
   simp only [common_priors_at_first_bias.1, common_priors_at_first_bias.2] at sameMass
   norm_num at sameMass
 
-end GCT.Examples.BinaryBiasComparisonBoundary
+end VerifiedIdent.Examples.BinaryBiasComparisonBoundary

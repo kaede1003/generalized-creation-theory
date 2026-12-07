@@ -1,9 +1,9 @@
-import GCT.Branching.FluxProbabilityRefinement
-import GCT.Branching.ProbabilityRefinement
+import VerifiedIdent.Branching.FluxProbabilityRefinement
+import VerifiedIdent.Branching.ProbabilityRefinement
 
-namespace GCT.Examples.FluxProbabilityRefinement
+namespace VerifiedIdent.Examples.FluxProbabilityRefinement
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Fin 3
@@ -98,4 +98,4 @@ theorem countdown_round_bound_is_sharp :
   rw [countdown_class_bound]
   exact ⟨rfl, countdown_agrees_after_one_round, countdown_splits_after_two_rounds⟩
 
-end GCT.Examples.FluxProbabilityRefinement
+end VerifiedIdent.Examples.FluxProbabilityRefinement

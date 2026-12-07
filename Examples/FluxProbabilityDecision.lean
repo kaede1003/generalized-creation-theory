@@ -1,17 +1,17 @@
-import GCT.Branching.FluxProbabilityDecision
-import GCT.Branching.ProbabilityDecision
+import VerifiedIdent.Branching.FluxProbabilityDecision
+import VerifiedIdent.Branching.ProbabilityDecision
 import Examples.FluxProbabilityRefinement
 
-namespace GCT.Examples.FluxProbabilityDecision
+namespace VerifiedIdent.Examples.FluxProbabilityDecision
 
-open GCT.Branching GCT.Causality
-open GCT.Examples.FluxProbabilityRefinement (countdown edgeFlux previous)
+open VerifiedIdent.Branching VerifiedIdent.Causality
+open VerifiedIdent.Examples.FluxProbabilityRefinement (countdown edgeFlux previous)
 open scoped BigOperators
 
 def countdownWeights (_ : Fin 1) (start finish : Fin 3) : ℚ :=
   if finish.val = start.val - 1 then Rat.divInt 1 1 else Rat.divInt 0 1
 
-def countdownObserve : Fin 3 → Unit := GCT.Examples.FluxProbabilityRefinement.observe
+def countdownObserve : Fin 3 → Unit := VerifiedIdent.Examples.FluxProbabilityRefinement.observe
 
 def countdownFlux (_ : Fin 1) (start finish : Fin 3) : Nat := edgeFlux () start finish
 
@@ -84,4 +84,4 @@ theorem nearby_joint_true_one_probabilities :
 #guard !(checkFluxProbabilityEquivalence nearbyWeights nearbyObserve nearbyFlux 0 1)
 #guard checkFluxProbabilityEquivalence nearbyWeights nearbyObserve nearbyFlux 2 3
 
-end GCT.Examples.FluxProbabilityDecision
+end VerifiedIdent.Examples.FluxProbabilityDecision

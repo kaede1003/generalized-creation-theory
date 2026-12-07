@@ -1,9 +1,9 @@
-import GCT.Hierarchy.ResponseRefinement
+import VerifiedIdent.Hierarchy.ResponseRefinement
 import Mathlib.Data.Fintype.Prod
 
-namespace GCT.Examples.ResponseRefinement
+namespace VerifiedIdent.Examples.ResponseRefinement
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 noncomputable def countdown (limit : Nat) : SourceModel (Fin (limit + 1) × Bool) Unit Bool where
   admissible := fun _ => True
@@ -75,4 +75,4 @@ theorem full_response_can_hide_counter :
   funext actions
   simp [countdown_response, countdownStart]
 
-end GCT.Examples.ResponseRefinement
+end VerifiedIdent.Examples.ResponseRefinement

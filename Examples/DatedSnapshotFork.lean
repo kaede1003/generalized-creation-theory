@@ -1,8 +1,8 @@
-import GCT.Branching.SnapshotInitialization
+import VerifiedIdent.Branching.SnapshotInitialization
 
-namespace GCT.Examples.DatedSnapshotFork
+namespace VerifiedIdent.Examples.DatedSnapshotFork
 
-open GCT.Branching (datedSnapshot)
+open VerifiedIdent.Branching (datedSnapshot)
 
 private noncomputable def advance (stage : Fin 3) : Fin 3 :=
   if stage = 0 then 1 else 2
@@ -89,4 +89,4 @@ theorem creation_order_reverses_local_date_order :
   change (1 : Nat) < 2 ∧ (1750 : Nat) < 3100
   decide
 
-end GCT.Examples.DatedSnapshotFork
+end VerifiedIdent.Examples.DatedSnapshotFork

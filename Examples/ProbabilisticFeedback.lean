@@ -1,8 +1,8 @@
-import GCT.Causality.ProbabilisticFeedback
+import VerifiedIdent.Causality.ProbabilisticFeedback
 
-namespace GCT.Examples.ProbabilisticFeedback
+namespace VerifiedIdent.Examples.ProbabilisticFeedback
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Bool × Bool
@@ -103,4 +103,4 @@ theorem public_feedback_can_exclude_forced_trace (hidden : Bool) :
     simp [traceCons, traceNil, observe, step]
   · norm_num [feedback_cons_of_step, feedback_nil, publicPolicy, fairCommand, observe, step]
 
-end GCT.Examples.ProbabilisticFeedback
+end VerifiedIdent.Examples.ProbabilisticFeedback

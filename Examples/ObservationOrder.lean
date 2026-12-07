@@ -1,8 +1,8 @@
-import GCT.Hierarchy.ObservationOrder
+import VerifiedIdent.Hierarchy.ObservationOrder
 
-namespace GCT.Examples.ObservationOrder
+namespace VerifiedIdent.Examples.ObservationOrder
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 abbrev State := Bool × Nat
 
@@ -55,4 +55,4 @@ theorem empty_source_refines_without_total_extension :
   rintro ⟨drop, _⟩
   exact (drop ()).elim
 
-end GCT.Examples.ObservationOrder
+end VerifiedIdent.Examples.ObservationOrder

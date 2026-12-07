@@ -1,8 +1,8 @@
-import GCT.Branching.StoppedFluxProjection
+import VerifiedIdent.Branching.StoppedFluxProjection
 
-namespace GCT.Examples.StoppedFluxProjection
+namespace VerifiedIdent.Examples.StoppedFluxProjection
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Bool × Bool
@@ -76,4 +76,4 @@ theorem hidden_flux_joint_atom_distinguishes_same_readout :
   simp only [stopped_readout_flux_probability_one_action]
   norm_num [coin_reading, observe, hiddenFlux]
 
-end GCT.Examples.StoppedFluxProjection
+end VerifiedIdent.Examples.StoppedFluxProjection

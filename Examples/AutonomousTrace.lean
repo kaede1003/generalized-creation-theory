@@ -1,9 +1,9 @@
-import GCT.Causality.AutonomousTrace
+import VerifiedIdent.Causality.AutonomousTrace
 import Mathlib.Tactic.FinCases
 
-namespace GCT.Examples.AutonomousTrace
+namespace VerifiedIdent.Examples.AutonomousTrace
 
-open GCT.Causality
+open VerifiedIdent.Causality
 
 def alternatingTrace : Unit → ℕ → Bool
   | _, 0 => false
@@ -87,4 +87,4 @@ theorem different_scenarios_require_different_starts {State : Type*}
   have same := traces_eq_of_same_start model realizes sameStart
   exact Bool.false_ne_true (congrFun same 0)
 
-end GCT.Examples.AutonomousTrace
+end VerifiedIdent.Examples.AutonomousTrace

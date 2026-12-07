@@ -1,7 +1,7 @@
-import GCT.Branching.SharedReunion
+import VerifiedIdent.Branching.SharedReunion
 import Mathlib.Tactic.FinCases
 
-namespace GCT.Examples.SharedReunion
+namespace VerifiedIdent.Examples.SharedReunion
 
 noncomputable def threeStates : SourceModel (Fin 3) Bool (Fin 3) where
   admissible := fun _ => True
@@ -50,4 +50,4 @@ theorem no_infinite_shared_merge :
   change 0 - word.length = word.length + 1 - word.length at h
   omega
 
-end GCT.Examples.SharedReunion
+end VerifiedIdent.Examples.SharedReunion

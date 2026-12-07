@@ -1,10 +1,10 @@
-import GCT.Causality.BinaryReturn
-import GCT.Causality.ProbabilisticFeedback
-import GCT.Entropy.Expectation
+import VerifiedIdent.Causality.BinaryReturn
+import VerifiedIdent.Causality.ProbabilisticFeedback
+import VerifiedIdent.Entropy.Expectation
 
-namespace GCT.Examples.BinaryMomentStabilityBoundary
+namespace VerifiedIdent.Examples.BinaryMomentStabilityBoundary
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 
 private theorem expectation_at_point (state : Bool) (quantity : Bool → ℝ) :
     expectation (pointDistribution state) quantity = quantity state := by
@@ -71,4 +71,4 @@ theorem no_channel_independent_moment_inverse_constant :
     linarith
   exact (not_le_of_gt smaller) claimed
 
-end GCT.Examples.BinaryMomentStabilityBoundary
+end VerifiedIdent.Examples.BinaryMomentStabilityBoundary

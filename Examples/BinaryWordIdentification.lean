@@ -1,10 +1,10 @@
-import GCT.Causality.BinaryWordIdentification
+import VerifiedIdent.Causality.BinaryWordIdentification
 import Examples.BinaryWordReturn
 
-namespace GCT.Examples.BinaryWordIdentification
+namespace VerifiedIdent.Examples.BinaryWordIdentification
 
-open GCT.Causality GCT.Entropy
-open GCT.Examples.BinaryWordReturn (Prior agree_for_up_to_two_reads channel firstPrior secondPrior)
+open VerifiedIdent.Causality VerifiedIdent.Entropy
+open VerifiedIdent.Examples.BinaryWordReturn (Prior agree_for_up_to_two_reads channel firstPrior secondPrior)
 
 theorem channel_biases_injective : Function.Injective (fun state => (channel state).mass true) := by
   intro first second equal
@@ -42,4 +42,4 @@ theorem singleton_identified_without_reads (singletonChannel : Unit → BinaryLa
     exact Subsingleton.elim first second
   · simp
 
-end GCT.Examples.BinaryWordIdentification
+end VerifiedIdent.Examples.BinaryWordIdentification

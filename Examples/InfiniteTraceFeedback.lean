@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Measure.Dirac
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-namespace GCT.Examples.InfiniteTraceFeedback
+namespace VerifiedIdent.Examples.InfiniteTraceFeedback
 
 open MeasureTheory ProbabilityTheory Set
 
@@ -73,4 +73,4 @@ theorem feedback_ever_alarm {rate : ℝ} (positive : 0 < rate) (atMostOne : rate
     rw [feedbackLaw, Measure.map_apply measurable_alarm_path measurable, preimage]
     exact (isProbabilityMeasureGeometric positive atMostOne).measure_univ
 
-end GCT.Examples.InfiniteTraceFeedback
+end VerifiedIdent.Examples.InfiniteTraceFeedback

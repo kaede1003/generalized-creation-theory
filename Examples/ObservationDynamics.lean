@@ -1,10 +1,10 @@
-import GCT.Hierarchy.ObservationDynamics
+import VerifiedIdent.Hierarchy.ObservationDynamics
 import Examples.CommonObservation
 
-namespace GCT.Examples.ObservationDynamics
+namespace VerifiedIdent.Examples.ObservationDynamics
 
-open GCT.Hierarchy
-open GCT.Examples.CommonObservation (TaggedState taggedObservation)
+open VerifiedIdent.Hierarchy
+open VerifiedIdent.Examples.CommonObservation (TaggedState taggedObservation)
 
 abbrev State := Bool × Bool × Bool
 
@@ -65,4 +65,4 @@ theorem tag_successors_can_be_matched_jointly : SameSuccessorReadings flipTagSte
   have tags : next.1 = candidate.1 := congrArg (Prod.fst : Bool × Bool → Bool) agrees
   exact ⟨candidate, tags.symm.trans moves, rfl⟩
 
-end GCT.Examples.ObservationDynamics
+end VerifiedIdent.Examples.ObservationDynamics

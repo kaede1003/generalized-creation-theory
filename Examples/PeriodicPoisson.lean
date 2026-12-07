@@ -2,7 +2,7 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-namespace GCT.Examples.PeriodicPoisson
+namespace VerifiedIdent.Examples.PeriodicPoisson
 
 abbrev Profile := ℚ × ℚ × ℚ
 
@@ -129,4 +129,4 @@ theorem nonzero_total_source_impossible :
   have balanced := (solvable_iff_zero_total (1, 0, 0)).mp solvable
   norm_num [total] at balanced
 
-end GCT.Examples.PeriodicPoisson
+end VerifiedIdent.Examples.PeriodicPoisson

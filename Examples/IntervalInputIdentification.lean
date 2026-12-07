@@ -1,9 +1,9 @@
-import GCT.Causality.IntervalInputIdentification
+import VerifiedIdent.Causality.IntervalInputIdentification
 import Mathlib.Tactic.NormNum
 
-namespace GCT.Examples.IntervalInputIdentification
+namespace VerifiedIdent.Examples.IntervalInputIdentification
 
-open GCT.Causality.IntervalInputIdentification
+open VerifiedIdent.Causality.IntervalInputIdentification
 
 private noncomputable def anchors : Finset ℕ := {10, 20}
 
@@ -91,4 +91,4 @@ theorem exact_true_measurement_forces_its_successor (table : ℕ → ℝ)
   have measured := (compatible.2.2 1 (by simp)).1
   exact (compatible.2.1 2).2.antisymm (measured.trans (compatible.1 (by decide : 1 ≤ 2)))
 
-end GCT.Examples.IntervalInputIdentification
+end VerifiedIdent.Examples.IntervalInputIdentification

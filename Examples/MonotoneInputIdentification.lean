@@ -1,9 +1,9 @@
-import GCT.Causality.MonotoneInputIdentification
+import VerifiedIdent.Causality.MonotoneInputIdentification
 import Mathlib.Data.Nat.Basic
 
-namespace GCT.Examples.MonotoneInputIdentification
+namespace VerifiedIdent.Examples.MonotoneInputIdentification
 
-open GCT.Causality.MonotoneInputIdentification
+open VerifiedIdent.Causality.MonotoneInputIdentification
 
 def responds (_state actualInput : Bool) : Bool := actualInput
 
@@ -43,4 +43,4 @@ theorem without_monotonicity_input_two_can_be_false :
   have ha : a.val = 1 := a.property
   simp [measuredTrue, ha]
 
-end GCT.Examples.MonotoneInputIdentification
+end VerifiedIdent.Examples.MonotoneInputIdentification

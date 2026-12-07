@@ -1,6 +1,6 @@
-import GCT.Generator.Basic
+import VerifiedIdent.Generator.Basic
 
-namespace GCT.Examples.SnapshotBranchingBoundary
+namespace VerifiedIdent.Examples.SnapshotBranchingBoundary
 
 abbrev Command := Bool × Bool
 
@@ -39,4 +39,4 @@ theorem no_compatible_original_update :
     compatible (false, false) (model.act (false, true) copiedSnapshot)
   exact (by decide : false ≠ true) (first.symm.trans second)
 
-end GCT.Examples.SnapshotBranchingBoundary
+end VerifiedIdent.Examples.SnapshotBranchingBoundary

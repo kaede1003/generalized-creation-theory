@@ -1,8 +1,8 @@
-import GCT.Hierarchy.RelationalRounds
+import VerifiedIdent.Hierarchy.RelationalRounds
 
-namespace GCT.Examples.InfiniteBranching
+namespace VerifiedIdent.Examples.InfiniteBranching
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 inductive State where
   | rootA
@@ -100,4 +100,4 @@ theorem states_embed_in_nat : ∃ encode : State → Nat, Function.Injective enc
   cases first <;> cases second <;> simp [encode] at equal ⊢
   omega
 
-end GCT.Examples.InfiniteBranching
+end VerifiedIdent.Examples.InfiniteBranching

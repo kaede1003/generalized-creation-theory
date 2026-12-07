@@ -1,10 +1,10 @@
-import GCT.Branching.ObservationCoupling
-import GCT.Causality.BinaryPairReturn
-import GCT.Entropy.PredicateProbability
+import VerifiedIdent.Branching.ObservationCoupling
+import VerifiedIdent.Causality.BinaryPairReturn
+import VerifiedIdent.Entropy.PredicateProbability
 
-namespace GCT.Examples.ObservationCoupling
+namespace VerifiedIdent.Examples.ObservationCoupling
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev LocalState := Bool × Bool
@@ -76,4 +76,4 @@ theorem nonempty_zero_weight_overlap_has_a_coupling :
   refine ⟨⟨true, rfl⟩, ?_, (exists_observation_coupling_iff_pushforward_eq point point id id).2 rfl⟩
   norm_num [readingProbability, Finset.sum_filter, Fintype.sum_bool, point, binaryDistribution]
 
-end GCT.Examples.ObservationCoupling
+end VerifiedIdent.Examples.ObservationCoupling

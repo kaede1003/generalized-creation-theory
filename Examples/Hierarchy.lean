@@ -1,8 +1,8 @@
-import GCT.Hierarchy.Projection
+import VerifiedIdent.Hierarchy.Projection
 
-namespace GCT.Examples.Hierarchy
+namespace VerifiedIdent.Examples.Hierarchy
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 abbrev Upper := Bool × Bool × Bool
 abbrev Source := Upper × Bool
@@ -51,4 +51,4 @@ theorem compatible_maps_may_differ_off_image :
     id true ≠ false :=
   ⟨fun _ => rfl, fun _ => rfl, by decide⟩
 
-end GCT.Examples.Hierarchy
+end VerifiedIdent.Examples.Hierarchy

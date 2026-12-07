@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {".git", ".lake", "__pycache__"}
 FORBIDDEN = ("axiom", "sorry", "native_decide", "admit")
 VALID_MODULE = re.compile(r"[A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*")
+ALLOWED_ROOTS = {"VerifiedIdent", "Examples"}
 
 AUDIT = """
 open Lean
@@ -21,7 +22,7 @@ run_cmd do
   let mut inspected := 0
   for (decl, idx) in env.const2ModIdx.toArray do
     let mod := modules[idx.toNat]!
-    if (`GCT).isPrefixOf mod || (`Examples).isPrefixOf mod then
+    if (`VerifiedIdent).isPrefixOf mod || (`Examples).isPrefixOf mod then
       let deps ← collectAxioms decl
       for dep in deps do
         unless allowed.contains dep do
@@ -51,12 +52,12 @@ def check() -> list[str]:
         if rel.as_posix() == "lakefile.lean":
             continue
         name = ".".join(rel.with_suffix("").parts)
-        if not VALID_MODULE.fullmatch(name) or name.split(".")[0] not in {"GCT", "Examples"}:
-            errors.append(f"{rel}: Lean modules must be in GCT or Examples")
+        if not VALID_MODULE.fullmatch(name) or name.split(".")[0] not in ALLOWED_ROOTS:
+            errors.append(f"{rel}: Lean modules must be in {sorted(ALLOWED_ROOTS)}")
         else:
             modules.append(name)
-    if not {"GCT", "Examples"} <= set(modules):
-        errors.append("Missing one or both root Lean modules.")
+    if not ALLOWED_ROOTS <= set(modules):
+        errors.append(f"Missing required root Lean module(s): {sorted(ALLOWED_ROOTS - set(modules))}")
     if errors:
         sys.exit("\n".join(errors))
     print(f"Lean spelling policy passed: {len(paths)} files, {len(modules)} modules.")

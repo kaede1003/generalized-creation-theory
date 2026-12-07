@@ -1,8 +1,8 @@
-import GCT.Generator.Partial
+import VerifiedIdent.Generator.Partial
 
-namespace GCT.Examples.PartialActions
+namespace VerifiedIdent.Examples.PartialActions
 
-open GCT.Generator.Partial
+open VerifiedIdent.Generator.Partial
 
 def flipWhen (action state : Bool) : Option Bool :=
   if action = state then some (!state) else none
@@ -23,4 +23,4 @@ example (state : Bool) : (∃ finish, run flipWhen [false, true] state = some fi
 example (state : Bool) : (∃ finish, run flipWhen [true, false] state = some finish) ↔ state = true := by
   cases state <;> simp [run, flipWhen]
 
-end GCT.Examples.PartialActions
+end VerifiedIdent.Examples.PartialActions

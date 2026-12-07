@@ -1,8 +1,8 @@
-import GCT.Hierarchy.RelationalRounds
+import VerifiedIdent.Hierarchy.RelationalRounds
 
-namespace GCT.Examples.RelationalRounds
+namespace VerifiedIdent.Examples.RelationalRounds
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 def loopOnlyTrue (_ : Unit) (start finish : Bool) : Prop :=
   start = true ∧ finish = true
@@ -77,4 +77,4 @@ theorem countdown_round_bound_is_sharp (depth : Nat) :
     change min depth (depth + 1) = min (depth + 1) (depth + 1) at equal
     omega
 
-end GCT.Examples.RelationalRounds
+end VerifiedIdent.Examples.RelationalRounds

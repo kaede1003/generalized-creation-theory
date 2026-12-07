@@ -1,9 +1,9 @@
-import GCT.Branching.ProbabilityRefinement
+import VerifiedIdent.Branching.ProbabilityRefinement
 import Examples.ProbabilisticProjection
 
-namespace GCT.Examples.ProbabilityRefinement
+namespace VerifiedIdent.Examples.ProbabilityRefinement
 
-open GCT.Branching GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Fin 7
@@ -134,11 +134,11 @@ theorem stable_refinements_separate_roots (partition : Setoid State)
   exact roots_split_in_second_probability_round
     (stable_le_probability_round transition observe partition retains stable 2 same)
 
-end GCT.Examples.ProbabilityRefinement
+end VerifiedIdent.Examples.ProbabilityRefinement
 
-namespace GCT.Examples.ProbabilisticProjection
+namespace VerifiedIdent.Examples.ProbabilisticProjection
 
-open GCT.Branching
+open VerifiedIdent.Branching
 
 theorem fair_observation_partition_stable : ProbabilityStable fairStep (Setoid.ker observe) := by
   intro action first second same representative
@@ -151,4 +151,4 @@ theorem fair_stable_refinement_is_observation_partition :
   obtain ⟨retains, _, coarsest⟩ := probability_round_coarsest_stable fairStep observe
   exact le_antisymm retains (coarsest _ le_rfl fair_observation_partition_stable)
 
-end GCT.Examples.ProbabilisticProjection
+end VerifiedIdent.Examples.ProbabilisticProjection

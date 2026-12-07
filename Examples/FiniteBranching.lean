@@ -1,8 +1,8 @@
-import GCT.Hierarchy.RelationalLimit
+import VerifiedIdent.Hierarchy.RelationalLimit
 
-namespace GCT.Examples.FiniteBranching
+namespace VerifiedIdent.Examples.FiniteBranching
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 abbrev State := Nat × Bool
 
@@ -86,4 +86,4 @@ theorem no_uniform_depth (depth : Nat) :
   intro same
   exact adjacent_counts_separate depth false true (branching_kernel_le_relational_round countdown observe _ same)
 
-end GCT.Examples.FiniteBranching
+end VerifiedIdent.Examples.FiniteBranching

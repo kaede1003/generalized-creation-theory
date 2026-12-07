@@ -1,8 +1,8 @@
-import GCT.Branching.InfiniteTrace
+import VerifiedIdent.Branching.InfiniteTrace
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Tactic.NormNum
 
-namespace GCT.Examples.SynchronizedTrajectory
+namespace VerifiedIdent.Examples.SynchronizedTrajectory
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -238,8 +238,8 @@ theorem transfer_law_eq_joint_law (mode : Bool) (left right : Schedule) :
 
 /-- Prefix comparisons also agree at every horizon for the two realizations. -/
 theorem transfer_prefix_laws_agree (mode : Bool) (left right : Schedule) (last : ℕ) :
-    GCT.Branching.pathPrefixLaw (transferLaw mode left right) last =
-      GCT.Branching.pathPrefixLaw (jointLaw mode left right) last := by
+    VerifiedIdent.Branching.pathPrefixLaw (transferLaw mode left right) last =
+      VerifiedIdent.Branching.pathPrefixLaw (jointLaw mode left right) last := by
   rw [transfer_law_eq_joint_law]
 
-end GCT.Examples.SynchronizedTrajectory
+end VerifiedIdent.Examples.SynchronizedTrajectory

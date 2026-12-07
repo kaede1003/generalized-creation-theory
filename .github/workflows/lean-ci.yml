@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check source policy
-        run: python3 scripts/check_lean_policy.py --emit-audit "$RUNNER_TEMP/GCTAudit.lean"
+        run: python3 scripts/check_lean_policy.py --emit-audit "$RUNNER_TEMP/VerifiedIdentAudit.lean"
       - name: Install pinned Lean toolchain
         shell: bash
         run: |
@@ -37,5 +37,5 @@ jobs:
       - name: Compile and audit all project declarations
         run: |
           lake build
-          lake env lean --root="$RUNNER_TEMP" -DwarningAsError=true "$RUNNER_TEMP/GCTAudit.lean"
+          lake env lean --root="$RUNNER_TEMP" -DwarningAsError=true "$RUNNER_TEMP/VerifiedIdentAudit.lean"
           git diff --exit-code -- lake-manifest.json

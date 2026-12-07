@@ -1,9 +1,9 @@
-import GCT.Branching.ProbabilityDecision
+import VerifiedIdent.Branching.ProbabilityDecision
 import Examples.ProbabilityRefinement
 
-namespace GCT.Examples.ProbabilityDecision
+namespace VerifiedIdent.Examples.ProbabilityDecision
 
-open GCT.Branching
+open VerifiedIdent.Branching
 open scoped BigOperators
 
 private def sevenWeight {Scalar : Type} (zero half whole : Scalar) (start finish : Fin 7) : Scalar :=
@@ -71,4 +71,4 @@ theorem fair_weights_normalized (action : Fin 1) (start : Fin 4) :
 #guard checkProbabilityEquivalence fairWeights fairObserve 0 1
 #guard !(checkProbabilityEquivalence fairWeights fairObserve 0 2)
 
-end GCT.Examples.ProbabilityDecision
+end VerifiedIdent.Examples.ProbabilityDecision

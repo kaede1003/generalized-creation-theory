@@ -1,9 +1,9 @@
-import GCT.Hierarchy.RelationalRefinement
+import VerifiedIdent.Hierarchy.RelationalRefinement
 import Examples.ObservationDynamics
 
-namespace GCT.Examples.RelationalRefinement
+namespace VerifiedIdent.Examples.RelationalRefinement
 
-open GCT.Generator.Relational GCT.Hierarchy
+open VerifiedIdent.Generator.Relational VerifiedIdent.Hierarchy
 
 abbrev State := Fin 7
 
@@ -82,8 +82,8 @@ theorem endpoint_response_not_stable : ¬ SameSuccessorReadings step (endpointRe
   have refines := (endpoint_response_stable_iff_refines_branching step observe).mp stable
   exact different (refines leftRoot rightRoot equal)
 
-open GCT.Examples.CommonObservation (TaggedState)
-open GCT.Examples.ObservationDynamics (flipTagStep)
+open VerifiedIdent.Examples.CommonObservation (TaggedState)
+open VerifiedIdent.Examples.ObservationDynamics (flipTagStep)
 
 theorem branch_refinement_can_keep_exactly_a_shared_tag (first second : TaggedState) :
     branchingReadout flipTagStep Prod.fst first = branchingReadout flipTagStep Prod.fst second ↔
@@ -96,4 +96,4 @@ theorem branch_refinement_can_keep_exactly_a_shared_tag (first second : TaggedSt
     ((stable_readout_refines_branching_iff flipTagStep Prod.fst Prod.fst stable).mpr
       (refines_refl Prod.fst)) first second⟩
 
-end GCT.Examples.RelationalRefinement
+end VerifiedIdent.Examples.RelationalRefinement

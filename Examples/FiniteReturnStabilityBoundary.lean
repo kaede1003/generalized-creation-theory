@@ -1,10 +1,10 @@
 import Examples.FiniteReturnBoundary
-import GCT.Entropy.TotalVariationOverlap
+import VerifiedIdent.Entropy.TotalVariationOverlap
 
-namespace GCT.Examples.FiniteReturnStabilityBoundary
+namespace VerifiedIdent.Examples.FiniteReturnStabilityBoundary
 
-open GCT.Causality GCT.Entropy
-open GCT.Examples.FiniteReturnBoundary
+open VerifiedIdent.Causality VerifiedIdent.Entropy
+open VerifiedIdent.Examples.FiniteReturnBoundary
   (channel channel_positive channel_injective middlePrior endpointPrior distinct_priors_same_return)
 
 abbrev Prior := Distribution (Finset.univ : Finset (Fin 3))
@@ -39,4 +39,4 @@ theorem positive_distinct_rows_without_inverse_bound :
         totalVariation first second ≤ bound * totalVariation (mixture first channel) (mixture second channel) :=
   ⟨channel_positive, channel_injective, no_finite_total_variation_inverse_bound⟩
 
-end GCT.Examples.FiniteReturnStabilityBoundary
+end VerifiedIdent.Examples.FiniteReturnStabilityBoundary

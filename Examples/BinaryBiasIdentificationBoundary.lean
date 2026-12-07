@@ -1,11 +1,11 @@
 import Examples.BinaryWordIdentification
-import GCT.Causality.BinaryBiasClasses
+import VerifiedIdent.Causality.BinaryBiasClasses
 
-namespace GCT.Examples.BinaryBiasIdentificationBoundary
+namespace VerifiedIdent.Examples.BinaryBiasIdentificationBoundary
 
-open GCT.Causality GCT.Entropy
-open GCT.Examples.BinaryWordReturn (Prior State agree_for_up_to_two_reads channel firstPrior secondPrior)
-open GCT.Examples.BinaryWordIdentification (channel_biases_injective)
+open VerifiedIdent.Causality VerifiedIdent.Entropy
+open VerifiedIdent.Examples.BinaryWordReturn (Prior State agree_for_up_to_two_reads channel firstPrior secondPrior)
+open VerifiedIdent.Examples.BinaryWordIdentification (channel_biases_injective)
 
 private theorem mass_at_first_class (prior : Prior) :
     (binaryBiasPrior channel prior).mass (binaryBiasClass channel 0) = prior.mass 0 := by
@@ -33,4 +33,4 @@ theorem two_reads_collide_on_distinct_bias_priors :
   simp only [bias_priors_at_first_class.1, bias_priors_at_first_class.2] at equalMass
   norm_num at equalMass
 
-end GCT.Examples.BinaryBiasIdentificationBoundary
+end VerifiedIdent.Examples.BinaryBiasIdentificationBoundary

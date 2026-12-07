@@ -1,8 +1,8 @@
-import GCT.Hierarchy.FiniteDistinguisher
+import VerifiedIdent.Hierarchy.FiniteDistinguisher
 
-namespace GCT.Examples.FiniteDistinguisher
+namespace VerifiedIdent.Examples.FiniteDistinguisher
 
-open GCT.Hierarchy
+open VerifiedIdent.Hierarchy
 
 def swapState (exchange : Bool) (state : Bool × Bool) : Bool × Bool :=
   if exchange then (state.2, state.1) else state
@@ -67,4 +67,4 @@ theorem listed_search_returns_a_word :
     findDifference [false, true] (states.length - 2) (machine.response (state false false))
       (machine.response (state false true)) = some [false, true] := rfl
 
-end GCT.Examples.FiniteDistinguisher
+end VerifiedIdent.Examples.FiniteDistinguisher

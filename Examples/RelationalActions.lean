@@ -1,8 +1,8 @@
-import GCT.Generator.Relational
+import VerifiedIdent.Generator.Relational
 
-namespace GCT.Examples.RelationalActions
+namespace VerifiedIdent.Examples.RelationalActions
 
-open GCT.Generator.Relational
+open VerifiedIdent.Generator.Relational
 
 def step (action state finish : Bool) : Prop :=
   if action then state = true ∧ finish = true else state = false
@@ -25,4 +25,4 @@ theorem gate_leaves_one_possible_endpoint (finish : Bool) :
     exact (reaches_append_iff step [false] [true] false true).2
       ⟨true, ⟨true, rfl, rfl⟩, ⟨true, ⟨rfl, rfl⟩, rfl⟩⟩
 
-end GCT.Examples.RelationalActions
+end VerifiedIdent.Examples.RelationalActions

@@ -1,6 +1,6 @@
-import GCT.Time.Clock
+import VerifiedIdent.Time.Clock
 
-namespace GCT.Examples.Clock
+namespace VerifiedIdent.Examples.Clock
 
 abbrev State := Nat × Bool
 
@@ -19,12 +19,12 @@ theorem elapsed_tick (state : State) : elapsed (tick state) = elapsed state + 1 
 def phase (state : State) : Bool := state.2
 
 theorem phase_loses_lap :
-    ¬ ∃ decode : GCT.Clock.Reading phase → Nat,
-      ∀ state : State, decode (GCT.Clock.read phase state) = state.1 := by
+    ¬ ∃ decode : VerifiedIdent.Clock.Reading phase → Nat,
+      ∀ state : State, decode (VerifiedIdent.Clock.read phase state) = state.1 := by
   let origin : State := (0, false)
   let afterTwo := tick (tick origin)
   intro ⟨decode, correct⟩
-  have sameReading : GCT.Clock.read phase origin = GCT.Clock.read phase afterTwo :=
+  have sameReading : VerifiedIdent.Clock.read phase origin = VerifiedIdent.Clock.read phase afterTwo :=
     Subtype.ext rfl
   have impossible : 0 = 1 :=
     (correct origin).symm.trans ((congrArg decode sameReading).trans (correct afterTwo))
@@ -33,11 +33,11 @@ theorem phase_loses_lap :
 def phaseWithLap (state : State) : Bool × Nat := (state.2, state.1)
 
 theorem phase_with_lap_recovers_elapsed :
-    ∃ decode : GCT.Clock.Reading phaseWithLap → Nat,
-      (∀ state, decode (GCT.Clock.read phaseWithLap state) = elapsed state) ∧
-      ∀ other : GCT.Clock.Reading phaseWithLap → Nat,
-        (∀ state, other (GCT.Clock.read phaseWithLap state) = elapsed state) → other = decode := by
-  apply (GCT.Clock.decode_iff phaseWithLap elapsed).2
+    ∃ decode : VerifiedIdent.Clock.Reading phaseWithLap → Nat,
+      (∀ state, decode (VerifiedIdent.Clock.read phaseWithLap state) = elapsed state) ∧
+      ∀ other : VerifiedIdent.Clock.Reading phaseWithLap → Nat,
+        (∀ state, other (VerifiedIdent.Clock.read phaseWithLap state) = elapsed state) → other = decode := by
+  apply (VerifiedIdent.Clock.decode_iff phaseWithLap elapsed).2
   intro first second equal
   have samePhase : first.2 = second.2 := congrArg Prod.fst equal
   have sameLap : first.1 = second.1 := congrArg Prod.snd equal
@@ -48,4 +48,4 @@ theorem no_strict_clock_on_two_cycle :
   intro ⟨clock, increases⟩
   exact Nat.lt_asymm (increases false) (increases true)
 
-end GCT.Examples.Clock
+end VerifiedIdent.Examples.Clock

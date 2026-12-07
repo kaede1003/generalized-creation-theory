@@ -1,8 +1,8 @@
-import GCT.Entropy.Categorical
+import VerifiedIdent.Entropy.Categorical
 
-namespace GCT.Examples.CategoricalEntropy
+namespace VerifiedIdent.Examples.CategoricalEntropy
 
-open GCT.Entropy
+open VerifiedIdent.Entropy
 open scoped BigOperators
 
 private noncomputable def labels : Finset Nat := {0, 1, 2}
@@ -50,4 +50,4 @@ example :
   by_cases first : outcome = 0 <;>
     norm_num [mixture, labels, Finset.sum_insert, twoWeights, conditional, notLast, first]
 
-end GCT.Examples.CategoricalEntropy
+end VerifiedIdent.Examples.CategoricalEntropy

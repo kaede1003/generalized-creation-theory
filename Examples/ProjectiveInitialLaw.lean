@@ -1,10 +1,10 @@
-import GCT.Branching.InfiniteTrace
-import GCT.Branching.ProjectiveInitialLaw
+import VerifiedIdent.Branching.InfiniteTrace
+import VerifiedIdent.Branching.ProjectiveInitialLaw
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-namespace GCT.Examples.ProjectiveInitialLaw
+namespace VerifiedIdent.Examples.ProjectiveInitialLaw
 
-open Filter Finset GCT.Branching MeasureTheory Topology
+open Filter Finset VerifiedIdent.Branching MeasureTheory Topology
 open scoped ENNReal
 
 /-- Binary words through position `n` with no adjacent true entries. -/
@@ -117,7 +117,7 @@ theorem third_prefix_zero_fiber :
 
 section CommonLaw
 
-open GCT.Branching.ProjectiveLaw
+open VerifiedIdent.Branching.ProjectiveLaw
 
 noncomputable def zeroPath : Compatible truncate :=
   ⟨zeroWord, truncate_zeroWord⟩
@@ -230,4 +230,4 @@ theorem no_probability_on_eventually_zero :
   rw [badIsUniv, measure_univ] at allTrue
   exact one_ne_zero allTrue
 
-end GCT.Examples.ProjectiveInitialLaw
+end VerifiedIdent.Examples.ProjectiveInitialLaw

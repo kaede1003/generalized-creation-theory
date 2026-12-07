@@ -1,8 +1,8 @@
-import GCT.Branching.ObservationLaw
+import VerifiedIdent.Branching.ObservationLaw
 
-namespace GCT.Examples.TripleObservationCoupling
+namespace VerifiedIdent.Examples.TripleObservationCoupling
 
-open GCT.Branching GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Entropy
 
 abbrev PairLaw := Distribution (Finset.univ : Finset (Bool × Bool))
 abbrev Triple := Bool × Bool × Bool
@@ -67,4 +67,4 @@ theorem no_joint_realizes_the_three_pair_laws :
   have total := joint.normalized
   simp [allZero] at total
 
-end GCT.Examples.TripleObservationCoupling
+end VerifiedIdent.Examples.TripleObservationCoupling

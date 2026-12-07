@@ -1,6 +1,6 @@
-import GCT.SourceState.Response
+import VerifiedIdent.SourceState.Response
 
-namespace GCT.Examples.ChannelConfounding
+namespace VerifiedIdent.Examples.ChannelConfounding
 
 noncomputable def model : SourceModel (Bool × Bool × Bool) Bool (Bool × Bool) where
   admissible := fun _ => True
@@ -39,4 +39,4 @@ theorem varying_factor_can_mimic (forced factor : Bool) :
     model.observe (model.act forced (initial false forced)) =
       model.observe (model.act forced (initial true factor)) := rfl
 
-end GCT.Examples.ChannelConfounding
+end VerifiedIdent.Examples.ChannelConfounding

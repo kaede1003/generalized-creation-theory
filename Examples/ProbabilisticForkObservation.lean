@@ -1,10 +1,10 @@
-import GCT.Branching.ProbabilisticProjection
-import GCT.Causality.BinaryPairReturn
-import GCT.Entropy.PredicateProbability
+import VerifiedIdent.Branching.ProbabilisticProjection
+import VerifiedIdent.Causality.BinaryPairReturn
+import VerifiedIdent.Entropy.PredicateProbability
 
-namespace GCT.Examples.ProbabilisticForkObservation
+namespace VerifiedIdent.Examples.ProbabilisticForkObservation
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev State := Bool × Bool
@@ -48,4 +48,4 @@ theorem same_run_equality_probabilities (start : State) :
   constructor <;> rw [predicate_probability_eq_sum_ite, Fintype.sum_prod_type] <;>
     norm_num [Fintype.sum_bool, transition, sharedFair, independentBinaryPair, fair, binaryDistribution]
 
-end GCT.Examples.ProbabilisticForkObservation
+end VerifiedIdent.Examples.ProbabilisticForkObservation

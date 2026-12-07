@@ -1,6 +1,6 @@
-import GCT.SourceState.Response
+import VerifiedIdent.SourceState.Response
 
-namespace GCT.Examples.Response
+namespace VerifiedIdent.Examples.Response
 
 noncomputable def swapModel : SourceModel (Bool × Bool) Unit Bool where
   admissible := fun _ => True
@@ -51,4 +51,4 @@ example (model : SourceModel Raw Action Unit) (first second : model.State) :
   funext actions
   exact Subsingleton.elim _ _
 
-end GCT.Examples.Response
+end VerifiedIdent.Examples.Response

@@ -1,9 +1,9 @@
-import GCT.Branching.SnapshotInitialization
-import GCT.SourceState.Response
+import VerifiedIdent.Branching.SnapshotInitialization
+import VerifiedIdent.SourceState.Response
 
-namespace GCT.Examples.DatedSnapshotBoundary
+namespace VerifiedIdent.Examples.DatedSnapshotBoundary
 
-open GCT.Branching
+open VerifiedIdent.Branching
 
 noncomputable def model : SourceModel (Bool × Bool) Unit Bool where
   admissible := fun _ => True
@@ -63,4 +63,4 @@ theorem fine_dated_snapshot_determines_response (left right : model.State)
   have memory : left.val.2 = right.val.2 := congrFun (congrArg Prod.snd same) true
   exact congrArg model.response (Subtype.ext (Prod.ext visible memory))
 
-end GCT.Examples.DatedSnapshotBoundary
+end VerifiedIdent.Examples.DatedSnapshotBoundary

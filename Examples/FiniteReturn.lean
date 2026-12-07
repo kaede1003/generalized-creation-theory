@@ -1,8 +1,8 @@
-import GCT.Causality.FiniteReturn
+import VerifiedIdent.Causality.FiniteReturn
 
-namespace GCT.Examples.FiniteReturn
+namespace VerifiedIdent.Examples.FiniteReturn
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 abbrev Ternary := Fin 3
@@ -62,4 +62,4 @@ theorem noisy_ternary_prior_recovery (prior : TernaryLaw) (outcome : Ternary) :
   rw [noisy_channel_effect, prior.normalized]
   ring
 
-end GCT.Examples.FiniteReturn
+end VerifiedIdent.Examples.FiniteReturn

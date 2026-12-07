@@ -1,8 +1,8 @@
-import GCT.Causality.UniformBinaryIdentification
+import VerifiedIdent.Causality.UniformBinaryIdentification
 
-namespace GCT.Examples.UniformBinaryIdentification
+namespace VerifiedIdent.Examples.UniformBinaryIdentification
 
-open GCT.Causality GCT.Entropy
+open VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 private def IdentifiesBiasPriors (cap reads : ℕ) : Prop :=
@@ -67,4 +67,4 @@ theorem three_bias_five_true_gap :
   rw [three_bias_five_true_probabilities.2, three_bias_five_true_probabilities.1]
   norm_num
 
-end GCT.Examples.UniformBinaryIdentification
+end VerifiedIdent.Examples.UniformBinaryIdentification

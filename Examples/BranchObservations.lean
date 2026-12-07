@@ -1,8 +1,8 @@
-import GCT.Branching.ObservationLaw
+import VerifiedIdent.Branching.ObservationLaw
 
-namespace GCT.Examples.BranchObservations
+namespace VerifiedIdent.Examples.BranchObservations
 
-open GCT.Branching GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Entropy
 
 noncomputable def branches : Finset Nat := {0, 1, 2}
 
@@ -59,4 +59,4 @@ theorem same_support_can_change_coarse_probability :
   norm_num [readingProbability, branches, coarse, Finset.filter_insert, Finset.filter_singleton,
     Finset.sum_insert, singleDraw, changedCoarse, threeWeights]
 
-end GCT.Examples.BranchObservations
+end VerifiedIdent.Examples.BranchObservations

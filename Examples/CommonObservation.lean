@@ -1,10 +1,10 @@
-import GCT.Hierarchy.CommonObservation
+import VerifiedIdent.Hierarchy.CommonObservation
 import Examples.ObservationOrder
 
-namespace GCT.Examples.CommonObservation
+namespace VerifiedIdent.Examples.CommonObservation
 
-open GCT.Hierarchy
-open GCT.Examples.ObservationOrder (State coordinates)
+open VerifiedIdent.Hierarchy
+open VerifiedIdent.Examples.ObservationOrder (State coordinates)
 
 theorem coordinates_common_constant (first second : State) :
     commonReadout coordinates first = commonReadout coordinates second := by
@@ -52,4 +52,4 @@ theorem empty_family_common_recovers_state :
     Refines (commonReadout (fun _ : Empty => (Prod.fst : State → Bool))) (id : State → State) :=
   (common_refines_iff _ _).mpr fun index => index.elim
 
-end GCT.Examples.CommonObservation
+end VerifiedIdent.Examples.CommonObservation

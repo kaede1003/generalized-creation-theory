@@ -1,9 +1,9 @@
-import GCT.Branching.ObservationBayesRisk
-import GCT.Branching.ObservationDiscrimination
+import VerifiedIdent.Branching.ObservationBayesRisk
+import VerifiedIdent.Branching.ObservationDiscrimination
 
-namespace GCT.Examples.ObservationBayesRiskBoundary
+namespace VerifiedIdent.Examples.ObservationBayesRiskBoundary
 
-open GCT.Branching GCT.Causality GCT.Entropy
+open VerifiedIdent.Branching VerifiedIdent.Causality VerifiedIdent.Entropy
 open scoped BigOperators
 
 noncomputable def lowerLaw : Distribution (Finset.univ : Finset (Fin 3)) where
@@ -86,4 +86,4 @@ theorem identical_point_laws_force_half_error (decision : Bool → Distribution 
   unfold averageDecisionError
   rw [← Fintype.sum_bool, Distribution.normalized]
 
-end GCT.Examples.ObservationBayesRiskBoundary
+end VerifiedIdent.Examples.ObservationBayesRiskBoundary

@@ -1,9 +1,9 @@
-import GCT.Branching.CountableTrace
+import VerifiedIdent.Branching.CountableTrace
 import Mathlib.Probability.Distributions.Geometric
 
-namespace GCT.Examples.CountableTrace
+namespace VerifiedIdent.Examples.CountableTrace
 
-open GCT.Branching.CountableTrace
+open VerifiedIdent.Branching.CountableTrace
 open ProbabilityTheory
 
 abbrev CounterState := ℕ × Bool
@@ -84,4 +84,4 @@ theorem delayed_feedback_same_first_read_and_different_two_step_traces :
   have atZero := congrArg (fun law : PMF (List ℕ) => law [0, 0]) equal
   simp at atZero
 
-end GCT.Examples.CountableTrace
+end VerifiedIdent.Examples.CountableTrace

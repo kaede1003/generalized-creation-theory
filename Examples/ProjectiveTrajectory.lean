@@ -1,9 +1,9 @@
-import GCT.Branching.ProjectiveTrajectory
-import GCT.Branching.SnapshotInitialization
+import VerifiedIdent.Branching.ProjectiveTrajectory
+import VerifiedIdent.Branching.SnapshotInitialization
 
-namespace GCT.Examples.ProjectiveTrajectory
+namespace VerifiedIdent.Examples.ProjectiveTrajectory
 
-open Finset GCT.Branching GCT.Branching.ProjectiveLaw MeasureTheory ProbabilityTheory
+open Finset VerifiedIdent.Branching VerifiedIdent.Branching.ProjectiveLaw MeasureTheory ProbabilityTheory
 open scoped ENNReal
 
 /-- Each scale stores a date, a public prefix, and the same persistent hidden bit. -/
@@ -384,4 +384,4 @@ theorem hidden_starts_expanded_trajectory_ne (schedule : ℕ → Action) :
   rw [equal, masses.2] at masses
   exact one_ne_zero masses.1
 
-end GCT.Examples.ProjectiveTrajectory
+end VerifiedIdent.Examples.ProjectiveTrajectory

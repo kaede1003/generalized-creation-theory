@@ -1,9 +1,9 @@
-import GCT.Causality.TwoStageFeedbackSharpness
-import GCT.Entropy.IndependentSamples
+import VerifiedIdent.Causality.TwoStageFeedbackSharpness
+import VerifiedIdent.Entropy.IndependentSamples
 
-namespace GCT.Examples.TwoStageFeedback
+namespace VerifiedIdent.Examples.TwoStageFeedback
 
-open GCT.Causality.TwoStageFeedback GCT.Entropy
+open VerifiedIdent.Causality.TwoStageFeedback VerifiedIdent.Entropy
 
 /-- Both endpoints are possible with the same four arm rates and both stage gaps equal to `1/2`. -/
 theorem half_gap_endpoints (r : ℝ) (endpoint : r = 0 ∨ r = 1 / 2) :
@@ -131,4 +131,4 @@ theorem same_layer_realization_matches {Trial : Type u} [Fintype Trial] (law : L
         riskGap law (composeStages first second) :=
   ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, rfl⟩
 
-end GCT.Examples.TwoStageFeedback
+end VerifiedIdent.Examples.TwoStageFeedback

@@ -111,6 +111,6 @@
       "configFile": "lakefile.lean"
     }
   ],
-  "name": "gct",
+  "name": "verifiedident",
   "lakeDir": ".lake"
 }
