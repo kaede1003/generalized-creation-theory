@@ -1,5 +1,7 @@
 # Generalized Creation Theory（GCT，广义创世理论）
 
+> **阶段状态（v1.0 Archive，封存于 `de34688`）**：广义数学骨架与边界审查已正式封存，不再继续追加同质工作包；通用形式化因果推断与系统辨识代码转入独立 Lean 4 库剥离。[阶段结题与封存报告](docs/FINAL_CLOSEOUT.md) · [Lean 4 去壳剥离蓝图](docs/LEAN_SPINOFF_BLUEPRINT.md)
+
 研究一个数学问题：能否用不局限于空间维数或频率、振幅与相位的统一源态，描述一族层级实现、内部时间、因果反馈与分支？“原初能量”是待澄清的物理解释，不是预设存在的已知物理量。
 
 **数学首版覆盖十个核心模块和 107 项验收主命题。** 总报告给出共同源态的存在和失败条件、可观测恢复、共享生成基准以及可区分机制的预定对照。WP-11 的 T107 基准及三个历史原包保留独立复验记录和源码映射。[数学首版总报告](docs/RESEARCH_DELIVERY.md) · [冻结版本复验](ResearchLogs/2026-11-25-WP-R1-MATHEMATICAL-V1.md) · [定理登记册](THEOREM_REGISTER.md) · [历史证明复验](ResearchLogs/2026-11-25-WP-00-LEGACY-REPLAY.md)
