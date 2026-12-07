@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - name: Check source policy
         run: python3 scripts/check_lean_policy.py --emit-audit "$RUNNER_TEMP/VerifiedIdentAudit.lean"
+      - name: Run Python CLI unit tests
+        run: python3 -E -m unittest discover -s tests -v
       - name: Install pinned Lean toolchain
         shell: bash
         run: |
