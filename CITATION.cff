@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use VerifiedIdent, please cite this repository pinned to the relevant commit hash (or release tag/DOI once archived)."
+title: "VerifiedIdent: Formally Verified Theorems for Causal Partial Identification, Markov-Kernel Coupling, and Hidden-State System Identifiability"
+type: software
+authors:
+  - name: kaede1003
+# Before archival release (e.g., Zenodo), optionally replace the entity name above
+# with given-names / family-names / affiliation / orcid, and add version & doi.
+repository-code: "https://github.com/kaede1003/generalized-creation-theory"
+url: "https://github.com/kaede1003/generalized-creation-theory/blob/main/VERIFIEDIDENT.md"
+license: Apache-2.0
+commit: "3dd0280fecb23f4f6eb0cb653baa5261cf71af11"
+date-released: "2026-12-07"
+abstract: >-
+  VerifiedIdent is a Lean 4 (4.19.0) and Mathlib mathematical library covering
+  causal partial identification, finite and controlled Markov-kernel couplings,
+  projective trajectory limits, joint-record forest identifiability, Bayes risk
+  and Dobrushin channel contraction, minimal finite autonomous trace realization,
+  and verified refinement deciders. It comprises 111 core Lean modules (9,167 LOC)
+  behind 3 domain barrel entrypoints, 68 worked example and counterexample modules,
+  and 3 standalone exact-arithmetic Python CLI calculators.
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - causal-inference
+  - partial-identification
+  - markov-kernels
+  - system-identifiability
+  - dobrushin-contraction
+  - exact-arithmetic

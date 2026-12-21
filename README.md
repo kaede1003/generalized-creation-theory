@@ -6,7 +6,7 @@ Formally verified Lean 4 theorems for **causal partial identification**, **proba
 - **Pinned toolchain**: Lean `4.19.0` + Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
 - **Kernel verification**: Compiled cleanly on GitHub Actions CI under `-DwarningAsError=true` with **3,363 project declarations** audited strictly to standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`), zero unfinished proofs, and zero custom foundations.
 
-See [`THEOREMS.md`](THEOREMS.md) for the complete module-by-module theorem index.
+See [`VERIFIEDIDENT.md`](VERIFIEDIDENT.md) for the standalone reproducible, citable one-page specification, [`THEOREMS.md`](THEOREMS.md) for the complete module-by-module theorem index, and [`CITATION.cff`](CITATION.cff) for citation metadata.
 
 ## Library Entrypoints
 
@@ -27,7 +27,7 @@ import VerifiedIdent.CausalBounds
 
 ## Exact-Arithmetic CLI Calculators
 
-All calculators use Python standard-library `fractions.Fraction` or `decimal.Decimal` (zero external dependencies):
+All calculators use Python standard-library `fractions.Fraction` or `decimal.Decimal` (zero external dependencies). They are standalone exact-arithmetic implementations validated by unit tests, **not** extracted from or formally proved equivalent to the Lean theorems (see [`VERIFIEDIDENT.md`](VERIFIEDIDENT.md#3-exact-arithmetic-cli-calculators--verification-boundary)).
 
 - `scripts/check_mediator_exclusion.py` — Exact rational minimum exclusion-violating mass for binary multi-arm `(M, Y)` tables (supports exact rows, `--intervals`, and `--ambiguous` mediator labels):
   ```bash
@@ -50,19 +50,34 @@ All calculators use Python standard-library `fractions.Fraction` or `decimal.Dec
 
 ## Build, Test & Kernel Audit
 
+With `elan` and the pinned toolchain from `lean-toolchain` installed (see [`VERIFIEDIDENT.md`](VERIFIEDIDENT.md#4-full-end-to-end-reproduction) for exact SHA-256-verified `elan` installation matching CI):
+
 ```bash
 # Static Lean source policy + Python CLI unit tests
 python3 -E scripts/check_lean_policy.py --emit-audit /tmp/VerifiedIdentAudit.lean
 python3 -E -m unittest discover -s tests -v
 
+# Fetch prebuilt Mathlib cache (2,410 files; avoids rebuilding Mathlib from source)
+lake exe cache get Mathlib.Data.Nat.Basic Mathlib.Analysis.SpecialFunctions.BinaryEntropy \
+  Mathlib.Probability.ProbabilityMassFunction.Constructions Mathlib.Probability.Distributions.Geometric \
+  Mathlib.Probability.Kernel.IonescuTulcea.Traj
+git diff --exit-code -- lake-manifest.json
+
 # Full Lean 4 compilation and foundation dependency audit
 lake build
 lake env lean --root=/tmp -DwarningAsError=true /tmp/VerifiedIdentAudit.lean
+git diff --exit-code -- lake-manifest.json
 ```
+
+Passing `--root=/tmp` lets the generated audit script resolve outside the repository root. On GitHub Actions (`ubuntu-24.04`, `Lean CI` run `47776105723` at commit `3dd0280`), the end-to-end check completes in `10m10s` (`~4m00s` `lake build`, `~4m38s` kernel audit).
 
 ## Provenance & Archive
 
-`main` holds the de-shelled mathematical library `VerifiedIdent`, extracted mechanically from the archived GCT v1.0 research phase without domain-specific narrative or private logs. The complete historical archive—all 340 original Lean modules, 189 research logs, the formal closeout report (`docs/FINAL_CLOSEOUT.md`), and the extraction blueprint (`docs/LEAN_SPINOFF_BLUEPRINT.md`)—is permanently preserved on branch **`archive/gct-v1`** and tag **`v1.0-gct-archive`**.
+`main` holds the de-shelled mathematical library `VerifiedIdent`, extracted mechanically from the archived GCT v1.0 research phase without domain-specific narrative or private logs. The complete historical archive—all **342 original Lean modules** (`343` `.lean` files including `lakefile.lean`), **189 research logs** (`ResearchLogs/`), the formal closeout report (`docs/FINAL_CLOSEOUT.md`), and the extraction blueprint (`docs/LEAN_SPINOFF_BLUEPRINT.md`)—is permanently preserved on branch **`archive/gct-v1`** and tag **`v1.0-gct-archive`**.
+
+## Citation
+
+Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff), and a ready-to-use BibTeX entry pinning the audited Lean baseline commit (`3dd0280fecb23f4f6eb0cb653baa5261cf71af11`) is included in [`VERIFIEDIDENT.md`](VERIFIEDIDENT.md#5-how-to-cite).
 
 ## License
 
